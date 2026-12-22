@@ -25,25 +25,30 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install dependencies & sync Capacitor (if present)
+      - name: Prepare web assets in www/
         run: |
-          if [ -f "package.json" ]; then
-            npm install
-            if [ -d "android" ]; then
-              npx cap sync android
-            fi
+          mkdir -p www
+          cp index.html logo.png workers-banner.png www/ 2>/dev/null || true
+
+      - name: Initialize & sync Capacitor Android
+        run: |
+          if [ ! -f "package.json" ]; then
+            npm init -y
           fi
+          npm install --no-save @capacitor/core @capacitor/cli @capacitor/android
+          if [ ! -f "capacitor.config.json" ] && [ ! -f "capacitor.config.ts" ]; then
+            npx cap init "SahaayamGo" "com.sahaayamgo.app" --web-dir="www"
+          fi
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
 
       - name: Build Android APK
         run: |
-          if [ -d "android" ]; then
-            cd android
-            chmod +x gradlew
-            ./gradlew assembleDebug
-          else
-            echo "No android folder found yet. Add Android/Capacitor project files to build APK."
-            exit 1
-          fi
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
 
       - name: Upload APK artifact
         if: success()
