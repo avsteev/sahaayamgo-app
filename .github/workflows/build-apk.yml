@@ -32,8 +32,25 @@ jobs:
 
       - name: Prepare web assets in www/
         run: |
+          rm -rf www
           mkdir -p www
-          cp index.html app-icon.png logo.png workers-banner.png banner-2.png banner-3.png banner-4.png www/ 2>/dev/null || true
+
+          # Copy core HTML, icons, and all banner images if present
+          for f in index.html app-icon.png logo.png workers-banner.png banner-1.png banner-2.png banner-3.png banner-4.png; do
+            if [ -f "$f" ]; then
+              cp -f "$f" www/
+            fi
+          done
+
+          # Also copy any extra image files from repo root into www/
+          find . -maxdepth 1 -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.webp" -o -iname "*.svg" \) -exec cp -f {} www/ \;
+
+          if [ ! -f "www/index.html" ]; then
+            echo "ERROR: index.html not found in repository root!"
+            exit 1
+          fi
+
+          ls -la www/
 
       - name: Initialize & sync Capacitor Android
         run: |
@@ -47,9 +64,17 @@ jobs:
           if [ ! -d "android" ]; then
             npx cap add android
           fi
+          npx cap copy android
           npx cap sync android
 
-      - name: Generate sharp icon from transparent app-icon.png
+      - name: Verify web assets synced into Android assets folder
+        run: |
+          ANDROID_PUBLIC="android/app/src/main/assets/public"
+          mkdir -p "$ANDROID_PUBLIC"
+          cp -f www/* "$ANDROID_PUBLIC/" 2>/dev/null || true
+          ls -la "$ANDROID_PUBLIC"
+
+      - name: Generate sharp launcher icons from app-icon.png or logo.png
         run: |
           ICON_SRC="app-icon.png"
           if [ ! -f "$ICON_SRC" ] && [ -f "logo.png" ]; then
