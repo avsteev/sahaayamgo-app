@@ -114,10 +114,11 @@ jobs:
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
+          mv app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/SahaayamGo.apk
 
       - name: Upload APK artifact
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: sahaayamgo-apk
-          path: android/app/build/outputs/apk/debug/*.apk
+          name: SahaayamGo-APK
+          path: android/app/build/outputs/apk/debug/SahaayamGo.apk
