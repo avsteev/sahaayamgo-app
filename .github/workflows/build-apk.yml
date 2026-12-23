@@ -49,15 +49,36 @@ jobs:
           fi
           npx cap sync android
 
-      - name: Generate app icons from logo.png
+      - name: Generate clean app icon and white splash background
         run: |
-          if [ -f "logo.png" ]; then
+          ICON_SRC="app-icon.png"
+          if [ ! -f "$ICON_SRC" ] && [ -f "logo.png" ]; then
+            ICON_SRC="logo.png"
+          fi
+
+          if [ -f "$ICON_SRC" ]; then
             pip install --quiet pillow
-            cat << 'EOF' > make_icons.py
+            cat << 'EOF' > prepare_android_branding.py
           import os
+          import sys
           from PIL import Image
 
-          src = Image.open("logo.png").convert("RGBA")
+          icon_path = sys.argv[1]
+          src = Image.open(icon_path).convert("RGBA")
+
+          def build_icon(px, fill_ratio=0.80):
+              canvas = Image.new("RGBA", (px, px), (255, 255, 255, 255))
+              target = int(px * fill_ratio)
+              sw, sh = src.size
+              scale = min(target / max(sw, 1), target / max(sh, 1))
+              nw = max(1, int(sw * scale))
+              nh = max(1, int(sh * scale))
+              resized = src.resize((nw, nh), Image.Resampling.LANCZOS)
+              x = (px - nw) // 2
+              y = (px - nh) // 2
+              canvas.alpha_composite(resized, (x, y))
+              return canvas
+
           sizes = {
               "mipmap-mdpi": 48,
               "mipmap-hdpi": 72,
@@ -70,12 +91,30 @@ jobs:
           for folder, px in sizes.items():
               out_dir = os.path.join(res_root, folder)
               if os.path.isdir(out_dir):
-                  icon = src.resize((px, px), Image.Resampling.LANCZOS)
-                  icon.save(os.path.join(out_dir, "ic_launcher.png"), format="PNG")
-                  icon.save(os.path.join(out_dir, "ic_launcher_round.png"), format="PNG")
-                  icon.save(os.path.join(out_dir, "ic_launcher_foreground.png"), format="PNG")
+                  build_icon(px, 0.80).save(os.path.join(out_dir, "ic_launcher.png"), format="PNG")
+                  build_icon(px, 0.80).save(os.path.join(out_dir, "ic_launcher_round.png"), format="PNG")
+                  build_icon(px, 0.72).save(os.path.join(out_dir, "ic_launcher_foreground.png"), format="PNG")
+
+          for v_dir in ["values", "values-night"]:
+              p = os.path.join(res_root, v_dir, "ic_launcher_background.xml")
+              if os.path.isfile(p):
+                  with open(p, "w", encoding="utf-8") as f:
+                      f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#FFFFFF</color>\n</resources>\n')
+
+              styles_path = os.path.join(res_root, v_dir, "styles.xml")
+              if os.path.isfile(styles_path):
+                  with open(styles_path, "r", encoding="utf-8") as f:
+                      txt = f.read()
+                  if "android:windowBackground" not in txt:
+                      txt = txt.replace(
+                          "</style>",
+                          '        <item name="android:windowBackground">#FFFFFF</item>\n    </style>',
+                          1,
+                      )
+                  with open(styles_path, "w", encoding="utf-8") as f:
+                      f.write(txt)
           EOF
-            python3 make_icons.py
+            python3 prepare_android_branding.py "$ICON_SRC"
           fi
 
       - name: Build Android APK
