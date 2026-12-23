@@ -49,7 +49,7 @@ jobs:
           fi
           npx cap sync android
 
-      - name: Generate clean app icon and white splash background
+      - name: Generate sharp transparent icon on black background
         run: |
           ICON_SRC="app-icon.png"
           if [ ! -f "$ICON_SRC" ] && [ -f "logo.png" ]; then
@@ -61,58 +61,61 @@ jobs:
             cat << 'EOF' > prepare_android_branding.py
           import os
           import sys
-          from PIL import Image
+          from PIL import Image, ImageFilter
 
           icon_path = sys.argv[1]
           src = Image.open(icon_path).convert("RGBA")
 
-          def build_icon(px, fill_ratio=0.80):
-              canvas = Image.new("RGBA", (px, px), (255, 255, 255, 255))
+          # Make near-white background transparent while preserving artwork
+          pixels = src.getdata()
+          cleaned = []
+          for r, g, b, a in pixels:
+              if a > 0 and r >= 242 and g >= 242 and b >= 242:
+                  cleaned.append((r, g, b, 0))
+              else:
+                  cleaned.append((r, g, b, a))
+          src.putdata(cleaned)
+
+          bbox = src.getbbox()
+          if bbox:
+              src = src.crop(bbox)
+
+          def build_sharp_icon(px, fill_ratio=0.84):
+              canvas = Image.new("RGBA", (px, px), (0, 0, 0, 0))
               target = int(px * fill_ratio)
               sw, sh = src.size
               scale = min(target / max(sw, 1), target / max(sh, 1))
-              nw = max(1, int(sw * scale))
-              nh = max(1, int(sh * scale))
+              nw = max(1, int(round(sw * scale)))
+              nh = max(1, int(round(sh * scale)))
               resized = src.resize((nw, nh), Image.Resampling.LANCZOS)
+              # Slight unsharp mask to keep lines crisp on launch
+              resized = resized.filter(ImageFilter.UnsharpMask(radius=0.8, percent=120, threshold=3))
               x = (px - nw) // 2
               y = (px - nh) // 2
               canvas.alpha_composite(resized, (x, y))
               return canvas
 
           sizes = {
-              "mipmap-mdpi": 48,
-              "mipmap-hdpi": 72,
-              "mipmap-xhdpi": 96,
-              "mipmap-xxhdpi": 144,
-              "mipmap-xxxhdpi": 192,
+              "mipmap-mdpi": 96,
+              "mipmap-hdpi": 144,
+              "mipmap-xhdpi": 192,
+              "mipmap-xxhdpi": 288,
+              "mipmap-xxxhdpi": 512,
           }
 
           res_root = "android/app/src/main/res"
           for folder, px in sizes.items():
               out_dir = os.path.join(res_root, folder)
               if os.path.isdir(out_dir):
-                  build_icon(px, 0.80).save(os.path.join(out_dir, "ic_launcher.png"), format="PNG")
-                  build_icon(px, 0.80).save(os.path.join(out_dir, "ic_launcher_round.png"), format="PNG")
-                  build_icon(px, 0.72).save(os.path.join(out_dir, "ic_launcher_foreground.png"), format="PNG")
+                  build_sharp_icon(px, 0.84).save(os.path.join(out_dir, "ic_launcher.png"), format="PNG", optimize=True)
+                  build_sharp_icon(px, 0.84).save(os.path.join(out_dir, "ic_launcher_round.png"), format="PNG", optimize=True)
+                  build_sharp_icon(px, 0.76).save(os.path.join(out_dir, "ic_launcher_foreground.png"), format="PNG", optimize=True)
 
           for v_dir in ["values", "values-night"]:
               p = os.path.join(res_root, v_dir, "ic_launcher_background.xml")
               if os.path.isfile(p):
                   with open(p, "w", encoding="utf-8") as f:
-                      f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#FFFFFF</color>\n</resources>\n')
-
-              styles_path = os.path.join(res_root, v_dir, "styles.xml")
-              if os.path.isfile(styles_path):
-                  with open(styles_path, "r", encoding="utf-8") as f:
-                      txt = f.read()
-                  if "android:windowBackground" not in txt:
-                      txt = txt.replace(
-                          "</style>",
-                          '        <item name="android:windowBackground">#FFFFFF</item>\n    </style>',
-                          1,
-                      )
-                  with open(styles_path, "w", encoding="utf-8") as f:
-                      f.write(txt)
+                      f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#000000</color>\n</resources>\n')
           EOF
             python3 prepare_android_branding.py "$ICON_SRC"
           fi
