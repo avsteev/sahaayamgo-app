@@ -33,14 +33,14 @@ jobs:
       - name: Prepare web assets in www/
         run: |
           mkdir -p www
-          cp index.html logo.png workers-banner.png www/ 2>/dev/null || true
+          cp index.html app-icon.png logo.png workers-banner.png www/ 2>/dev/null || true
 
       - name: Initialize & sync Capacitor Android
         run: |
           if [ ! -f "package.json" ]; then
             npm init -y
           fi
-          npm install --no-save @capacitor/core @capacitor/cli @capacitor/android
+          npm install --no-save @capacitor/core @capacitor/cli @capacitor/android @capacitor/app
           if [ ! -f "capacitor.config.json" ] && [ ! -f "capacitor.config.ts" ]; then
             npx cap init "SahaayamGo" "com.sahaayamgo.app" --web-dir="www"
           fi
