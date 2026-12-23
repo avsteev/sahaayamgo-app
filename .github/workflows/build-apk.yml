@@ -25,6 +25,11 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
       - name: Prepare web assets in www/
         run: |
           mkdir -p www
@@ -43,6 +48,33 @@ jobs:
             npx cap add android
           fi
           npx cap sync android
+
+      - name: Apply SahaayamGo logo as Android app icon
+        run: |
+          if [ -f "logo.png" ]; then
+            pip install --quiet pillow
+            python3 - << 'EOF'
+          import os
+          from PIL import Image
+
+          src = Image.open("logo.png").convert("RGBA")
+          sizes = {
+              "mipmap-mdpi": 48,
+              "mipmap-hdpi": 72,
+              "mipmap-xhdpi": 96,
+              "mipmap-xxhdpi": 144,
+              "mipmap-xxxhdpi": 192,
+          }
+
+          res_root = "android/app/src/main/res"
+          for folder, px in sizes.items():
+              out_dir = os.path.join(res_root, folder)
+              if os.path.isdir(out_dir):
+                  resized = src.resize((px, px), Image.Resampling.LANCZOS)
+                  for name in ["ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"]:
+                      resized.save(os.path.join(out_dir, name), format="PNG")
+          EOF
+          fi
 
       - name: Build Android APK
         run: |
