@@ -49,11 +49,11 @@ jobs:
           fi
           npx cap sync android
 
-      - name: Apply SahaayamGo logo as Android app icon
+      - name: Generate app icons from logo.png
         run: |
           if [ -f "logo.png" ]; then
             pip install --quiet pillow
-            python3 - << 'EOF'
+            cat << 'EOF' > make_icons.py
           import os
           from PIL import Image
 
@@ -70,10 +70,12 @@ jobs:
           for folder, px in sizes.items():
               out_dir = os.path.join(res_root, folder)
               if os.path.isdir(out_dir):
-                  resized = src.resize((px, px), Image.Resampling.LANCZOS)
-                  for name in ["ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"]:
-                      resized.save(os.path.join(out_dir, name), format="PNG")
+                  icon = src.resize((px, px), Image.Resampling.LANCZOS)
+                  icon.save(os.path.join(out_dir, "ic_launcher.png"), format="PNG")
+                  icon.save(os.path.join(out_dir, "ic_launcher_round.png"), format="PNG")
+                  icon.save(os.path.join(out_dir, "ic_launcher_foreground.png"), format="PNG")
           EOF
+            python3 make_icons.py
           fi
 
       - name: Build Android APK
