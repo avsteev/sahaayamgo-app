@@ -150,16 +150,13 @@
        ===================================================================== */
     @media (max-width: 480px) {
       html, body {
-        height: 100vh;
         height: 100dvh;
         overflow: hidden;
       }
 
       .phone-outer,
       .phone-screen {
-        height: 100vh;
         height: 100dvh;
-        min-height: 100vh;
         min-height: 100dvh;
         overflow: hidden;
       }
@@ -172,7 +169,7 @@
 
       .bottom-panel {
         flex: 0 0 auto;
-        padding: 6px 20px max(12px, env(safe-area-inset-bottom));
+        padding: 6px 20px max(14px, env(safe-area-inset-bottom));
       }
     }
 
@@ -215,8 +212,8 @@
     }
 
     .splash-logo-slot {
-      width: 332px;
-      max-width: 92%;
+      width: 204px;
+      max-width: 56vw;
       aspect-ratio: 1 / 1;
       margin: 0 auto;
       display: flex;
@@ -225,11 +222,11 @@
     }
 
     .splash-loader {
-      width: 158px;
+      width: 140px;
       height: 4px;
       border-radius: 999px;
       background: #e5efe9;
-      margin-top: 24px;
+      margin-top: 18px;
       overflow: hidden;
       position: relative;
     }
@@ -307,12 +304,12 @@
     }
 
     /* =====================================================================
-       6. COMPACT BOTTOM CONTENT PANEL
+       6. BOTTOM CONTENT PANEL (HEADLINE, SUBTITLE, BADGES, CTAs, TOGGLE)
        ===================================================================== */
     .bottom-panel {
-      flex: 0 0 auto;
+      flex: 1;
       background: linear-gradient(180deg, #f7fbf9 0%, #ffffff 34%, #ffffff 100%);
-      padding: 6px 22px 6px;
+      padding: 8px 22px 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -320,46 +317,44 @@
     }
 
     .headline-main {
-      height: 3.4rem;
-      min-height: 3.4rem;
+      height: 3.6rem;
+      min-height: 3.6rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.22rem;
+      font-size: 1.24rem;
       font-weight: 800;
-      line-height: 1.24;
+      line-height: 1.25;
       color: #0b2419;
       letter-spacing: -0.25px;
       text-align: center;
     }
 
     html[lang="ml"] .headline-main {
-      font-size: 1.12rem;
-      line-height: 1.28;
+      font-size: 1.15rem;
+      line-height: 1.3;
     }
 
     .headline-sub {
-      height: 1.6rem;
-      min-height: 1.6rem;
-      margin-top: 2px;
+      height: 1.8rem;
+      min-height: 1.8rem;
+      margin-top: 4px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: #4b5d53;
       font-weight: 500;
     }
 
-    /* =====================================================================
-       7. THREE TRUST BADGES
-       ===================================================================== */
+    /* 7. Three Trust Badges (single row, fixed 32px height) */
     .badges-row {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 5px;
       flex-wrap: nowrap;
-      margin: 10px 0 14px;
+      margin: 12px 0 16px;
       height: 32px;
     }
 
@@ -412,14 +407,12 @@
       color: #e5a11a;
     }
 
-    /* =====================================================================
-       8. INTERACTIVE ACTION BUTTONS
-       ===================================================================== */
+    /* 8. Action Buttons (Fixed 48px height) */
     .actions-wrap {
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
     }
 
     .cta-btn {
@@ -465,9 +458,7 @@
       transform: scale(0.985);
     }
 
-    /* =====================================================================
-       9. RAISED SEGMENTED LANGUAGE TOGGLE
-       ===================================================================== */
+    /* 9. Raised Segmented Language Toggle (212px × 36px pill) */
     .lang-switcher-wrap {
       margin-top: 16px;
       padding-top: 0;
@@ -527,7 +518,7 @@
   </style>
 </head>
 <body>
-  <!-- Desktop Ambient Kerala Palm & House Silhouettes -->
+  <!-- 1. Desktop Ambient Kerala Palm & House Silhouettes -->
   <div class="desktop-bg-decor" aria-hidden="true">
     <svg class="bg-silhouette-left" viewBox="0 0 240 440" fill="none">
       <path d="M58 440C62 340 72 260 66 170" stroke="#0b5d3b" stroke-width="10" stroke-linecap="round"/>
@@ -554,17 +545,22 @@
     </svg>
   </div>
 
-  <!-- Smartphone Frame -->
+  <!-- 2. Smartphone Frame -->
   <div class="phone-outer">
     <span class="side-btn vol-btn" aria-hidden="true"></span>
     <span class="side-btn pwr-btn" aria-hidden="true"></span>
 
     <div class="phone-screen">
-      <!-- Fixed 2.2s Splash Screen -->
+      <!-- 3. Splash Screen (~2.2s fade-out) -->
       <div class="splash-screen" id="splashScreen" role="status" aria-label="Loading SahaayamGo">
         <div class="splash-brand-wrap">
           <div class="splash-logo-slot" aria-hidden="true">
-            <img src="logo.png" alt="SahaayamGo Splash Logo" style="width:100%; height:100%; margin:0 auto; object-fit:contain; object-position:center; display:block;" />
+            <img
+              src="logo.png"
+              alt="SahaayamGo Splash Logo"
+              style="width:100%; height:100%; margin:0 auto; object-fit:contain; object-position:center; display:block;"
+              onerror="this.style.display='none';"
+            />
           </div>
           <div class="splash-loader" aria-hidden="true">
             <div class="splash-loader-bar"></div>
@@ -572,7 +568,7 @@
         </div>
       </div>
 
-      <!-- Expanded Flush-Top Workers Band + Curved Dual-Color SVG Wave Divider -->
+      <!-- 4. Expanded Flush-Top Workers Band + Curved Dual-Color SVG Wave Divider -->
       <div class="workers-band">
         <img
           src="workers-banner.png"
@@ -598,7 +594,7 @@
         </svg>
       </div>
 
-      <!-- Compact Bottom Panel: Headline, Subtitle, Badges, CTAs, Language Toggle -->
+      <!-- 5-8. Bottom Panel: Headline, Subtitle, Badges, CTAs, Language Toggle -->
       <main class="bottom-panel">
         <h1 class="headline-main" id="headlineText">
           Kerala's Trusted Local Workers,<br />Just a Tap Away
@@ -607,7 +603,7 @@
           Kerala's Trusted Local Workers, Just a Tap Away
         </p>
 
-        <!-- Three Trust Badges -->
+        <!-- 6. Three Trust Badges -->
         <div class="badges-row">
           <span class="badge-item badge-free">
             <span class="badge-icon" aria-hidden="true">✓</span>
@@ -623,7 +619,7 @@
           </span>
         </div>
 
-        <!-- Action Buttons -->
+        <!-- 7. Action Buttons -->
         <div class="actions-wrap">
           <button type="button" class="cta-btn is-active" id="btnFind" aria-pressed="true">
             <span id="findText">Find a Worker →</span>
@@ -633,7 +629,7 @@
           </button>
         </div>
 
-        <!-- Raised Segmented Language Toggle -->
+        <!-- 8. Raised Segmented Language Toggle (Default: English) -->
         <div class="lang-switcher-wrap">
           <div class="lang-pill-group" role="group" aria-label="Language Selector">
             <button type="button" class="lang-btn active" id="btnEn" aria-pressed="true">English</button>
