@@ -109,6 +109,40 @@ jobs:
             python3 prepare_android_branding.py "$ICON_SRC"
           fi
 
+      - name: Wire native Android back button to SahaayamGo exit modal
+        run: |
+          MAIN_ACTIVITY=$(find android/app/src -name "MainActivity.java" | head -n 1)
+          if [ -n "$MAIN_ACTIVITY" ]; then
+            cat << 'EOF' > "$MAIN_ACTIVITY"
+          package com.sahaayamgo.app;
+
+          import android.os.Bundle;
+          import androidx.activity.OnBackPressedCallback;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+
+                  getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+                      @Override
+                      public void handleOnBackPressed() {
+                          if (getBridge() != null && getBridge().getWebView() != null) {
+                              getBridge().getWebView().post(() ->
+                                  getBridge().getWebView().evaluateJavascript(
+                                      "if (typeof window.toggleExitModalFromNative === 'function') { window.toggleExitModalFromNative(); } else if (typeof window.openExitModal === 'function') { window.openExitModal(); }",
+                                      null
+                                  )
+                              );
+                          }
+                      }
+                  });
+              }
+          }
+          EOF
+          fi
+
       - name: Build Android APK
         run: |
           cd android
