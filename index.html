@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     /* =====================================================================
-       BASE RESET & TYPOGRAPHY
+       BASE RESET, TYPOGRAPHY & TEXT SELECTION LOCK
        ===================================================================== */
     * {
       box-sizing: border-box;
@@ -531,7 +531,7 @@
     }
 
     /* =====================================================================
-       10. EXIT CONFIRMATION POPUP DIALOG ("Are you sure to exit?")
+       10. EXIT CONFIRMATION POPUP DIALOG (ENGLISH-ONLY)
        ===================================================================== */
     .exit-modal-backdrop {
       position: fixed;
@@ -794,7 +794,7 @@
     </div>
   </div>
 
-  <!-- 9. Exit Confirmation Popup ("Are you sure to exit?") -->
+  <!-- 9. Exit Confirmation Popup (English-Only) -->
   <div
     class="exit-modal-backdrop"
     id="exitModalBackdrop"
@@ -814,189 +814,204 @@
   </div>
 
   <script>
-    const headlineEl = document.getElementById('headlineText');
-    const subheadlineEl = document.getElementById('subheadlineText');
-    const btnFind = document.getElementById('btnFind');
-    const btnJoin = document.getElementById('btnJoin');
-    const findText = document.getElementById('findText');
-    const joinText = document.getElementById('joinText');
-    const btnEn = document.getElementById('btnEn');
-    const btnMl = document.getElementById('btnMl');
+    (function () {
+      const headlineEl = document.getElementById('headlineText');
+      const subheadlineEl = document.getElementById('subheadlineText');
+      const btnFind = document.getElementById('btnFind');
+      const btnJoin = document.getElementById('btnJoin');
+      const findText = document.getElementById('findText');
+      const joinText = document.getElementById('joinText');
+      const btnEn = document.getElementById('btnEn');
+      const btnMl = document.getElementById('btnMl');
 
-    let currentLang = 'en';
-    let selectedAction = 'find';
+      let currentLang = 'en';
+      let selectedAction = 'find';
 
-    const copy = {
-      en: {
-        headlineHtml: "Kerala's Trusted Local Workers,<br>Just a Tap Away",
-        subtitle: "Kerala's Trusted Local Workers, Just a Tap Away",
-        find: 'Find a Worker →',
-        join: 'Join as a Worker'
-      },
-      ml: {
-        headlineHtml: 'കേരളത്തിലെ വിശ്വസ്തരായ<br>തൊഴിലാളികൾ, ഒരു ടാപ്പിൽ!',
-        subtitle: 'വിശ്വസ്തരായ പ്രാദേശിക തൊഴിലാളികൾ, ഒരു ടാപ്പിൽ',
-        find: 'തൊഴിലാളിയെ കണ്ടെത്തുക →',
-        join: 'തൊഴിലാളിയായി ചേരുക'
-      }
-    };
-
-    const EXIT_MODAL_TEXT = {
-      brand: 'SAHAAYAMGO',
-      title: 'Are you sure to exit?',
-      desc: 'Closing the app will take you back to your home screen.',
-      yes: 'Yes, Close',
-      no: 'No',
-      exitedPreview: 'Exited SahaayamGo (Preview mode)'
-    };
-
-    const exitModalBackdrop = document.getElementById('exitModalBackdrop');
-    const exitBrandPill = document.getElementById('exitBrandPill');
-    const exitModalTitle = document.getElementById('exitModalTitle');
-    const exitModalDesc = document.getElementById('exitModalDesc');
-    const btnExitYes = document.getElementById('btnExitYes');
-    const btnExitNo = document.getElementById('btnExitNo');
-
-    function syncExitModalText() {
-      if (exitBrandPill) exitBrandPill.textContent = EXIT_MODAL_TEXT.brand;
-      if (exitModalTitle) exitModalTitle.textContent = EXIT_MODAL_TEXT.title;
-      if (exitModalDesc) exitModalDesc.textContent = EXIT_MODAL_TEXT.desc;
-      if (btnExitYes) btnExitYes.textContent = EXIT_MODAL_TEXT.yes;
-      if (btnExitNo) btnExitNo.textContent = EXIT_MODAL_TEXT.no;
-    }
-
-    function openExitModal() {
-      syncExitModalText();
-      if (exitModalBackdrop) {
-        exitModalBackdrop.classList.add('open');
-      }
-    }
-    window.openExitModal = openExitModal;
-
-    function closeExitModal() {
-      if (exitModalBackdrop) {
-        exitModalBackdrop.classList.remove('open');
-      }
-    }
-    window.closeExitModal = closeExitModal;
-
-    window.toggleExitModalFromNative = function () {
-      if (exitModalBackdrop && exitModalBackdrop.classList.contains('open')) {
-        closeExitModal();
-      } else {
-        openExitModal();
-      }
-    };
-
-    function confirmExitApp() {
-      closeExitModal();
-      const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
-      if (capApp && typeof capApp.exitApp === 'function') {
-        capApp.exitApp();
-      } else if (exitModalDesc) {
-        exitModalDesc.textContent = EXIT_MODAL_TEXT.exitedPreview;
-        exitModalBackdrop.classList.add('open');
-        setTimeout(() => {
-          closeExitModal();
-          syncExitModalText();
-        }, 1200);
-      }
-    }
-
-    if (btnExitNo) {
-      btnExitNo.addEventListener('click', closeExitModal);
-    }
-
-    if (btnExitYes) {
-      btnExitYes.addEventListener('click', confirmExitApp);
-    }
-
-    if (exitModalBackdrop) {
-      exitModalBackdrop.addEventListener('click', (e) => {
-        if (e.target === exitModalBackdrop) {
-          closeExitModal();
+      const copy = {
+        en: {
+          headlineHtml: "Kerala's Trusted Local Workers,<br>Just a Tap Away",
+          subtitle: "Kerala's Trusted Local Workers, Just a Tap Away",
+          find: 'Find a Worker →',
+          join: 'Join as a Worker'
+        },
+        ml: {
+          headlineHtml: 'കേരളത്തിലെ വിശ്വസ്തരായ<br>തൊഴിലാളികൾ, ഒരു ടാപ്പിൽ!',
+          subtitle: 'വിശ്വസ്തരായ പ്രാദേശിക തൊഴിലാളികൾ, ഒരു ടാപ്പിൽ',
+          find: 'തൊഴിലാളിയെ കണ്ടെത്തുക →',
+          join: 'തൊഴിലാളിയായി ചേരുക'
         }
-      });
-    }
+      };
 
-    document.addEventListener('DOMContentLoaded', () => {
-      const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
-      if (capApp && typeof capApp.addListener === 'function') {
-        capApp.addListener('backButton', () => {
-          window.toggleExitModalFromNative();
+      const EXIT_MODAL_TEXT = {
+        brand: 'SAHAAYAMGO',
+        title: 'Are you sure to exit?',
+        desc: 'Closing the app will take you back to your home screen.',
+        yes: 'Yes, Close',
+        no: 'No',
+        exitedPreview: 'Exited SahaayamGo (Preview mode)'
+      };
+
+      const exitModalBackdrop = document.getElementById('exitModalBackdrop');
+      const exitBrandPill = document.getElementById('exitBrandPill');
+      const exitModalTitle = document.getElementById('exitModalTitle');
+      const exitModalDesc = document.getElementById('exitModalDesc');
+      const btnExitYes = document.getElementById('btnExitYes');
+      const btnExitNo = document.getElementById('btnExitNo');
+
+      function syncExitModalText() {
+        if (exitBrandPill) exitBrandPill.textContent = EXIT_MODAL_TEXT.brand;
+        if (exitModalTitle) exitModalTitle.textContent = EXIT_MODAL_TEXT.title;
+        if (exitModalDesc) exitModalDesc.textContent = EXIT_MODAL_TEXT.desc;
+        if (btnExitYes) btnExitYes.textContent = EXIT_MODAL_TEXT.yes;
+        if (btnExitNo) btnExitNo.textContent = EXIT_MODAL_TEXT.no;
+      }
+
+      function openExitModal() {
+        syncExitModalText();
+        if (exitModalBackdrop) {
+          exitModalBackdrop.classList.add('open');
+        }
+      }
+      window.openExitModal = openExitModal;
+
+      function closeExitModal() {
+        if (exitModalBackdrop) {
+          exitModalBackdrop.classList.remove('open');
+        }
+      }
+      window.closeExitModal = closeExitModal;
+
+      window.toggleExitModalFromNative = function () {
+        if (exitModalBackdrop && exitModalBackdrop.classList.contains('open')) {
+          closeExitModal();
+        } else {
+          openExitModal();
+        }
+      };
+
+      function confirmExitApp() {
+        closeExitModal();
+        const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+        if (capApp && typeof capApp.exitApp === 'function') {
+          capApp.exitApp();
+          return;
+        }
+        if (window.AndroidApp && typeof window.AndroidApp.exitApp === 'function') {
+          window.AndroidApp.exitApp();
+          return;
+        }
+        if (exitModalDesc) {
+          exitModalDesc.textContent = EXIT_MODAL_TEXT.exitedPreview;
+          if (exitModalBackdrop) {
+            exitModalBackdrop.classList.add('open');
+          }
+          setTimeout(() => {
+            closeExitModal();
+            syncExitModalText();
+          }, 1200);
+        }
+      }
+
+      if (btnExitNo) {
+        btnExitNo.addEventListener('click', closeExitModal);
+      }
+
+      if (btnExitYes) {
+        btnExitYes.addEventListener('click', confirmExitApp);
+      }
+
+      if (exitModalBackdrop) {
+        exitModalBackdrop.addEventListener('click', (e) => {
+          if (e.target === exitModalBackdrop) {
+            closeExitModal();
+          }
         });
       }
-    });
 
-    // Browser / Android WebView back navigation fallback
-    window.history.pushState({ page: 'home' }, '');
-    window.addEventListener('popstate', () => {
-      window.history.pushState({ page: 'home' }, '');
-      window.toggleExitModalFromNative();
-    });
+      document.addEventListener('DOMContentLoaded', () => {
+        const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+        if (capApp && typeof capApp.addListener === 'function') {
+          capApp.addListener('backButton', () => {
+            window.toggleExitModalFromNative();
+          });
+        }
+      });
 
-    // Desktop / Preview testing shortcut (press Escape key)
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
+      // Browser / Android WebView back navigation fallback
+      try {
+        window.history.pushState({ page: 'home' }, '');
+      } catch (err) {}
+
+      window.addEventListener('popstate', () => {
+        try {
+          window.history.pushState({ page: 'home' }, '');
+        } catch (err) {}
         window.toggleExitModalFromNative();
+      });
+
+      // Desktop / Preview testing shortcut (press Escape key)
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          window.toggleExitModalFromNative();
+        }
+      });
+
+      function renderButtonLabels() {
+        const t = copy[currentLang];
+        const isFindActive = selectedAction === 'find';
+        const isJoinActive = selectedAction === 'join';
+
+        btnFind.classList.toggle('is-active', isFindActive);
+        btnFind.classList.toggle('is-outlined', !isFindActive);
+        btnFind.setAttribute('aria-pressed', String(isFindActive));
+        findText.textContent = t.find;
+
+        btnJoin.classList.toggle('is-active', isJoinActive);
+        btnJoin.classList.toggle('is-outlined', !isJoinActive);
+        btnJoin.setAttribute('aria-pressed', String(isJoinActive));
+        joinText.textContent = t.join;
       }
-    });
 
-    function renderButtonLabels() {
-      const t = copy[currentLang];
-      const isFindActive = selectedAction === 'find';
-      const isJoinActive = selectedAction === 'join';
+      function applyLanguage(lang) {
+        currentLang = lang === 'ml' ? 'ml' : 'en';
+        document.documentElement.lang = currentLang;
 
-      btnFind.classList.toggle('is-active', isFindActive);
-      btnFind.classList.toggle('is-outlined', !isFindActive);
-      btnFind.setAttribute('aria-pressed', String(isFindActive));
-      findText.textContent = t.find;
+        const t = copy[currentLang];
+        headlineEl.innerHTML = t.headlineHtml;
+        subheadlineEl.textContent = t.subtitle;
 
-      btnJoin.classList.toggle('is-active', isJoinActive);
-      btnJoin.classList.toggle('is-outlined', !isJoinActive);
-      btnJoin.setAttribute('aria-pressed', String(isJoinActive));
-      joinText.textContent = t.join;
-    }
+        const isEn = currentLang === 'en';
+        btnEn.classList.toggle('active', isEn);
+        btnEn.setAttribute('aria-pressed', String(isEn));
+        btnMl.classList.toggle('active', !isEn);
+        btnMl.setAttribute('aria-pressed', String(!isEn));
 
-    function applyLanguage(lang) {
-      currentLang = lang === 'ml' ? 'ml' : 'en';
-      document.documentElement.lang = currentLang;
-
-      const t = copy[currentLang];
-      headlineEl.innerHTML = t.headlineHtml;
-      subheadlineEl.textContent = t.subtitle;
-
-      const isEn = currentLang === 'en';
-      btnEn.classList.toggle('active', isEn);
-      btnEn.setAttribute('aria-pressed', String(isEn));
-      btnMl.classList.toggle('active', !isEn);
-      btnMl.setAttribute('aria-pressed', String(!isEn));
-
-      syncExitModalText();
-      renderButtonLabels();
-    }
-
-    btnEn.addEventListener('click', () => applyLanguage('en'));
-    btnMl.addEventListener('click', () => applyLanguage('ml'));
-
-    btnFind.addEventListener('click', () => {
-      selectedAction = 'find';
-      renderButtonLabels();
-    });
-
-    btnJoin.addEventListener('click', () => {
-      selectedAction = 'join';
-      renderButtonLabels();
-    });
-
-    applyLanguage('en');
-
-    const splashScreen = document.getElementById('splashScreen');
-    setTimeout(() => {
-      if (splashScreen) {
-        splashScreen.classList.add('hide');
+        syncExitModalText();
+        renderButtonLabels();
       }
-    }, 2200);
+
+      btnEn.addEventListener('click', () => applyLanguage('en'));
+      btnMl.addEventListener('click', () => applyLanguage('ml'));
+
+      btnFind.addEventListener('click', () => {
+        selectedAction = 'find';
+        renderButtonLabels();
+      });
+
+      btnJoin.addEventListener('click', () => {
+        selectedAction = 'join';
+        renderButtonLabels();
+      });
+
+      applyLanguage('en');
+
+      const splashScreen = document.getElementById('splashScreen');
+      setTimeout(() => {
+        if (splashScreen) {
+          splashScreen.classList.add('hide');
+        }
+      }, 2200);
+    })();
   </script>
 </body>
 </html>
