@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     /* =====================================================================
-       BASE RESET, TYPOGRAPHY & NON-SELECTABLE SECURITY
+       BASE RESET, TYPOGRAPHY & GLOBAL TEXT-SELECTION PREVENTION
        ===================================================================== */
     * {
       box-sizing: border-box;
@@ -841,6 +841,7 @@
       }
     };
 
+    // Strictly English-only exit modal copy regardless of active page language
     const EXIT_MODAL_TEXT = {
       brand: 'SAHAAYAMGO',
       title: 'Are you sure to exit?',
@@ -880,8 +881,9 @@
 
     function confirmExitApp() {
       closeExitModal();
-      if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
-        window.Capacitor.Plugins.App.exitApp();
+      const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+      if (capApp && typeof capApp.exitApp === 'function') {
+        capApp.exitApp();
       } else if (exitModalDesc) {
         exitModalDesc.textContent = EXIT_MODAL_TEXT.exitedPreview;
         exitModalBackdrop.classList.add('open');
@@ -908,17 +910,6 @@
       });
     }
 
-    // Capacitor Android hardware back button listener
-    if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
-      window.Capacitor.Plugins.App.addListener('backButton', () => {
-        if (exitModalBackdrop && exitModalBackdrop.classList.contains('open')) {
-          closeExitModal();
-        } else {
-          openExitModal();
-        }
-      });
-    }
-
     // Browser / Android WebView back navigation fallback
     window.history.pushState({ page: 'home' }, '');
     window.addEventListener('popstate', () => {
@@ -938,6 +929,20 @@
         } else {
           openExitModal();
         }
+      }
+    });
+
+    // Capacitor Android hardware back button listener wired after DOM is ready
+    document.addEventListener('DOMContentLoaded', () => {
+      const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+      if (capApp && typeof capApp.addListener === 'function') {
+        capApp.addListener('backButton', () => {
+          if (exitModalBackdrop && exitModalBackdrop.classList.contains('open')) {
+            closeExitModal();
+          } else {
+            openExitModal();
+          }
+        });
       }
     });
 
