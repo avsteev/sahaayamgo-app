@@ -49,7 +49,7 @@ jobs:
           fi
           npx cap sync android
 
-      - name: Generate sharp transparent icon on black background
+      - name: Generate sharp icon from transparent app-icon.png
         run: |
           ICON_SRC="app-icon.png"
           if [ ! -f "$ICON_SRC" ] && [ -f "logo.png" ]; then
@@ -66,16 +66,6 @@ jobs:
           icon_path = sys.argv[1]
           src = Image.open(icon_path).convert("RGBA")
 
-          # Make near-white background transparent while preserving artwork
-          pixels = src.getdata()
-          cleaned = []
-          for r, g, b, a in pixels:
-              if a > 0 and r >= 242 and g >= 242 and b >= 242:
-                  cleaned.append((r, g, b, 0))
-              else:
-                  cleaned.append((r, g, b, a))
-          src.putdata(cleaned)
-
           bbox = src.getbbox()
           if bbox:
               src = src.crop(bbox)
@@ -88,7 +78,6 @@ jobs:
               nw = max(1, int(round(sw * scale)))
               nh = max(1, int(round(sh * scale)))
               resized = src.resize((nw, nh), Image.Resampling.LANCZOS)
-              # Slight unsharp mask to keep lines crisp on launch
               resized = resized.filter(ImageFilter.UnsharpMask(radius=0.8, percent=120, threshold=3))
               x = (px - nw) // 2
               y = (px - nh) // 2
@@ -130,5 +119,5 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: sahaayamgo-debug-apk
+          name: sahaayamgo-apk
           path: android/app/build/outputs/apk/debug/*.apk
