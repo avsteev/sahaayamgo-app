@@ -847,6 +847,12 @@
       pointer-events: none;
     }
 
+    /* Adjust second banner image slightly left so the full figure is visible */
+    .hero-slide-banner-2 {
+      width: 70%;
+      object-position: left center;
+    }
+
     .hero-slide-bg-fallback {
       display: none;
       align-items: center;
@@ -1595,7 +1601,7 @@
             </div>
             <div class="dash-brand-texts">
               <span class="dash-brand-title">SahaayamGo</span>
-              <span class="dash-brand-sub" id="dashTagline">Any job, SahaayamGo is with you</span>
+              <span class="dash-brand-sub" id="dashTagline">Any job, always here.</span>
             </div>
           </div>
 
@@ -1651,7 +1657,7 @@
                 </div>
                 <!-- Slide 2 -->
                 <div class="hero-slide">
-                  <img src="banner-2.png" alt="Nearest Local Workers" class="hero-slide-bg-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                  <img src="banner-2.png" alt="Nearest Local Workers" class="hero-slide-bg-img hero-slide-banner-2" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
                   <div class="hero-slide-bg-fallback" aria-hidden="true">
                     <svg width="240" height="192" viewBox="0 0 240 192" preserveAspectRatio="xMidYMid slice" fill="none">
                       <rect width="240" height="192" fill="#095d3c"/>
@@ -1984,7 +1990,7 @@
             authSendOtp: 'Send OTP',
             authSubmit: 'Continue to SahaayamGo →',
             authFooterNote: 'Quick demo sign-in enabled for live preview.',
-            dashTagline: 'Any job, SahaayamGo is with you',
+            dashTagline: 'Any job, always here.',
             slide1Title: "Kerala's Trusted Local Workers, Just a Tap Away!",
             slide1Sub: 'Fast, reliable local help near you',
             slide1Badge1: '100% FREE',
@@ -2060,7 +2066,7 @@
             authSendOtp: 'OTP അയക്കുക',
             authSubmit: 'SahaayamGo-ലേക്ക് തുടരുക →',
             authFooterNote: 'ലൈവ് പ്രിവ്യൂവിനായി ക്വിക്ക് ഡെമോ സൈൻ-ഇൻ ലഭ്യമാണ്.',
-            dashTagline: 'ജോലി ഏതുമാകട്ടെ, ഒപ്പമുണ്ട് SahaayamGo',
+            dashTagline: 'ഏത് ജോലിക്കും ഒപ്പമുണ്ട്.',
             slide1Title: 'കേരളത്തിലെ വിശ്വസ്തരായ തൊഴിലാളികൾ, ഒരു ടാപ്പിൽ!',
             slide1Sub: 'നിങ്ങളുടെ അടുത്തുള്ള വേഗതയേറിയ പ്രാദേശിക സഹായം',
             slide1Badge1: '100% സൗജന്യം',
@@ -2207,13 +2213,32 @@
         });
 
         var exitBackdrop = document.getElementById('exitModalBackdrop');
-        document.getElementById('btnExitNo').addEventListener('click', function () { exitBackdrop.classList.remove('open'); });
-        document.getElementById('btnExitYes').addEventListener('click', function () {
+        window.exitSahaayamApp = function () {
+          try {
+            var capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+            if (capApp && typeof capApp.exitApp === 'function') {
+              capApp.exitApp();
+              return;
+            }
+          } catch (e) {}
+          try {
+            if (navigator.app && typeof navigator.app.exitApp === 'function') {
+              navigator.app.exitApp();
+              return;
+            }
+          } catch (e) {}
+          try {
+            window.close();
+          } catch (e) {}
           document.getElementById('exitModalDesc').textContent = 'Exited SahaayamGo (Preview mode)';
           setTimeout(function () {
             exitBackdrop.classList.remove('open');
             document.getElementById('exitModalDesc').textContent = 'Closing the app will take you back to your home screen.';
           }, 1000);
+        };
+        document.getElementById('btnExitNo').addEventListener('click', function () { exitBackdrop.classList.remove('open'); });
+        document.getElementById('btnExitYes').addEventListener('click', function () {
+          window.exitSahaayamApp();
         });
         exitBackdrop.addEventListener('click', function (e) {
           if (e.target === exitBackdrop) exitBackdrop.classList.remove('open');
