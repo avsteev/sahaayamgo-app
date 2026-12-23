@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>SahaayamGo — Kerala's Trusted Local Workers</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,6 +24,7 @@
     }
 
     input,
+    select,
     textarea,
     [contenteditable="true"] {
       -webkit-user-select: text;
@@ -58,7 +59,7 @@
     @media (min-width: 481px) {
       body {
         background: linear-gradient(160deg, #f0f7f4 0%, #e6f2ed 100%);
-        padding: 26px 16px;
+        padding: 24px 16px;
       }
 
       .desktop-bg-decor {
@@ -113,14 +114,13 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      overflow-x: hidden;
+      overflow: hidden;
     }
 
     @media (min-width: 481px) {
       .phone-outer {
         width: 100%;
-        max-width: 410px;
+        max-width: 416px;
         min-height: auto;
         border-radius: 46px;
         padding: 10px;
@@ -152,16 +152,14 @@
       }
 
       .phone-screen {
-        min-height: 786px;
+        height: 810px;
+        min-height: 810px;
         border-radius: 36px;
         overflow: hidden;
         box-shadow: inset 0 0 0 2.5px #121815;
       }
     }
 
-    /* =====================================================================
-       3. MOBILE SINGLE-VIEWPORT LOCK (NO SCROLL)
-       ===================================================================== */
     @media (max-width: 480px) {
       html, body {
         height: 100dvh;
@@ -174,21 +172,10 @@
         min-height: 100dvh;
         overflow: hidden;
       }
-
-      .workers-band {
-        flex: 1 1 auto;
-        min-height: 360px;
-        height: auto;
-      }
-
-      .bottom-panel {
-        flex: 0 0 auto;
-        padding: 6px 20px max(14px, env(safe-area-inset-bottom));
-      }
     }
 
     /* =====================================================================
-       4. SPLASH SCREEN (FULL OVERLAY, 2.2s FADE-OUT)
+       3. SPLASH SCREEN (FULL OVERLAY, ~1.8s FADE-OUT + TAP TO DISMISS)
        ===================================================================== */
     .splash-screen {
       position: fixed;
@@ -205,7 +192,7 @@
       text-align: center;
       opacity: 1;
       transform: scale(1);
-      transition: opacity 0.55s ease, transform 0.55s ease, visibility 0.55s ease;
+      transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s ease;
     }
 
     .splash-screen.hide {
@@ -213,6 +200,10 @@
       transform: scale(1.03);
       visibility: hidden;
       pointer-events: none;
+    }
+
+    .splash-screen.dismissed {
+      display: none !important;
     }
 
     .splash-brand-wrap {
@@ -251,7 +242,7 @@
       width: 0%;
       border-radius: 999px;
       background: linear-gradient(90deg, #0b5d3b 0%, #076b44 55%, #d89b16 100%);
-      animation: splashProgress 2.1s ease-in-out forwards;
+      animation: splashProgress 1.65s ease-in-out forwards;
     }
 
     @keyframes splashProgress {
@@ -261,12 +252,28 @@
     }
 
     /* =====================================================================
-       5. EXPANDED FLUSH-TOP WORKERS BAND + DUAL-COLOR CURVED SVG WAVE DIVIDER
+       4. SPA VIEW SWITCHING (LANDING & DASHBOARD)
+       ===================================================================== */
+    .app-view {
+      display: none;
+      width: 100%;
+      height: 100%;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .app-view.active-view {
+      display: flex;
+    }
+
+    /* =====================================================================
+       5. LANDING VIEW STYLES
        ===================================================================== */
     .workers-band {
       position: relative;
       width: 100%;
-      height: 475px;
+      flex: 1 1 auto;
+      min-height: 330px;
       background: linear-gradient(180deg, #ffffff 0%, #eef7f2 100%);
       overflow: hidden;
       display: flex;
@@ -317,13 +324,10 @@
       display: block;
     }
 
-    /* =====================================================================
-       6. BOTTOM CONTENT PANEL (HEADLINE, SUBTITLE, BADGES, CTAs, TOGGLE)
-       ===================================================================== */
     .bottom-panel {
-      flex: 1;
+      flex: 0 0 auto;
       background: linear-gradient(180deg, #f7fbf9 0%, #ffffff 34%, #ffffff 100%);
-      padding: 8px 22px 6px;
+      padding: 6px 20px max(14px, env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -331,56 +335,55 @@
     }
 
     .headline-main {
-      height: 3.6rem;
-      min-height: 3.6rem;
+      height: 3.4rem;
+      min-height: 3.4rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.24rem;
+      font-size: 1.2rem;
       font-weight: 800;
-      line-height: 1.25;
+      line-height: 1.24;
       color: #0b2419;
       letter-spacing: -0.25px;
       text-align: center;
     }
 
     html[lang="ml"] .headline-main {
-      font-size: 1.15rem;
-      line-height: 1.3;
+      font-size: 1.12rem;
+      line-height: 1.28;
     }
 
     .headline-sub {
-      height: 1.8rem;
-      min-height: 1.8rem;
-      margin-top: 4px;
+      height: 1.65rem;
+      min-height: 1.65rem;
+      margin-top: 3px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: #4b5d53;
       font-weight: 500;
     }
 
-    /* 7. Three Trust Badges (single row, fixed 32px height) */
     .badges-row {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 5px;
       flex-wrap: nowrap;
-      margin: 12px 0 16px;
-      height: 32px;
+      margin: 10px 0 14px;
+      height: 30px;
     }
 
     .badge-item {
-      height: 32px;
-      padding: 0 12px;
+      height: 30px;
+      padding: 0 10px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      font-size: 0.75rem;
+      gap: 4px;
+      font-size: 0.72rem;
       font-weight: 700;
       line-height: 1;
       white-space: nowrap;
@@ -390,7 +393,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       line-height: 1;
     }
 
@@ -421,21 +424,20 @@
       color: #e5a11a;
     }
 
-    /* 8. Action Buttons (Fixed 48px height) */
     .actions-wrap {
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .cta-btn {
       width: 100%;
-      height: 48px;
+      height: 46px;
       border-radius: 999px;
       padding: 0 18px;
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -445,8 +447,6 @@
       white-space: nowrap;
       overflow: hidden;
       outline: none;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
       transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.14s ease;
     }
 
@@ -465,19 +465,16 @@
     }
 
     html[lang="ml"] .cta-btn {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
     .cta-btn:active {
       transform: scale(0.985);
     }
 
-    /* 9. Raised Segmented Language Toggle (212px × 36px pill) */
     .lang-switcher-wrap {
-      margin-top: 16px;
-      padding-top: 0;
-      padding-bottom: 18px;
-      margin-bottom: 0;
+      margin-top: 13px;
+      padding-bottom: 4px;
       display: flex;
       justify-content: center;
       width: 100%;
@@ -510,8 +507,6 @@
       justify-content: center;
       white-space: nowrap;
       outline: none;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
       transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
     }
 
@@ -526,12 +521,639 @@
       font-size: 0.76rem;
       color: #82948b;
       padding: 0 2px;
-      user-select: none;
       line-height: 1;
     }
 
     /* =====================================================================
-       10. EXIT CONFIRMATION POPUP DIALOG (ENGLISH-ONLY)
+       6. DASHBOARD VIEW STYLES
+       ===================================================================== */
+    .dash-top-header {
+      flex: 0 0 auto;
+      background: #ffffff;
+      padding: 12px 14px 10px;
+      border-bottom: 1px solid #e7f0ec;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 5;
+    }
+
+    .dash-brand-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .dash-brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: #eaf6f0;
+      border: 1px solid #cde5d8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .dash-brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .dash-brand-texts {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .dash-brand-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0b2419;
+      line-height: 1.15;
+      letter-spacing: -0.2px;
+    }
+
+    .dash-brand-sub {
+      font-size: 0.64rem;
+      font-weight: 600;
+      color: #4c6257;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dash-header-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .location-pill-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      background: #f2f8f5;
+      border: 1px solid #cce2d7;
+      border-radius: 999px;
+      padding: 4px 8px;
+      height: 30px;
+    }
+
+    .location-pin {
+      color: #0b5d3b;
+      font-size: 0.72rem;
+      margin-right: 3px;
+      line-height: 1;
+    }
+
+    .location-select {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: #0b2419;
+      outline: none;
+      cursor: pointer;
+      padding-right: 2px;
+    }
+
+    .notif-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid #dbeae3;
+      background: #f8fcfa;
+      color: #0b2419;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      font-size: 0.85rem;
+    }
+
+    .notif-dot {
+      position: absolute;
+      top: 5px;
+      right: 6px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #d93829;
+    }
+
+    .dash-scroll-area {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 10px 14px 14px;
+      background: linear-gradient(180deg, #f8fcfa 0%, #ffffff 35%, #f6fbf8 100%);
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .dash-scroll-area::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Auto-Sliding 4-Slide Hero Banner Carousel */
+    .hero-carousel-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 22px rgba(11, 93, 59, 0.16);
+      border: 1px solid rgba(11, 93, 59, 0.16);
+      background: linear-gradient(115deg, #075c3c 0%, #0b7a4f 60%, #c98f12 140%);
+    }
+
+    .hero-slides-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .hero-slides-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .hero-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      scroll-snap-align: start;
+      background: linear-gradient(115deg, #075c3c 0%, #0b7a4f 58%, #c98f12 135%);
+      padding: 13px 13px 54px;
+      color: #ffffff;
+      position: relative;
+      min-height: 196px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 6px;
+    }
+
+    .hero-slide-alt1 {
+      background: linear-gradient(115deg, #064d32 0%, #0c6f48 62%, #d89b16 145%);
+    }
+
+    .hero-slide-alt2 {
+      background: linear-gradient(115deg, #085639 0%, #096b45 55%, #e2a41c 140%);
+    }
+
+    .hero-slide-alt3 {
+      background: linear-gradient(115deg, #05492f 0%, #0b784e 58%, #cf9213 138%);
+    }
+
+    .hero-floating-search {
+      position: absolute;
+      left: 11px;
+      right: 11px;
+      bottom: 10px;
+      z-index: 4;
+    }
+
+    .hero-slide-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hero-slide-copy {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hero-slide-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      line-height: 1.24;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .hero-slide-sub {
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1.28;
+      margin-bottom: 8px;
+    }
+
+    .hero-mini-badges {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .hero-mini-badge {
+      font-size: 0.6rem;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .hero-mini-badge.gold {
+      background: rgba(216, 155, 22, 0.3);
+      border-color: rgba(255, 219, 125, 0.58);
+      color: #fff3cc;
+    }
+
+    .hero-slide-art {
+      width: 104px;
+      height: 90px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+    }
+
+    .hero-slide-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .hero-art-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-box-row {
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 0 7px 0 10px;
+      height: 36px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+      gap: 6px;
+    }
+
+    .search-box-icon {
+      font-size: 0.82rem;
+      color: #5b6e64;
+      flex-shrink: 0;
+    }
+
+    .search-box-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #0b2419;
+      min-width: 0;
+    }
+
+    .search-box-input::placeholder {
+      color: #778a80;
+      font-weight: 500;
+    }
+
+    .filter-mini-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 1px solid #d5e4dd;
+      background: #f2f8f5;
+      color: #0b5d3b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.72rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .filter-mini-btn.active {
+      background: #0b5d3b;
+      color: #ffffff;
+      border-color: #0b5d3b;
+    }
+
+    .carousel-dots-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 7px;
+      margin-bottom: 2px;
+    }
+
+    .carousel-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      border: none;
+      background: #c6dcd2;
+      cursor: pointer;
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+
+    .carousel-dot.active {
+      width: 18px;
+      background: #0b5d3b;
+    }
+
+    /* Highlight Strip */
+    .highlights-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin: 8px 0 11px;
+    }
+
+    .highlight-chip {
+      background: #ffffff;
+      border: 1px solid #dfece6;
+      border-radius: 11px;
+      padding: 6px 5px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(11, 93, 59, 0.04);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .highlight-chip-title {
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: #0b2419;
+      line-height: 1.15;
+    }
+
+    .highlight-chip-sub {
+      font-size: 0.58rem;
+      font-weight: 600;
+      color: #55695e;
+      line-height: 1.1;
+    }
+
+    /* Exact 3x3 Service Categories Grid */
+    .categories-grid-3x3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+
+    .category-grid-card {
+      background: #ffffff;
+      border: 1px solid #e2eee8;
+      border-radius: 14px;
+      padding: 10px 6px 9px;
+      min-height: 88px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 5px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(11, 93, 59, 0.06);
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .category-grid-card:active {
+      transform: scale(0.96);
+    }
+
+    .category-grid-card.selected {
+      border-color: #0b5d3b;
+      background: #f2fbf6;
+      box-shadow: 0 6px 14px rgba(11, 93, 59, 0.15);
+    }
+
+    .cat-svg-box {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cat-name-primary {
+      font-size: 0.71rem;
+      font-weight: 800;
+      color: #0b2419;
+      line-height: 1.15;
+    }
+
+    .cat-name-secondary {
+      font-size: 0.61rem;
+      font-weight: 600;
+      color: #4f6459;
+      line-height: 1.12;
+      display: none;
+    }
+
+    html[lang="ml"] .cat-name-secondary {
+      display: block;
+    }
+
+    .selected-category-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #eaf7f0;
+      border: 1px solid #b8decb;
+      border-radius: 12px;
+      padding: 7px 10px;
+      margin-bottom: 10px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #0b5d3b;
+    }
+
+    .selected-category-banner.show {
+      display: flex;
+    }
+
+    .clear-cat-btn {
+      border: none;
+      background: #0b5d3b;
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 0.63rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Live Request & Worker Tracking Card */
+    .track-request-card {
+      background: linear-gradient(90deg, #effaf4 0%, #f7fcf9 65%, #fff8e7 100%);
+      border: 1px solid #cce5d8;
+      border-radius: 14px;
+      padding: 9px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .track-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .track-pulse-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: #dcf3e7;
+      color: #0b5d3b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .track-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #0b2419;
+      line-height: 1.2;
+    }
+
+    .track-sub {
+      font-size: 0.59rem;
+      font-weight: 600;
+      color: #54695e;
+      line-height: 1.2;
+      margin-top: 1px;
+    }
+
+    .track-live-btn {
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0b5d3b 0%, #0b7a4f 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(11, 93, 59, 0.2);
+      flex-shrink: 0;
+    }
+
+    .dash-status-toast {
+      display: none;
+      background: #0b2419;
+      color: #ffffff;
+      border-radius: 11px;
+      padding: 7px 10px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .dash-status-toast.show {
+      display: block;
+    }
+
+    /* Bottom Navigation Bar */
+    .dash-bottom-nav {
+      flex: 0 0 auto;
+      background: #ffffff;
+      border-top: 1px solid #e3eee8;
+      padding: 6px 6px max(8px, env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      z-index: 6;
+    }
+
+    .dash-nav-btn {
+      border: none;
+      background: transparent;
+      border-radius: 10px;
+      padding: 4px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      color: #5b6e64;
+      position: relative;
+    }
+
+    .dash-nav-btn.active {
+      color: #0b5d3b;
+      font-weight: 800;
+    }
+
+    .dash-nav-btn.active::after {
+      content: "";
+      width: 6px;
+      height: 4px;
+      border-radius: 999px;
+      background: #0b5d3b;
+      margin-top: 1px;
+    }
+
+    .dash-nav-icon {
+      font-size: 0.96rem;
+      line-height: 1;
+    }
+
+    .dash-nav-label {
+      font-size: 0.63rem;
+      font-weight: 700;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .dash-nav-sub {
+      font-size: 0.52rem;
+      font-weight: 600;
+      color: #778a80;
+      line-height: 1.05;
+      white-space: nowrap;
+    }
+
+    /* =====================================================================
+       7. EXIT CONFIRMATION POPUP DIALOG (ENGLISH-ONLY)
        ===================================================================== */
     .exit-modal-backdrop {
       position: fixed;
@@ -639,8 +1261,6 @@
       justify-content: center;
       white-space: nowrap;
       outline: none;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
       transition: transform 0.12s ease, background-color 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
 
@@ -668,10 +1288,76 @@
     .exit-btn-yes:hover {
       box-shadow: 0 9px 20px rgba(11, 93, 59, 0.32);
     }
+
+    /* Action Sheet Modal for Worker Portal / Requests / Profile / Live Track */
+    .sheet-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      background: rgba(7, 28, 19, 0.52);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    .sheet-modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .sheet-modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 16px 16px 18px;
+      box-shadow: 0 18px 40px rgba(7, 36, 24, 0.25);
+      border: 1px solid #d5e7de;
+      transform: translateY(18px);
+      transition: transform 0.22s ease;
+    }
+
+    .sheet-modal-backdrop.open .sheet-modal-card {
+      transform: translateY(0);
+    }
+
+    .sheet-modal-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #0b2419;
+      margin-bottom: 6px;
+    }
+
+    .sheet-modal-body {
+      font-size: 0.78rem;
+      color: #4b5d53;
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    .sheet-modal-close {
+      width: 100%;
+      height: 38px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #0b5d3b 0%, #0b7a4f 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
-  <!-- 1. Desktop Ambient Kerala Palm & House Silhouettes -->
+  <!-- Desktop Ambient Kerala Palm & House Silhouettes -->
   <div class="desktop-bg-decor" aria-hidden="true">
     <svg class="bg-silhouette-left" viewBox="0 0 240 440" fill="none">
       <path d="M58 440C62 340 72 260 66 170" stroke="#0b5d3b" stroke-width="10" stroke-linecap="round"/>
@@ -698,13 +1384,13 @@
     </svg>
   </div>
 
-  <!-- 2. Smartphone Frame -->
+  <!-- Smartphone Frame -->
   <div class="phone-outer">
     <span class="side-btn vol-btn" aria-hidden="true"></span>
     <span class="side-btn pwr-btn" aria-hidden="true"></span>
 
     <div class="phone-screen">
-      <!-- 3. Splash Screen (~2.2s fade-out) -->
+      <!-- Splash Screen (~1.8s fade-out + tap to dismiss) -->
       <div class="splash-screen" id="splashScreen" role="status" aria-label="Loading SahaayamGo">
         <div class="splash-brand-wrap">
           <div class="splash-logo-slot" aria-hidden="true">
@@ -721,80 +1407,326 @@
         </div>
       </div>
 
-      <!-- 4. Expanded Flush-Top Workers Band + Curved Dual-Color SVG Wave Divider -->
-      <div class="workers-band">
-        <img
-          src="workers-banner.png"
-          alt="Kerala's five trusted local workers"
-          class="workers-img"
-          onerror="this.style.display='none'; document.getElementById('workersFallback').style.display='flex';"
-        />
-        <div class="workers-fallback" id="workersFallback">
-          <div class="workers-fallback-pill">workers-banner.png</div>
+      <!-- =================================================================
+           VIEW 1: LANDING SCREEN
+           ================================================================= -->
+      <section class="app-view active-view" id="landingView" aria-label="SahaayamGo Landing">
+        <div class="workers-band">
+          <img
+            src="workers-banner.png"
+            alt="Kerala's trusted local workers"
+            class="workers-img"
+            onerror="this.style.display='none'; document.getElementById('workersFallback').style.display='flex';"
+          />
+          <div class="workers-fallback" id="workersFallback">
+            <div class="workers-fallback-pill">workers-banner.png</div>
+          </div>
+
+          <svg class="wave-divider" viewBox="0 0 410 54" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="sgWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#0b8a5b" />
+                <stop offset="44%" stop-color="#18a974" />
+                <stop offset="56%" stop-color="#e5a11a" />
+                <stop offset="100%" stop-color="#f59e0b" />
+              </linearGradient>
+            </defs>
+            <path d="M0,18 Q205,60 410,18 L410,54 L0,54 Z" fill="url(#sgWaveGrad)" />
+            <path d="M0,29 Q205,64 410,29 L410,54 L0,54 Z" fill="#f7fbf9" />
+          </svg>
         </div>
 
-        <svg class="wave-divider" viewBox="0 0 410 54" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="sgWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#0b8a5b" />
-              <stop offset="44%" stop-color="#18a974" />
-              <stop offset="56%" stop-color="#e5a11a" />
-              <stop offset="100%" stop-color="#f59e0b" />
-            </linearGradient>
-          </defs>
-          <path d="M0,18 Q205,60 410,18 L410,54 L0,54 Z" fill="url(#sgWaveGrad)" />
-          <path d="M0,29 Q205,64 410,29 L410,54 L0,54 Z" fill="#f7fbf9" />
-        </svg>
-      </div>
+        <main class="bottom-panel">
+          <h1 class="headline-main" id="landingHeadline">
+            Kerala's Trusted Local Workers,<br />Just a Tap Away
+          </h1>
+          <p class="headline-sub" id="landingSubtitle">
+            Direct local connection across Kerala with zero middlemen
+          </p>
 
-      <!-- 5-8. Bottom Panel: Headline, Subtitle, Badges, CTAs, Language Toggle -->
-      <main class="bottom-panel">
-        <h1 class="headline-main" id="headlineText">
-          Kerala's Trusted Local Workers,<br />Just a Tap Away
-        </h1>
-        <p class="headline-sub" id="subheadlineText">
-          Kerala's Trusted Local Workers, Just a Tap Away
-        </p>
+          <div class="badges-row">
+            <span class="badge-item badge-free">
+              <span class="badge-icon" aria-hidden="true">✓</span>
+              <span id="badgeFreeText">100% Free</span>
+            </span>
+            <span class="badge-item badge-zero">
+              <span class="badge-icon" aria-hidden="true">✓</span>
+              <span id="badgeZeroText">Zero Commission</span>
+            </span>
+            <span class="badge-item badge-verified">
+              <span class="badge-icon" aria-hidden="true">★</span>
+              <span id="badgeVerifiedText">Verified IDs</span>
+            </span>
+          </div>
 
-        <!-- 6. Three Trust Badges -->
-        <div class="badges-row">
-          <span class="badge-item badge-free">
-            <span class="badge-icon" aria-hidden="true">✓</span>
-            <span>100% Free</span>
-          </span>
-          <span class="badge-item badge-zero">
-            <span class="badge-icon" aria-hidden="true">✓</span>
-            <span>Zero Commission</span>
-          </span>
-          <span class="badge-item badge-verified">
-            <span class="badge-icon" aria-hidden="true">★</span>
-            <span>Verified IDs</span>
-          </span>
-        </div>
+          <div class="actions-wrap">
+            <button type="button" class="cta-btn is-active" id="btnFind" aria-pressed="true">
+              <span id="findText">Find a Worker →</span>
+            </button>
+            <button type="button" class="cta-btn is-outlined" id="btnJoin" aria-pressed="false">
+              <span id="joinText">Join as a Worker</span>
+            </button>
+          </div>
 
-        <!-- 7. Action Buttons -->
-        <div class="actions-wrap">
-          <button type="button" class="cta-btn is-active" id="btnFind" aria-pressed="true">
-            <span id="findText">Find a Worker →</span>
-          </button>
-          <button type="button" class="cta-btn is-outlined" id="btnJoin" aria-pressed="false">
-            <span id="joinText">Join as a Worker</span>
-          </button>
-        </div>
+          <div class="lang-switcher-wrap">
+            <div class="lang-pill-group" role="group" aria-label="Language Selector">
+              <button type="button" class="lang-btn active" id="btnEn" aria-pressed="true">English</button>
+              <span class="lang-sep" aria-hidden="true">·</span>
+              <button type="button" class="lang-btn" id="btnMl" aria-pressed="false">മലയാളം</button>
+            </div>
+          </div>
+        </main>
+      </section>
 
-        <!-- 8. Raised Segmented Language Toggle (Default: English) -->
-        <div class="lang-switcher-wrap">
-          <div class="lang-pill-group" role="group" aria-label="Language Selector">
-            <button type="button" class="lang-btn active" id="btnEn" aria-pressed="true">English</button>
-            <span class="lang-sep" aria-hidden="true">·</span>
-            <button type="button" class="lang-btn" id="btnMl" aria-pressed="false">മലയാളം</button>
+      <!-- =================================================================
+           VIEW 2: INTERACTIVE DASHBOARD SCREEN
+           ================================================================= -->
+      <section class="app-view" id="dashboardView" aria-label="SahaayamGo Dashboard">
+        <!-- Top Header -->
+        <header class="dash-top-header">
+          <div class="dash-brand-left" id="dashBrandHome" title="Back to Landing">
+            <div class="dash-brand-icon">
+              <img
+                src="app-icon.png"
+                alt="SahaayamGo"
+                onerror="this.onerror=null; this.src='logo.png';"
+              />
+            </div>
+            <div class="dash-brand-texts">
+              <span class="dash-brand-title">SahaayamGo</span>
+              <span class="dash-brand-sub" id="dashTagline">Any job, SahaayamGo is with you</span>
+            </div>
+          </div>
+
+          <div class="dash-header-right">
+            <div class="location-pill-wrap">
+              <span class="location-pin" aria-hidden="true">📍</span>
+              <select class="location-select" id="locationSelect" aria-label="Select Location">
+                <option value="Palakkad, Kerala" selected>Palakkad, Kerala</option>
+                <option value="Kochi, Kerala">Kochi, Kerala</option>
+                <option value="Thrissur, Kerala">Thrissur, Kerala</option>
+                <option value="Kozhikode, Kerala">Kozhikode, Kerala</option>
+                <option value="Thiruvananthapuram, Kerala">Trivandrum, Kerala</option>
+              </select>
+            </div>
+
+            <button type="button" class="notif-btn" id="btnNotif" aria-label="Notifications">
+              <span aria-hidden="true">🔔</span>
+              <span class="notif-dot" aria-hidden="true"></span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Scrollable Dashboard Content -->
+        <div class="dash-scroll-area" id="dashScrollArea">
+          <!-- Auto-Sliding 4-Slide Hero Banner Carousel with Floating Search Bar -->
+          <div class="hero-carousel-wrap" id="heroCarouselWrap">
+            <div class="hero-slides-track" id="heroSlidesTrack">
+              <!-- Slide 1: workers-banner.png -->
+              <div class="hero-slide">
+                <div class="hero-slide-top">
+                  <div class="hero-slide-copy">
+                    <div class="hero-slide-title" id="slide1Title">Kerala's Trusted Local Workers, Just a Tap Away!</div>
+                    <div class="hero-slide-sub" id="slide1Sub">Fast, reliable local help near you</div>
+                    <div class="hero-mini-badges">
+                      <span class="hero-mini-badge" id="slide1Badge1">100% FREE SERVICE NETWORK</span>
+                      <span class="hero-mini-badge gold" id="slide1Badge2">★ Verified IDs</span>
+                    </div>
+                  </div>
+                  <div class="hero-slide-art">
+                    <img
+                      src="workers-banner.png"
+                      alt="Trusted Workers"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    />
+                    <div class="hero-art-fallback" style="display:none;" aria-hidden="true">
+                      <svg width="58" height="58" viewBox="0 0 64 64" fill="none">
+                        <circle cx="32" cy="24" r="12" fill="#FACC15" stroke="#ffffff" stroke-width="2.5"/>
+                        <path d="M12 52c0-11 9-18 20-18s20 7 20 18" fill="#109856" stroke="#ffffff" stroke-width="2.5"/>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 2: banner-2.png -->
+              <div class="hero-slide hero-slide-alt1">
+                <div class="hero-slide-top">
+                  <div class="hero-slide-copy">
+                    <div class="hero-slide-title" id="slide2Title">Instant Live Alerts &amp; Zero Commission</div>
+                    <div class="hero-slide-sub" id="slide2Sub">Direct customer-to-worker connection, audible live job alerts, no middlemen fees</div>
+                    <div class="hero-mini-badges">
+                      <span class="hero-mini-badge" id="slide2Badge1">ZERO MIDDLEMEN FEES</span>
+                      <span class="hero-mini-badge gold" id="slide2Badge2">🔔 Live Alerts</span>
+                    </div>
+                  </div>
+                  <div class="hero-slide-art">
+                    <img
+                      src="banner-2.png"
+                      alt="Instant Live Alerts"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    />
+                    <div class="hero-art-fallback" style="display:none;" aria-hidden="true">
+                      <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+                        <circle cx="32" cy="32" r="22" stroke="#FDE047" stroke-width="2.5" stroke-dasharray="6 4"/>
+                        <path d="M32 14c-7 0-12 5-12 12v8l-4 6h32l-4-6v-8c0-7-5-12-12-12z" fill="#FACC15" stroke="#ffffff" stroke-width="2"/>
+                        <circle cx="32" cy="46" r="4" fill="#ffffff"/>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 3: banner-3.png -->
+              <div class="hero-slide hero-slide-alt2">
+                <div class="hero-slide-top">
+                  <div class="hero-slide-copy">
+                    <div class="hero-slide-title" id="slide3Title">Verified IDs &amp; Live GPS Tracking</div>
+                    <div class="hero-slide-sub" id="slide3Sub">Track worker movement, queue status, and OTP verification before work starts</div>
+                    <div class="hero-mini-badges">
+                      <span class="hero-mini-badge" id="slide3Badge1">LIVE GPS &amp; QUEUE</span>
+                      <span class="hero-mini-badge gold" id="slide3Badge2">✓ OTP Verified</span>
+                    </div>
+                  </div>
+                  <div class="hero-slide-art">
+                    <img
+                      src="banner-3.png"
+                      alt="Live GPS Tracking"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    />
+                    <div class="hero-art-fallback" style="display:none;" aria-hidden="true">
+                      <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+                        <path d="M32 8c-10 0-18 8-18 18 0 13 18 30 18 30s18-17 18-30c0-10-8-18-18-18z" fill="#34D399" stroke="#ffffff" stroke-width="2.5"/>
+                        <circle cx="32" cy="26" r="7" fill="#FACC15" stroke="#064e3b" stroke-width="2"/>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Slide 4: banner-4.png -->
+              <div class="hero-slide hero-slide-alt3">
+                <div class="hero-slide-top">
+                  <div class="hero-slide-copy">
+                    <div class="hero-slide-title" id="slide4Title">500+ Skilled Workers Across Kerala</div>
+                    <div class="hero-slide-sub" id="slide4Sub">Electricians, Plumbers, AC Mechanics, Carpenters, Masons &amp; more near you</div>
+                    <div class="hero-mini-badges">
+                      <span class="hero-mini-badge" id="slide4Badge1">PALAKKAD &amp; KERALA</span>
+                      <span class="hero-mini-badge gold" id="slide4Badge2">⭐ Top Rated</span>
+                    </div>
+                  </div>
+                  <div class="hero-slide-art">
+                    <img
+                      src="banner-4.png"
+                      alt="Skilled Workers Across Kerala"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    />
+                    <div class="hero-art-fallback" style="display:none;" aria-hidden="true">
+                      <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+                        <path d="M32 10l6.2 12.6L52 24.6l-10 9.8 2.4 13.8L32 41.6 19.6 48.2 22 34.4 12 24.6l13.8-2L32 10z" fill="#FACC15" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating White Search Bar inside bottom edge of banner card -->
+            <div class="hero-floating-search">
+              <div class="search-box-row">
+                <span class="search-box-icon" aria-hidden="true">🔍</span>
+                <input
+                  type="text"
+                  class="search-box-input"
+                  id="workerSearchInput"
+                  placeholder="Search worker or job (Electrician, Plumber, AC...)"
+                  autocomplete="off"
+                />
+                <button type="button" class="filter-mini-btn" id="btnVerifiedFilter" title="Verified Only">⚙</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Carousel Dot Indicators (4 slides) -->
+          <div class="carousel-dots-row" role="tablist" aria-label="Banner Slides">
+            <button type="button" class="carousel-dot active" data-slide="0" aria-label="Slide 1"></button>
+            <button type="button" class="carousel-dot" data-slide="1" aria-label="Slide 2"></button>
+            <button type="button" class="carousel-dot" data-slide="2" aria-label="Slide 3"></button>
+            <button type="button" class="carousel-dot" data-slide="3" aria-label="Slide 4"></button>
+          </div>
+
+          <!-- 3-Card Stat Highlight Strip -->
+          <div class="highlights-strip">
+            <div class="highlight-chip">
+              <span class="highlight-chip-title" id="hl1Title">👷 500+ Workers</span>
+              <span class="highlight-chip-sub" id="hl1Sub">Across Kerala</span>
+            </div>
+            <div class="highlight-chip">
+              <span class="highlight-chip-title" id="hl2Title">📡 Instant</span>
+              <span class="highlight-chip-sub" id="hl2Sub">Live Alerts</span>
+            </div>
+            <div class="highlight-chip">
+              <span class="highlight-chip-title" id="hl3Title">⭐ Real Customer</span>
+              <span class="highlight-chip-sub" id="hl3Sub">Ratings</span>
+            </div>
+          </div>
+
+          <!-- Active Selection Banner (when user taps a category) -->
+          <div class="selected-category-banner" id="selectedCatBanner">
+            <span id="selectedCatText">Selected: Electrician</span>
+            <button type="button" class="clear-cat-btn" id="btnClearCat">Reset</button>
+          </div>
+
+          <!-- EXACT 3x3 Service Categories Grid -->
+          <div class="categories-grid-3x3" id="categoriesGrid" aria-label="Service Categories"></div>
+
+          <!-- Status / Action Feedback Banner -->
+          <div class="dash-status-toast" id="dashStatusToast"></div>
+
+          <!-- Live Request & Worker Tracking Card -->
+          <div class="track-request-card" id="trackRequestCard">
+            <div class="track-left">
+              <div class="track-pulse-icon" aria-hidden="true">📡</div>
+              <div>
+                <div class="track-title" id="trackCardTitle">Track My Work Request &amp; Worker</div>
+                <div class="track-sub" id="trackCardSub">Live GPS Movement · Queue Status · OTP Verification</div>
+              </div>
+            </div>
+            <button type="button" class="track-live-btn" id="btnTrackLive">Track Live →</button>
           </div>
         </div>
-      </main>
+
+        <!-- 4-Tab Bottom Navigation Bar -->
+        <nav class="dash-bottom-nav" aria-label="Dashboard Navigation">
+          <button type="button" class="dash-nav-btn active" data-tab="find" id="navFindWorker">
+            <span class="dash-nav-icon" aria-hidden="true">🔍</span>
+            <span class="dash-nav-label" id="navLblFind">Find Worker</span>
+            <span class="dash-nav-sub" id="navSubFind">Home Services</span>
+          </button>
+
+          <button type="button" class="dash-nav-btn" data-tab="portal" id="navWorkerPortal">
+            <span class="dash-nav-icon" aria-hidden="true">🛠️</span>
+            <span class="dash-nav-label" id="navLblPortal">Worker Portal</span>
+            <span class="dash-nav-sub" id="navSubPortal">Worker login/register</span>
+          </button>
+
+          <button type="button" class="dash-nav-btn" data-tab="requests" id="navMyRequests">
+            <span class="dash-nav-icon" aria-hidden="true">📋</span>
+            <span class="dash-nav-label" id="navLblRequests">My Requests</span>
+            <span class="dash-nav-sub" id="navSubRequests">Tracking &amp; History</span>
+          </button>
+
+          <button type="button" class="dash-nav-btn" data-tab="profile" id="navProfileHelp">
+            <span class="dash-nav-icon" aria-hidden="true">👤</span>
+            <span class="dash-nav-label" id="navLblProfile">Profile / Help</span>
+            <span class="dash-nav-sub" id="navSubProfile">Account &amp; Support</span>
+          </button>
+        </nav>
+      </section>
     </div>
   </div>
 
-  <!-- 9. Exit Confirmation Popup (English-Only) -->
+  <!-- Exit Confirmation Popup (English-Only) -->
   <div
     class="exit-modal-backdrop"
     id="exitModalBackdrop"
@@ -813,10 +1745,182 @@
     </div>
   </div>
 
+  <!-- Action Sheet Modal -->
+  <div class="sheet-modal-backdrop" id="sheetModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="sheetModalTitle">
+    <div class="sheet-modal-card">
+      <h3 class="sheet-modal-title" id="sheetModalTitle">SahaayamGo</h3>
+      <p class="sheet-modal-body" id="sheetModalBody"></p>
+      <button type="button" class="sheet-modal-close" id="btnCloseSheet">OK</button>
+    </div>
+  </div>
+
   <script>
     (function () {
-      const headlineEl = document.getElementById('headlineText');
-      const subheadlineEl = document.getElementById('subheadlineText');
+      /* =====================================================================
+         STATE & DATA DEFINITIONS (DEFAULT: STRICTLY ENGLISH ON LOAD)
+         ===================================================================== */
+      let currentLang = 'en';
+      let currentView = 'landing';
+      let selectedAction = 'find';
+      let selectedCategoryId = null;
+      let verifiedOnlyFilter = false;
+      let searchQuery = '';
+
+      const CATEGORIES = [
+        {
+          id: 'electrician',
+          en: 'Electrician',
+          ml: 'ഇലക്ട്രീഷ്യൻ',
+          svg: `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><path d="M20.5 3L7.5 20h8.5l-1.5 13L28.5 15h-8.5L20.5 3z" fill="#FACC15" stroke="#1F2937" stroke-width="2" stroke-linejoin="round"/></svg>`
+        },
+        {
+          id: 'plumber',
+          en: 'Plumber',
+          ml: 'പ്ലംബർ',
+          svg: `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><path d="M22.5 6.5a6.5 6.5 0 0 0-8.2 8.2L7 22a2.8 2.8 0 0 0 4 4l7.3-7.3a6.5 6.5 0 0 0 8.2-8.2l-3.6 3.6-3-3 3.6-3.6z" fill="#CBD5E1" stroke="#1F2937" stroke-width="1.9" stroke-linejoin="round"/><path d="M27.5 19c0 0-4 4.8-4 7.5a4 4 0 0 0 8 0c0-2.7-4-7.5-4-7.5z" fill="#38BDF8" stroke="#1F2937" stroke-width="1.7"/></svg>`
+        },
+        {
+          id: 'ac_fridge',
+          en: 'AC & Fridge',
+          ml: 'എസി മെക്കാനിക്ക്',
+          svg: `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="4" y="7" width="28" height="12" rx="3" fill="#F1F5F9" stroke="#1F2937" stroke-width="1.9"/><path d="M8 14h20" stroke="#64748B" stroke-width="1.6" stroke-linecap="round"/><circle cx="27" cy="11" r="1.2" fill="#22C55E"/><path d="M18 22v9M13.5 24.5l9 4.5M22.5 24.5l-9 4.5" stroke="#0EA5E9" stroke-width="2" stroke-linecap="round"/></svg>`
+        },
+        {
+          id: 'auto_taxi',
+          en: 'Auto & Taxi',
+          ml: 'ഓട്ടോ & ടാക്സി',
+          svg: `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><path d="M11 10h14l3 7H8l3-7z" fill="#FEF08A" stroke="#1F2937" stroke-width="1.8" stroke-linejoin="round"/><rect x="6" y="17" width="24" height="10" rx="3" fill="#FACC15" stroke="#1F2937" stroke-width="1.9"/><path d="M12.5 12h11l1.5 4h-14l1.5-4z" fill="#7DD3FC"/><circle cx="10.5" cy="22" r="2" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.4"/><circle cx="25.5" cy="22" r="2" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.4"/><rect x="9" y="27" width="4" height="3.5" rx="1" fill="#1F2937"/><rect x="23" y="27" width="4" height="3.5" rx="1" fill="#1F2937"/></svg>`
+        },
+        {
+          id: 'carpenter',
+          en: 'Carpenter',
+          ml: 'കാർപെന്റർ',
+          svg: `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><path d="M10 27l13-13" stroke="#92400E" stroke-width="4" stroke-linecap="round"/><path d="M18 8l10 10-3 3-10-10 3-3z" fill="#94A3B8" stroke="#1F2937" stroke-width="1.7" stroke-linejoin="round"/><path d="M25 27L12 14l-3 3 13 13 3-3z" fill="#CBD5E1" stroke="#1F2937" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 10l4 4" stroke="#B45309" stroke-width="4" stroke-linecap="round"/></svg>`
+        },
+        {
+          id: 'mason',
+          en: 'Mason / Construction',
+          ml: 'മേസൺ',
+          svg: `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect x="4" y="21" width="12" height="7" rx="1" fill="#EA580C" stroke="#1F2937" stroke-width="1.6"/><rect x="16" y="21" width="12" height="7" rx="1" fill="#F97316" stroke="#1F2937" stroke-width="1.6"/><rect x="9" y="14" width="12" height="7" rx="1" fill="#F97316" stroke="#1F2937" stroke-width="1.6"/><path d="M26 7l-4 7 6 3 4-7-6-3z" fill="#CBD5E1" stroke="#1F2937" stroke-width="1.5" stroke-linejoin="round"/><path d="M22 14l-2 4" stroke="#92400E" stroke-width="2.6" stroke-linecap="round"/></svg>`
+        },
+        {
+          id: 'painter',
+          en: 'Painter',
+          ml: 'പെയിന്റർ',
+          svg: `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><path d="M22 6l8 8-7 7-8-8 7-7z" fill="#F59E0B" stroke="#1F2937" stroke-width="1.8" stroke-linejoin="round"/><path d="M15 13l8 8-3 3c-2.5 2.5-7 1-8.5-.5S9.5 18 12 15.5l3-2.5z" fill="#38BDF8" stroke="#1F2937" stroke-width="1.7"/><path d="M12.5 23.5L7 29" stroke="#92400E" stroke-width="4.2" stroke-linecap="round"/></svg>`
+        },
+        {
+          id: 'cleaning',
+          en: 'Cleaning & Pest',
+          ml: 'ക്ലീനിംഗ്',
+          svg: `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><path d="M18 6l-5 16" stroke="#92400E" stroke-width="3.2" stroke-linecap="round"/><path d="M9 20l9 3-3 8-9-3 3-8z" fill="#FACC15" stroke="#1F2937" stroke-width="1.7" stroke-linejoin="round"/><path d="M22 19h8l-1 10h-6l-1-10z" fill="#38BDF8" stroke="#1F2937" stroke-width="1.7" stroke-linejoin="round"/><circle cx="24" cy="11" r="1.8" fill="#FACC15"/><circle cx="29" cy="14" r="1.4" fill="#38BDF8"/></svg>`
+        },
+        {
+          id: 'puncture',
+          en: 'Mobile Puncture',
+          ml: 'പഞ്ചർ സർവീസ്',
+          svg: `<svg width="36" height="36" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="12.5" fill="#334155" stroke="#1F2937" stroke-width="2"/><circle cx="18" cy="18" r="7.5" fill="#E2E8F0" stroke="#1F2937" stroke-width="1.8"/><circle cx="18" cy="18" r="2.6" fill="#475569"/><path d="M18 10.5v15M10.5 18h15" stroke="#475569" stroke-width="1.5"/></svg>`
+        }
+      ];
+
+      const UI_COPY = {
+        en: {
+          landingHeadline: "Kerala's Trusted Local Workers,<br>Just a Tap Away",
+          landingSub: "Direct local connection across Kerala with zero middlemen",
+          badgeFree: "100% Free",
+          badgeZero: "Zero Commission",
+          badgeVerified: "Verified IDs",
+          findBtn: "Find a Worker →",
+          joinBtn: "Join as a Worker",
+          dashTagline: "Any job, SahaayamGo is with you",
+          slide1Title: "Kerala's Trusted Local Workers, Just a Tap Away!",
+          slide1Sub: "Fast, reliable local help near you",
+          slide1Badge1: "100% FREE SERVICE NETWORK",
+          slide1Badge2: "★ Verified IDs",
+          slide2Title: "Instant Live Alerts & Zero Commission",
+          slide2Sub: "Direct customer-to-worker connection, audible live job alerts, no middlemen fees",
+          slide2Badge1: "ZERO MIDDLEMEN FEES",
+          slide2Badge2: "🔔 Live Alerts",
+          slide3Title: "Verified IDs & Live GPS Tracking",
+          slide3Sub: "Track worker movement, queue status, and OTP verification before work starts",
+          slide3Badge1: "LIVE GPS & QUEUE",
+          slide3Badge2: "✓ OTP Verified",
+          slide4Title: "500+ Skilled Workers Across Kerala",
+          slide4Sub: "Electricians, Plumbers, AC Mechanics, Carpenters, Masons & more near you",
+          slide4Badge1: "PALAKKAD & KERALA",
+          slide4Badge2: "⭐ Top Rated",
+          searchPlaceholder: "Search worker or job (Electrician, Plumber, AC...)",
+          hl1Title: "👷 500+ Workers",
+          hl1Sub: "Across Kerala",
+          hl2Title: "📡 Instant",
+          hl2Sub: "Live Alerts",
+          hl3Title: "⭐ Real Customer",
+          hl3Sub: "Ratings",
+          resetBtn: "Reset",
+          trackTitle: "Track My Work Request & Worker",
+          trackSub: "Live GPS Movement · Queue Status · OTP Verification",
+          trackBtn: "Track Live →",
+          navFind: "Find Worker",
+          navSubFind: "Home Services",
+          navPortal: "Worker Portal",
+          navSubPortal: "Worker login/register",
+          navRequests: "My Requests",
+          navSubRequests: "Tracking & History",
+          navProfile: "Profile / Help",
+          navSubProfile: "Account & Support"
+        },
+        ml: {
+          landingHeadline: "കേരളത്തിലെ വിശ്വസ്തരായ<br>തൊഴിലാളികൾ, ഒരു ടാപ്പിൽ!",
+          landingSub: "ഇടനിലക്കാരില്ലാതെ കേരളത്തിലുടനീളം നേരിട്ടുള്ള സേവനം",
+          badgeFree: "100% സൗജന്യം",
+          badgeZero: "കമ്മീഷൻ ഇല്ല",
+          badgeVerified: "വെരിഫൈഡ് ഐഡി",
+          findBtn: "തൊഴിലാളിയെ കണ്ടെത്തുക →",
+          joinBtn: "തൊഴിലാളിയായി ചേരുക",
+          dashTagline: "ജോലി ഏതുമാകട്ടെ, ഒപ്പമുണ്ട് SahaayamGo",
+          slide1Title: "കേരളത്തിലെ വിശ്വസ്തരായ തൊഴിലാളികൾ, ഒരു ടാപ്പിൽ!",
+          slide1Sub: "നിങ്ങളുടെ അടുത്തുള്ള വേഗതയേറിയ പ്രാദേശിക സഹായം",
+          slide1Badge1: "100% സൗജന്യ സർവീസ് ശൃംഖല",
+          slide1Badge2: "★ വെരിഫൈഡ് ഐഡി",
+          slide2Title: "തത്സമയ അലേർട്ടുകൾ & കമ്മീഷൻ ഇല്ല",
+          slide2Sub: "നേരിട്ടുള്ള ബന്ധം, ശബ്ദമുള്ള ജോബ് അലേർട്ടുകൾ, ഇടനിലക്കാരില്ല",
+          slide2Badge1: "ഇടനിലക്കാരില്ല",
+          slide2Badge2: "🔔 ലൈവ് അലേർട്ട്",
+          slide3Title: "വെരിഫൈഡ് ഐഡി & ലൈവ് ജിപിഎസ് ട്രാക്കിംഗ്",
+          slide3Sub: "തൊഴിലാളിയുടെ നീക്കവും ക്യൂ സ്റ്റാറ്റസും ഒടിപി വെരിഫിക്കേഷനും",
+          slide3Badge1: "ലൈവ് ജിപിഎസ് & ക്യൂ",
+          slide3Badge2: "✓ ഒടിപി പരിശോധന",
+          slide4Title: "കേരളത്തിലുടനീളം 500+ വിദഗ്ധ തൊഴിലാളികൾ",
+          slide4Sub: "ഇലക്ട്രീഷ്യൻ, പ്ലംബർ, എസി മെക്കാനിക്ക്, കാർപെന്റർ, മേസൺ എന്നിവർ",
+          slide4Badge1: "പാലക്കാട് & കേരളം",
+          slide4Badge2: "⭐ ടോപ്പ് റേറ്റഡ്",
+          searchPlaceholder: "തൊഴിലാളിയെയോ ജോലിയെയോ തിരയുക (ഇലക്ട്രീഷ്യൻ, പ്ലംബർ...)",
+          hl1Title: "👷 500+ തൊഴിലാളികൾ",
+          hl1Sub: "കേരളത്തിലുടനീളം",
+          hl2Title: "📡 തത്സമയ",
+          hl2Sub: "ലൈവ് അലേർട്ട്",
+          hl3Title: "⭐ ഉപഭോക്തൃ",
+          hl3Sub: "റേറ്റിംഗ്",
+          resetBtn: "റീസെറ്റ്",
+          trackTitle: "വർക്ക് റിക്വസ്റ്റ് & വർക്കർ ട്രാക്ക് ചെയ്യുക",
+          trackSub: "ലൈവ് ജിപിഎസ് · ക്യൂ സ്റ്റാറ്റസ് · ഒടിപി വെരിഫിക്കേഷൻ",
+          trackBtn: "ലൈവ് ട്രാക്ക് →",
+          navFind: "വർക്കറെ തേടുക",
+          navSubFind: "ഹോം സർവീസ്",
+          navPortal: "വർക്കർ പോർട്ടൽ",
+          navSubPortal: "ലോഗിൻ / രജിസ്റ്റർ",
+          navRequests: "എന്റെ റിക്വസ്റ്റുകൾ",
+          navSubRequests: "ട്രാക്കിംഗ് & ഹിസ്റ്ററി",
+          navProfile: "പ്രൊഫൈൽ / സഹായം",
+          navSubProfile: "അക്കൗണ്ട് & സഹായം"
+        }
+      };
+
+      /* =====================================================================
+         DOM REFERENCES
+         ===================================================================== */
+      const landingView = document.getElementById('landingView');
+      const dashboardView = document.getElementById('dashboardView');
       const btnFind = document.getElementById('btnFind');
       const btnJoin = document.getElementById('btnJoin');
       const findText = document.getElementById('findText');
@@ -824,24 +1928,413 @@
       const btnEn = document.getElementById('btnEn');
       const btnMl = document.getElementById('btnMl');
 
-      let currentLang = 'en';
-      let selectedAction = 'find';
+      const categoriesGrid = document.getElementById('categoriesGrid');
+      const selectedCatBanner = document.getElementById('selectedCatBanner');
+      const selectedCatText = document.getElementById('selectedCatText');
+      const btnClearCat = document.getElementById('btnClearCat');
+      const workerSearchInput = document.getElementById('workerSearchInput');
+      const btnVerifiedFilter = document.getElementById('btnVerifiedFilter');
+      const dashStatusToast = document.getElementById('dashStatusToast');
+      const locationSelect = document.getElementById('locationSelect');
+      const heroCarouselWrap = document.getElementById('heroCarouselWrap');
+      const heroSlidesTrack = document.getElementById('heroSlidesTrack');
+      const carouselDots = Array.from(document.querySelectorAll('.carousel-dot'));
+      const TOTAL_SLIDES = 4;
+      let currentSlideIdx = 0;
+      let autoSlideTimer = null;
 
-      const copy = {
-        en: {
-          headlineHtml: "Kerala's Trusted Local Workers,<br>Just a Tap Away",
-          subtitle: "Kerala's Trusted Local Workers, Just a Tap Away",
-          find: 'Find a Worker →',
-          join: 'Join as a Worker'
-        },
-        ml: {
-          headlineHtml: 'കേരളത്തിലെ വിശ്വസ്തരായ<br>തൊഴിലാളികൾ, ഒരു ടാപ്പിൽ!',
-          subtitle: 'വിശ്വസ്തരായ പ്രാദേശിക തൊഴിലാളികൾ, ഒരു ടാപ്പിൽ',
-          find: 'തൊഴിലാളിയെ കണ്ടെത്തുക →',
-          join: 'തൊഴിലാളിയായി ചേരുക'
+      const sheetModalBackdrop = document.getElementById('sheetModalBackdrop');
+      const sheetModalTitle = document.getElementById('sheetModalTitle');
+      const sheetModalBody = document.getElementById('sheetModalBody');
+      const btnCloseSheet = document.getElementById('btnCloseSheet');
+
+      function openSheetModal(title, bodyText) {
+        if (sheetModalTitle) sheetModalTitle.textContent = title;
+        if (sheetModalBody) sheetModalBody.textContent = bodyText;
+        if (sheetModalBackdrop) sheetModalBackdrop.classList.add('open');
+      }
+
+      function closeSheetModal() {
+        if (sheetModalBackdrop) sheetModalBackdrop.classList.remove('open');
+      }
+
+      if (btnCloseSheet) {
+        btnCloseSheet.addEventListener('click', closeSheetModal);
+      }
+
+      if (sheetModalBackdrop) {
+        sheetModalBackdrop.addEventListener('click', (e) => {
+          if (e.target === sheetModalBackdrop) {
+            closeSheetModal();
+          }
+        });
+      }
+
+      /* =====================================================================
+         VIEW SWITCHING (LANDING <-> DASHBOARD)
+         ===================================================================== */
+      function setActiveView(viewName, syncHistory) {
+        currentView = viewName === 'dashboard' ? 'dashboard' : 'landing';
+        if (landingView) {
+          landingView.classList.toggle('active-view', currentView === 'landing');
         }
-      };
+        if (dashboardView) {
+          dashboardView.classList.toggle('active-view', currentView === 'dashboard');
+        }
+        if (syncHistory) {
+          try {
+            window.history.pushState({ view: currentView }, '');
+          } catch (err) {}
+        }
+      }
 
+      if (btnFind) {
+        btnFind.addEventListener('click', () => {
+          selectedAction = 'find';
+          renderLandingButtons();
+          setActiveView('dashboard', true);
+        });
+      }
+
+      if (btnJoin) {
+        btnJoin.addEventListener('click', () => {
+          selectedAction = 'join';
+          renderLandingButtons();
+          setActiveView('dashboard', true);
+          showToastMessage(
+            currentLang === 'ml'
+              ? 'വർക്കർ രജിസ്ട്രേഷൻ: കമ്മീഷൻ ഇല്ലാതെ ചേരാം'
+              : 'Worker Registration: Join local workers with 0% commission'
+          );
+        });
+      }
+
+      const dashBrandHome = document.getElementById('dashBrandHome');
+      if (dashBrandHome) {
+        dashBrandHome.addEventListener('click', () => {
+          setActiveView('landing', false);
+        });
+      }
+
+      function showToastMessage(msg) {
+        if (!dashStatusToast) return;
+        dashStatusToast.textContent = msg;
+        dashStatusToast.classList.add('show');
+      }
+
+      function hideToastMessage() {
+        if (!dashStatusToast) return;
+        dashStatusToast.textContent = '';
+        dashStatusToast.classList.remove('show');
+      }
+
+      /* =====================================================================
+         AUTO-SLIDING HERO BANNER CAROUSEL (3.5s, pauses on touch/hover)
+         ===================================================================== */
+      function goToHeroSlide(index) {
+        currentSlideIdx = (index + TOTAL_SLIDES) % TOTAL_SLIDES;
+        const slideWidth = heroSlidesTrack.clientWidth || 360;
+        heroSlidesTrack.scrollTo({
+          left: currentSlideIdx * slideWidth,
+          behavior: 'smooth'
+        });
+        carouselDots.forEach((dot, idx) => {
+          dot.classList.toggle('active', idx === currentSlideIdx);
+        });
+      }
+
+      function startAutoSlide() {
+        stopAutoSlide();
+        autoSlideTimer = setInterval(() => {
+          goToHeroSlide(currentSlideIdx + 1);
+        }, 3500);
+      }
+
+      function stopAutoSlide() {
+        if (autoSlideTimer) {
+          clearInterval(autoSlideTimer);
+          autoSlideTimer = null;
+        }
+      }
+
+      carouselDots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const idx = Number(dot.getAttribute('data-slide') || 0);
+          goToHeroSlide(idx);
+          startAutoSlide();
+        });
+      });
+
+      heroSlidesTrack.addEventListener('scroll', () => {
+        const slideWidth = heroSlidesTrack.clientWidth || 360;
+        const activeIdx = Math.round(heroSlidesTrack.scrollLeft / slideWidth);
+        if (activeIdx >= 0 && activeIdx < TOTAL_SLIDES) {
+          currentSlideIdx = activeIdx;
+          carouselDots.forEach((dot, idx) => {
+            dot.classList.toggle('active', idx === activeIdx);
+          });
+        }
+      });
+
+      heroCarouselWrap.addEventListener('mouseenter', stopAutoSlide);
+      heroCarouselWrap.addEventListener('mouseleave', startAutoSlide);
+      heroCarouselWrap.addEventListener('touchstart', stopAutoSlide, { passive: true });
+      heroCarouselWrap.addEventListener('touchend', startAutoSlide, { passive: true });
+      startAutoSlide();
+
+      /* =====================================================================
+         EXACT 3x3 SERVICE CATEGORIES GRID & SEARCH FILTERING
+         ===================================================================== */
+      function renderCategories() {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = CATEGORIES.filter((cat) => {
+          if (!q) return true;
+          return (
+            cat.en.toLowerCase().includes(q) ||
+            cat.ml.toLowerCase().includes(q) ||
+            cat.id.toLowerCase().includes(q)
+          );
+        });
+
+        categoriesGrid.innerHTML = '';
+
+        if (filtered.length === 0) {
+          const emptyCard = document.createElement('div');
+          emptyCard.className = 'category-grid-card';
+          emptyCard.style.gridColumn = '1 / -1';
+          emptyCard.textContent = currentLang === 'ml'
+            ? 'വിഭാഗങ്ങളൊന്നും കണ്ടെത്തിയില്ല'
+            : 'No matching category found';
+          categoriesGrid.appendChild(emptyCard);
+          return;
+        }
+
+        filtered.forEach((cat) => {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'category-grid-card' + (selectedCategoryId === cat.id ? ' selected' : '');
+
+          const primaryLabel = currentLang === 'ml' ? cat.ml : cat.en;
+          const secondaryLabel = currentLang === 'ml' ? cat.en : cat.ml;
+
+          card.innerHTML = `
+            <span class="cat-svg-box" aria-hidden="true">${cat.svg}</span>
+            <span class="cat-name-primary">${primaryLabel}</span>
+            <span class="cat-name-secondary">${secondaryLabel}</span>
+          `;
+
+          card.addEventListener('click', () => {
+            selectedCategoryId = selectedCategoryId === cat.id ? null : cat.id;
+            renderCategories();
+            updateSelectedCategoryBanner();
+
+            if (selectedCategoryId) {
+              const loc = locationSelect.value;
+              const verifiedTag = verifiedOnlyFilter ? ' (Verified IDs only)' : '';
+              const msg = currentLang === 'ml'
+                ? `${cat.ml} (${loc}) തിരഞ്ഞെടുത്തു${verifiedOnlyFilter ? ' • വെരിഫൈഡ് മാത്രം' : ''}`
+                : `Showing ${cat.en} near ${loc}${verifiedTag}`;
+              showToastMessage(msg);
+              openSheetModal(
+                currentLang === 'ml' ? cat.ml : cat.en,
+                msg
+              );
+            } else {
+              hideToastMessage();
+            }
+          });
+
+          categoriesGrid.appendChild(card);
+        });
+      }
+
+      function updateSelectedCategoryBanner() {
+        const t = UI_COPY[currentLang];
+        if (!selectedCategoryId) {
+          selectedCatBanner.classList.remove('show');
+          return;
+        }
+        const cat = CATEGORIES.find((item) => item.id === selectedCategoryId);
+        if (!cat) {
+          selectedCatBanner.classList.remove('show');
+          return;
+        }
+        const label = currentLang === 'ml' ? `${cat.ml} (${cat.en})` : `${cat.en} (${cat.ml})`;
+        selectedCatText.textContent = currentLang === 'ml' ? `തിരഞ്ഞെടുത്തത്: ${label}` : `Selected: ${label}`;
+        document.getElementById('btnClearCat').textContent = t.resetBtn;
+        selectedCatBanner.classList.add('show');
+      }
+
+      btnClearCat.addEventListener('click', () => {
+        selectedCategoryId = null;
+        renderCategories();
+        updateSelectedCategoryBanner();
+        hideToastMessage();
+      });
+
+      workerSearchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value || '';
+        renderCategories();
+      });
+
+      btnVerifiedFilter.addEventListener('click', () => {
+        verifiedOnlyFilter = !verifiedOnlyFilter;
+        btnVerifiedFilter.classList.toggle('active', verifiedOnlyFilter);
+        showToastMessage(
+          verifiedOnlyFilter
+            ? (currentLang === 'ml' ? 'വെരിഫൈഡ് ഐഡി വർക്കർമാർ മാത്രം കാണിക്കുന്നു' : 'Filter active: Verified ID workers only')
+            : (currentLang === 'ml' ? 'എല്ലാ വർക്കർമാരെയും കാണിക്കുന്നു' : 'Showing all local workers')
+        );
+      });
+
+      locationSelect.addEventListener('change', () => {
+        showToastMessage(
+          currentLang === 'ml'
+            ? `ലൊക്കേഷൻ മാറ്റി: ${locationSelect.value}`
+            : `Location updated: ${locationSelect.value}`
+        );
+      });
+
+      document.getElementById('btnNotif').addEventListener('click', () => {
+        const msg = currentLang === 'ml'
+          ? `${locationSelect.value}-ൽ പുതിയ തൊഴിലാളികൾ ലഭ്യമാണ്`
+          : `Live workers available now in ${locationSelect.value}`;
+        showToastMessage(msg);
+        openSheetModal(currentLang === 'ml' ? 'അറിയിപ്പുകൾ' : 'Notifications', msg);
+      });
+
+      document.getElementById('btnTrackLive').addEventListener('click', () => {
+        const msg = currentLang === 'ml'
+          ? `ലൈവ് ട്രാക്കിംഗ്: വർക്കർ ${locationSelect.value}-ൽ എത്തിക്കൊണ്ടിരിക്കുന്നു • OTP: 4829`
+          : `Live GPS: Worker en route in ${locationSelect.value} • Queue #1 • OTP: 4829`;
+        showToastMessage(msg);
+        openSheetModal(
+          currentLang === 'ml' ? 'ലൈവ് വർക്കർ ട്രാക്കിംഗ്' : 'Live Worker Tracking',
+          msg
+        );
+      });
+
+      /* =====================================================================
+         BOTTOM 4-TAB NAVIGATION
+         ===================================================================== */
+      const navButtons = Array.from(document.querySelectorAll('.dash-nav-btn'));
+      navButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          navButtons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const tab = btn.getAttribute('data-tab');
+
+          if (tab === 'find') {
+            hideToastMessage();
+          } else if (tab === 'portal') {
+            const msg = currentLang === 'ml'
+              ? 'വർക്കർ പോർട്ടൽ: സൗജന്യ രജിസ്ട്രേഷനും ലോഗിനും'
+              : 'Worker Portal: Register or sign in with 0% commission';
+            showToastMessage(msg);
+            openSheetModal(currentLang === 'ml' ? 'വർക്കർ പോർട്ടൽ' : 'Worker Portal', msg);
+          } else if (tab === 'requests') {
+            const msg = currentLang === 'ml'
+              ? 'എന്റെ റിക്വസ്റ്റുകൾ: 1 ആക്ടീവ് വർക്ക് ട്രാക്കിംഗിൽ'
+              : 'My Requests: 1 active request currently in live tracking';
+            showToastMessage(msg);
+            openSheetModal(currentLang === 'ml' ? 'എന്റെ റിക്വസ്റ്റുകൾ' : 'My Requests', msg);
+          } else if (tab === 'profile') {
+            const msg = currentLang === 'ml'
+              ? 'പ്രൊഫൈൽ & സഹായം: കേരള ഹെൽപ്പ്‌ലൈൻ സജീവം'
+              : 'Profile & Help: Account settings and Kerala support ready';
+            showToastMessage(msg);
+            openSheetModal(currentLang === 'ml' ? 'പ്രൊഫൈൽ & സഹായം' : 'Profile & Help', msg);
+          }
+        });
+      });
+
+      /* =====================================================================
+         BILINGUAL LANGUAGE SWITCHER (DEFAULT: STRICTLY ENGLISH ON LOAD)
+         ===================================================================== */
+      function renderLandingButtons() {
+        const t = UI_COPY[currentLang];
+        const isFindActive = selectedAction === 'find';
+        const isJoinActive = selectedAction === 'join';
+
+        btnFind.classList.toggle('is-active', isFindActive);
+        btnFind.classList.toggle('is-outlined', !isFindActive);
+        btnFind.setAttribute('aria-pressed', String(isFindActive));
+        findText.textContent = t.findBtn;
+
+        btnJoin.classList.toggle('is-active', isJoinActive);
+        btnJoin.classList.toggle('is-outlined', !isJoinActive);
+        btnJoin.setAttribute('aria-pressed', String(isJoinActive));
+        joinText.textContent = t.joinBtn;
+      }
+
+      function applyLanguage(lang) {
+        currentLang = lang === 'ml' ? 'ml' : 'en';
+        document.documentElement.lang = currentLang;
+
+        const t = UI_COPY[currentLang];
+        const isEn = currentLang === 'en';
+
+        btnEn.classList.toggle('active', isEn);
+        btnEn.setAttribute('aria-pressed', String(isEn));
+        btnMl.classList.toggle('active', !isEn);
+        btnMl.setAttribute('aria-pressed', String(!isEn));
+
+        // Landing view strings
+        document.getElementById('landingHeadline').innerHTML = t.landingHeadline;
+        document.getElementById('landingSubtitle').textContent = t.landingSub;
+        document.getElementById('badgeFreeText').textContent = t.badgeFree;
+        document.getElementById('badgeZeroText').textContent = t.badgeZero;
+        document.getElementById('badgeVerifiedText').textContent = t.badgeVerified;
+        renderLandingButtons();
+
+        // Dashboard view strings
+        document.getElementById('dashTagline').textContent = t.dashTagline;
+        document.getElementById('slide1Title').textContent = t.slide1Title;
+        document.getElementById('slide1Sub').textContent = t.slide1Sub;
+        document.getElementById('slide1Badge1').textContent = t.slide1Badge1;
+        document.getElementById('slide1Badge2').textContent = t.slide1Badge2;
+        document.getElementById('slide2Title').textContent = t.slide2Title;
+        document.getElementById('slide2Sub').textContent = t.slide2Sub;
+        document.getElementById('slide2Badge1').textContent = t.slide2Badge1;
+        document.getElementById('slide2Badge2').textContent = t.slide2Badge2;
+        document.getElementById('slide3Title').textContent = t.slide3Title;
+        document.getElementById('slide3Sub').textContent = t.slide3Sub;
+        document.getElementById('slide3Badge1').textContent = t.slide3Badge1;
+        document.getElementById('slide3Badge2').textContent = t.slide3Badge2;
+        document.getElementById('slide4Title').textContent = t.slide4Title;
+        document.getElementById('slide4Sub').textContent = t.slide4Sub;
+        document.getElementById('slide4Badge1').textContent = t.slide4Badge1;
+        document.getElementById('slide4Badge2').textContent = t.slide4Badge2;
+        workerSearchInput.placeholder = t.searchPlaceholder;
+        document.getElementById('hl1Title').textContent = t.hl1Title;
+        document.getElementById('hl1Sub').textContent = t.hl1Sub;
+        document.getElementById('hl2Title').textContent = t.hl2Title;
+        document.getElementById('hl2Sub').textContent = t.hl2Sub;
+        document.getElementById('hl3Title').textContent = t.hl3Title;
+        document.getElementById('hl3Sub').textContent = t.hl3Sub;
+        document.getElementById('trackCardTitle').textContent = t.trackTitle;
+        document.getElementById('trackCardSub').textContent = t.trackSub;
+        document.getElementById('btnTrackLive').textContent = t.trackBtn;
+
+        document.getElementById('navLblFind').textContent = t.navFind;
+        document.getElementById('navSubFind').textContent = t.navSubFind;
+        document.getElementById('navLblPortal').textContent = t.navPortal;
+        document.getElementById('navSubPortal').textContent = t.navSubPortal;
+        document.getElementById('navLblRequests').textContent = t.navRequests;
+        document.getElementById('navSubRequests').textContent = t.navSubRequests;
+        document.getElementById('navLblProfile').textContent = t.navProfile;
+        document.getElementById('navSubProfile').textContent = t.navSubProfile;
+
+        renderCategories();
+        updateSelectedCategoryBanner();
+      }
+
+      btnEn.addEventListener('click', () => applyLanguage('en'));
+      btnMl.addEventListener('click', () => applyLanguage('ml'));
+
+      /* =====================================================================
+         EXIT CONFIRMATION MODAL (ENGLISH-ONLY) & BACK BUTTON HANDLING
+         ===================================================================== */
       const EXIT_MODAL_TEXT = {
         brand: 'SAHAAYAMGO',
         title: 'Are you sure to exit?',
@@ -881,13 +2374,23 @@
       }
       window.closeExitModal = closeExitModal;
 
-      window.toggleExitModalFromNative = function () {
+      function handleNativeBackAction() {
+        if (sheetModalBackdrop && sheetModalBackdrop.classList.contains('open')) {
+          closeSheetModal();
+          return;
+        }
         if (exitModalBackdrop && exitModalBackdrop.classList.contains('open')) {
           closeExitModal();
-        } else {
-          openExitModal();
+          return;
         }
-      };
+        if (currentView === 'dashboard') {
+          setActiveView('landing', false);
+          return;
+        }
+        openExitModal();
+      }
+
+      window.toggleExitModalFromNative = handleNativeBackAction;
 
       function confirmExitApp() {
         closeExitModal();
@@ -932,85 +2435,50 @@
         const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
         if (capApp && typeof capApp.addListener === 'function') {
           capApp.addListener('backButton', () => {
-            window.toggleExitModalFromNative();
+            handleNativeBackAction();
           });
         }
       });
 
-      // Browser / Android WebView back navigation fallback
       try {
-        window.history.pushState({ page: 'home' }, '');
+        window.history.pushState({ view: 'landing' }, '');
       } catch (err) {}
 
       window.addEventListener('popstate', () => {
         try {
-          window.history.pushState({ page: 'home' }, '');
+          window.history.pushState({ view: currentView }, '');
         } catch (err) {}
-        window.toggleExitModalFromNative();
+        handleNativeBackAction();
       });
 
-      // Desktop / Preview testing shortcut (press Escape key)
       window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-          window.toggleExitModalFromNative();
+          handleNativeBackAction();
         }
       });
 
-      function renderButtonLabels() {
-        const t = copy[currentLang];
-        const isFindActive = selectedAction === 'find';
-        const isJoinActive = selectedAction === 'join';
-
-        btnFind.classList.toggle('is-active', isFindActive);
-        btnFind.classList.toggle('is-outlined', !isFindActive);
-        btnFind.setAttribute('aria-pressed', String(isFindActive));
-        findText.textContent = t.find;
-
-        btnJoin.classList.toggle('is-active', isJoinActive);
-        btnJoin.classList.toggle('is-outlined', !isJoinActive);
-        btnJoin.setAttribute('aria-pressed', String(isJoinActive));
-        joinText.textContent = t.join;
-      }
-
-      function applyLanguage(lang) {
-        currentLang = lang === 'ml' ? 'ml' : 'en';
-        document.documentElement.lang = currentLang;
-
-        const t = copy[currentLang];
-        headlineEl.innerHTML = t.headlineHtml;
-        subheadlineEl.textContent = t.subtitle;
-
-        const isEn = currentLang === 'en';
-        btnEn.classList.toggle('active', isEn);
-        btnEn.setAttribute('aria-pressed', String(isEn));
-        btnMl.classList.toggle('active', !isEn);
-        btnMl.setAttribute('aria-pressed', String(!isEn));
-
-        syncExitModalText();
-        renderButtonLabels();
-      }
-
-      btnEn.addEventListener('click', () => applyLanguage('en'));
-      btnMl.addEventListener('click', () => applyLanguage('ml'));
-
-      btnFind.addEventListener('click', () => {
-        selectedAction = 'find';
-        renderButtonLabels();
-      });
-
-      btnJoin.addEventListener('click', () => {
-        selectedAction = 'join';
-        renderButtonLabels();
-      });
-
+      /* =====================================================================
+         INITIAL BOOTSTRAP (ENGLISH DEFAULT + ~1.8s SPLASH FADE)
+         ===================================================================== */
       applyLanguage('en');
 
       const splashScreen = document.getElementById('splashScreen');
-      setTimeout(() => {
-        if (splashScreen) {
-          splashScreen.classList.add('hide');
-        }
-      }, 2200);
+      function dismissSplashScreen() {
+        if (!splashScreen) return;
+        splashScreen.classList.add('hide');
+        setTimeout(() => {
+          if (splashScreen) {
+            splashScreen.classList.add('dismissed');
+          }
+        }, 460);
+      }
+
+      if (splashScreen) {
+        splashScreen.addEventListener('click', dismissSplashScreen);
+        splashScreen.addEventListener('touchend', dismissSplashScreen, { passive: true });
+      }
+
+      setTimeout(dismissSplashScreen, 1800);
     })();
   </script>
 </body>
