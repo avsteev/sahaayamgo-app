@@ -529,6 +529,159 @@
       user-select: none;
       line-height: 1;
     }
+
+    /* =====================================================================
+       10. EXIT CONFIRMATION POPUP DIALOG ("Are you sure to exit?")
+       ===================================================================== */
+    .exit-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(7, 28, 19, 0.56);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    .exit-modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .exit-modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 336px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fcfa 100%);
+      border-radius: 26px;
+      padding: 22px 20px 20px;
+      text-align: center;
+      box-shadow:
+        0 24px 52px rgba(7, 36, 24, 0.28),
+        0 2px 8px rgba(11, 93, 59, 0.08);
+      border: 1.5px solid #d5e7de;
+      overflow: hidden;
+      transform: scale(0.93) translateY(10px);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .exit-modal-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #0b5d3b 0%, #109856 52%, #d89b16 100%);
+    }
+
+    .exit-modal-backdrop.open .exit-modal-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .exit-brand-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0b5d3b 0%, #0a784c 100%);
+      color: #ffffff;
+      font-size: 0.69rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(11, 93, 59, 0.2);
+      border: 1px solid rgba(216, 155, 22, 0.35);
+    }
+
+    .exit-modal-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.28;
+      color: #0b2419;
+      margin-bottom: 7px;
+      letter-spacing: -0.2px;
+    }
+
+    html[lang="ml"] .exit-modal-title {
+      font-size: 1.06rem;
+      line-height: 1.35;
+    }
+
+    .exit-modal-desc {
+      font-size: 0.84rem;
+      color: #4b5d53;
+      line-height: 1.45;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    html[lang="ml"] .exit-modal-desc {
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+
+    .exit-modal-actions {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .exit-btn {
+      flex: 1;
+      height: 44px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      outline: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.12s ease, background-color 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    html[lang="ml"] .exit-btn {
+      font-size: 0.82rem;
+    }
+
+    .exit-btn:active {
+      transform: scale(0.97);
+    }
+
+    .exit-btn-no {
+      background: #e3f5ec;
+      color: #0b5d3b;
+      border: 1px solid #b8decb;
+    }
+
+    .exit-btn-no:hover {
+      background: #d5efe2;
+    }
+
+    .exit-btn-yes {
+      background: linear-gradient(90deg, #0b5d3b 0%, #076b44 58%, #c98f12 100%);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 7px 16px rgba(11, 93, 59, 0.25);
+    }
+
+    .exit-btn-yes:hover {
+      box-shadow: 0 9px 20px rgba(11, 93, 59, 0.32);
+    }
   </style>
 </head>
 <body>
@@ -650,8 +803,22 @@
             <span class="lang-sep" aria-hidden="true">·</span>
             <button type="button" class="lang-btn" id="btnMl" aria-pressed="false">മലയാളം</button>
           </div>
-        </div>
-      </main>
+  <!-- 9. Exit Confirmation Popup ("Are you sure to exit?" / "പുറത്തുകടക്കാൻ ഉറപ്പാണോ?") -->
+  <div
+    class="exit-modal-backdrop"
+    id="exitModalBackdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="exitModalTitle"
+  >
+    <div class="exit-modal-card" id="exitModalCard">
+      <div class="exit-brand-pill" id="exitBrandPill">SAHAAYAMGO</div>
+      <h2 class="exit-modal-title" id="exitModalTitle">Are you sure to exit?</h2>
+      <p class="exit-modal-desc" id="exitModalDesc">Closing the app will take you back to your home screen.</p>
+      <div class="exit-modal-actions">
+        <button type="button" class="exit-btn exit-btn-no" id="btnExitNo">No</button>
+        <button type="button" class="exit-btn exit-btn-yes" id="btnExitYes">Yes, Close</button>
+      </div>
     </div>
   </div>
 
@@ -683,6 +850,106 @@
       }
     };
 
+    const EXIT_MODAL_TEXT = {
+      brand: 'SAHAAYAMGO',
+      title: 'Are you sure to exit?',
+      desc: 'Closing the app will take you back to your home screen.',
+      yes: 'Yes, Close',
+      no: 'No',
+      exitedPreview: 'Exited SahaayamGo (Preview mode)'
+    };
+
+    const exitModalBackdrop = document.getElementById('exitModalBackdrop');
+    const exitBrandPill = document.getElementById('exitBrandPill');
+    const exitModalTitle = document.getElementById('exitModalTitle');
+    const exitModalDesc = document.getElementById('exitModalDesc');
+    const btnExitYes = document.getElementById('btnExitYes');
+    const btnExitNo = document.getElementById('btnExitNo');
+
+    function syncExitModalText() {
+      if (exitBrandPill) exitBrandPill.textContent = EXIT_MODAL_TEXT.brand;
+      if (exitModalTitle) exitModalTitle.textContent = EXIT_MODAL_TEXT.title;
+      if (exitModalDesc) exitModalDesc.textContent = EXIT_MODAL_TEXT.desc;
+      if (btnExitYes) btnExitYes.textContent = EXIT_MODAL_TEXT.yes;
+      if (btnExitNo) btnExitNo.textContent = EXIT_MODAL_TEXT.no;
+    }
+
+    function openExitModal() {
+      syncExitModalText();
+      if (exitModalBackdrop) {
+        exitModalBackdrop.classList.add('open');
+      }
+    }
+
+    function closeExitModal() {
+      if (exitModalBackdrop) {
+        exitModalBackdrop.classList.remove('open');
+      }
+    }
+
+    function confirmExitApp() {
+      closeExitModal();
+      if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
+        window.Capacitor.Plugins.App.exitApp();
+      } else if (exitModalDesc) {
+        exitModalDesc.textContent = EXIT_MODAL_TEXT.exitedPreview;
+        exitModalBackdrop.classList.add('open');
+        setTimeout(() => {
+          closeExitModal();
+          syncExitModalText();
+        }, 1200);
+      }
+    }
+
+    if (btnExitNo) {
+      btnExitNo.addEventListener('click', closeExitModal);
+    }
+
+    if (btnExitYes) {
+      btnExitYes.addEventListener('click', confirmExitApp);
+    }
+
+    if (exitModalBackdrop) {
+      exitModalBackdrop.addEventListener('click', (e) => {
+        if (e.target === exitModalBackdrop) {
+          closeExitModal();
+        }
+      });
+    }
+
+    // Capacitor Android hardware back button listener
+    if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
+      window.Capacitor.Plugins.App.addListener('backButton', () => {
+        if (exitModalBackdrop && exitModalBackdrop.classList.contains('open')) {
+          closeExitModal();
+        } else {
+          openExitModal();
+        }
+      });
+    }
+
+    // Browser / Android WebView back navigation fallback
+    window.history.pushState({ page: 'home' }, '');
+    window.addEventListener('popstate', () => {
+      window.history.pushState({ page: 'home' }, '');
+      if (exitModalBackdrop && exitModalBackdrop.classList.contains('open')) {
+        closeExitModal();
+      } else {
+        openExitModal();
+      }
+    });
+
+    // Desktop / Preview testing shortcut (press Escape key)
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (exitModalBackdrop && exitModalBackdrop.classList.contains('open')) {
+          closeExitModal();
+        } else {
+          openExitModal();
+        }
+      }
+    });
+
     function renderButtonLabels() {
       const t = copy[currentLang];
       const isFindActive = selectedAction === 'find';
@@ -713,6 +980,7 @@
       btnMl.classList.toggle('active', !isEn);
       btnMl.setAttribute('aria-pressed', String(!isEn));
 
+      syncExitModalText();
       renderButtonLabels();
     }
 
