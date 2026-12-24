@@ -545,7 +545,7 @@
       align-items: center;
       justify-content: center;
       white-space: nowrap;
-      transition: transform 0.14s ease;
+      transition: transform 0.14s ease, background 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
     .cta-btn:active {
@@ -563,6 +563,7 @@
       color: #0b5d3b;
       background: #ffffff;
       border: 1.5px solid #0b5d3b;
+      box-shadow: none;
     }
 
     .lang-switcher-wrap {
@@ -847,12 +848,12 @@
       pointer-events: none;
     }
 
-    /* Shift banner 2 rightward so all three figures remain visible beside the text panel */
     .hero-slide-banner-2 {
       left: 30%;
       right: 0;
       width: 70%;
-      object-fit: contain;
+      height: 100%;
+      object-fit: cover;
       object-position: right center;
     }
 
@@ -1317,6 +1318,289 @@
       cursor: pointer;
     }
 
+    /* =====================================================================
+       CUSTOMER PROFILE TAB (#paneProfileHelp) STYLES
+       ===================================================================== */
+    .cust-profile-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding-bottom: 6px;
+    }
+
+    .cust-top-card {
+      background: #ffffff;
+      border: 1px solid #dcebe4;
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(11, 93, 59, 0.05);
+    }
+
+    .cust-avatar-slot-wrap {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      flex-shrink: 0;
+    }
+
+    .cust-avatar-box {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      background: linear-gradient(155deg, #e7f6ee 0%, #d5eee1 100%);
+      border: 1.5px solid #b5dac7;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .cust-avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .cust-avatar-box.has-photo img {
+      display: block;
+    }
+
+    .cust-avatar-box.has-photo .cust-avatar-svg {
+      display: none;
+    }
+
+    .cust-avatar-cam-badge {
+      position: absolute;
+      right: -4px;
+      bottom: -4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1.5px solid #ffffff;
+      background: #0b5d3b;
+      color: #ffffff;
+      font-size: 0.65rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(11, 93, 59, 0.25);
+    }
+
+    .cust-profile-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .cust-profile-name {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #0b2419;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cust-profile-loc {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: #4b5d53;
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .cust-verified-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 7px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #e7f7ef;
+      border: 1px solid #c3e6d5;
+      color: #0b5d3b;
+      font-size: 0.62rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .cust-lang-card {
+      background: #ffffff;
+      border: 1px solid #dcebe4;
+      border-radius: 16px;
+      padding: 11px 12px;
+      box-shadow: 0 3px 10px rgba(11, 93, 59, 0.04);
+    }
+
+    .cust-lang-heading {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #0b2419;
+      margin-bottom: 8px;
+    }
+
+    .cust-lang-options {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+
+    .cust-lang-chip {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid #c7ddd2;
+      background: #ffffff;
+      color: #264034;
+      font-family: inherit;
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      transition: all 0.15s ease;
+    }
+
+    .cust-lang-chip.active {
+      background: #0b5d3b;
+      border-color: #0b5d3b;
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .cust-menu-row {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #dcebe4;
+      border-radius: 15px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(11, 93, 59, 0.04);
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .cust-menu-row:active {
+      transform: scale(0.99);
+      border-color: #0b5d3b;
+    }
+
+    .cust-menu-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .cust-menu-icon-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #f3f9f6;
+      border: 1px solid #e1efe8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+    }
+
+    .cust-menu-texts {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .cust-menu-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #0b2419;
+      line-height: 1.22;
+    }
+
+    .cust-menu-sub {
+      font-size: 0.64rem;
+      font-weight: 600;
+      color: #566b60;
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+
+    .cust-menu-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .cust-count-badge {
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: #e3f3ec;
+      color: #0b5d3b;
+      font-size: 0.65rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cust-menu-chevron {
+      color: #8b9d93;
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .cust-footer-pill {
+      background: #edf9f2;
+      border: 1px solid #c5e6d4;
+      border-radius: 12px;
+      padding: 8px 10px;
+      text-align: center;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #165b3b;
+    }
+
+    .profile-logout-btn {
+      width: 100%;
+      height: 38px;
+      margin-top: 2px;
+      border-radius: 12px;
+      border: 1.5px solid #dc2626;
+      background: #fef2f2;
+      color: #b91c1c;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+    }
+
+    .profile-logout-btn:active {
+      transform: scale(0.985);
+      background: #fee2e2;
+    }
+
     .request-item-row {
       display: flex;
       align-items: center;
@@ -1339,7 +1623,7 @@
       white-space: nowrap;
     }
 
-    /* 4-Tab Bottom Navigation Bar */
+    /* Bottom Navigation Bar (4 Tabs Default, 3 Tabs When Worker Portal Hidden) */
     .dash-bottom-nav {
       flex: 0 0 auto;
       background: #ffffff;
@@ -1348,6 +1632,10 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 2px;
+    }
+
+    .dash-bottom-nav.customer-three-tabs {
+      grid-template-columns: repeat(3, 1fr);
     }
 
     .dash-nav-btn {
@@ -1362,6 +1650,10 @@
       gap: 1px;
       cursor: pointer;
       color: #5b6e64;
+    }
+
+    .dash-nav-btn.hidden-for-customer {
+      display: none !important;
     }
 
     .dash-nav-btn.active { color: #0b5d3b; font-weight: 800; }
@@ -1552,7 +1844,7 @@
 
             <div class="auth-role-tabs">
               <button type="button" class="auth-role-tab active" id="tabModeCustomer">Find a Worker</button>
-              <button type="button" class="auth-role-tab" id="tabModeWorker">Join Now</button>
+              <button type="button" class="auth-role-tab" id="tabModeWorker">Join as a Worker</button>
             </div>
 
             <form id="findCustomerJoinForm">
@@ -1835,29 +2127,117 @@
 
           <!-- TAB 4: PROFILE / HELP -->
           <div class="dash-tab-pane" id="paneProfileHelp">
-            <div class="sub-tab-card">
-              <div class="sub-tab-title" id="profileCardTitle">Profile &amp; Kerala Support</div>
-              <div class="sub-tab-desc" id="profileCardDesc">100% free service network with verified worker IDs across Kerala.</div>
-              <div class="request-item-row">
-                <div>
-                  <div style="font-size:0.74rem;font-weight:800;color:#0b2419;" id="profileAreaLabel">Selected Area</div>
-                  <div style="font-size:0.62rem;color:#4f6459;" id="profileLocationText">Palakkad, Kerala</div>
+            <div class="cust-profile-stack">
+              <!-- 1. Top Customer Profile Card with Dedicated Photo/Avatar Slot -->
+              <div class="cust-top-card">
+                <div class="cust-avatar-slot-wrap">
+                  <div class="cust-avatar-box" id="custAvatarBox" title="Change Profile Photo">
+                    <img id="custAvatarImg" alt="Customer Avatar" />
+                    <svg class="cust-avatar-svg" width="48" height="48" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                      <circle cx="32" cy="22" r="10" fill="#1b5e3f"/>
+                      <path d="M14 54c0-10.2 8.1-17.5 18-17.5S50 43.8 50 54" fill="#2e8b57"/>
+                      <circle cx="28.5" cy="20.5" r="1.4" fill="#ffffff"/>
+                      <circle cx="35.5" cy="20.5" r="1.4" fill="#ffffff"/>
+                      <path d="M29 25.5c1.8 1.5 4.2 1.5 6 0" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <button type="button" class="cust-avatar-cam-badge" id="btnPickCustomerPhoto" aria-label="Upload Photo">📷</button>
+                  <input type="file" id="customerPhotoInput" accept="image/*" style="display:none;" />
                 </div>
-                <span class="request-status-pill" id="profileStatusBadge">Active</span>
+
+                <div class="cust-profile-info">
+                  <div class="cust-profile-name" id="custProfileName">Vinod K.</div>
+                  <div class="cust-profile-loc">
+                    <span>📍</span>
+                    <span id="custProfileArea">Kodumba, Palakkad</span>
+                  </div>
+                  <div class="cust-verified-pill">
+                    <span>✓</span>
+                    <span id="custVerifiedBadgeText">Verified Customer · 3 Requests</span>
+                  </div>
+                </div>
               </div>
-              <button type="button" class="sub-tab-action-btn" id="btnHelpDeskAction">Kerala Helpdesk &amp; ID Info</button>
+
+              <!-- 2. Single-Language Selector Card (Strictly English OR Malayalam only) -->
+              <div class="cust-lang-card">
+                <div class="cust-lang-heading" id="custLangHeading">App Language</div>
+                <div class="cust-lang-options" role="group" aria-label="App Language">
+                  <button type="button" class="cust-lang-chip active" id="langChipEn">English</button>
+                  <button type="button" class="cust-lang-chip" id="langChipMl">മലയാളം</button>
+                </div>
+              </div>
+
+              <!-- 3. Action Menu Rows -->
+              <button type="button" class="cust-menu-row" id="btnSavedAddresses">
+                <span class="cust-menu-left">
+                  <span class="cust-menu-icon-box" aria-hidden="true">📍</span>
+                  <span class="cust-menu-texts">
+                    <span class="cust-menu-title" id="menuSavedAddrTitle">Saved Addresses</span>
+                    <span class="cust-menu-sub" id="menuSavedAddrSub">Home &amp; work locations</span>
+                  </span>
+                </span>
+                <span class="cust-menu-right">
+                  <span class="cust-menu-chevron">›</span>
+                </span>
+              </button>
+
+              <button type="button" class="cust-menu-row" id="btnSavedWorkers">
+                <span class="cust-menu-left">
+                  <span class="cust-menu-icon-box" aria-hidden="true">🔖</span>
+                  <span class="cust-menu-texts">
+                    <span class="cust-menu-title" id="menuSavedWorkersTitle">Saved Workers (5)</span>
+                    <span class="cust-menu-sub" id="menuSavedWorkersSub">Favourite local pros</span>
+                  </span>
+                </span>
+                <span class="cust-menu-right">
+                  <span class="cust-count-badge">5</span>
+                  <span class="cust-menu-chevron">›</span>
+                </span>
+              </button>
+
+              <button type="button" class="cust-menu-row" id="btnSafetyOtpGuide">
+                <span class="cust-menu-left">
+                  <span class="cust-menu-icon-box" aria-hidden="true">🛡️</span>
+                  <span class="cust-menu-texts">
+                    <span class="cust-menu-title" id="menuSafetyTitle">Safety, OTP &amp; Help Guide</span>
+                    <span class="cust-menu-sub" id="menuSafetySub">ID check &amp; start OTP rules</span>
+                  </span>
+                </span>
+                <span class="cust-menu-right">
+                  <span class="cust-menu-chevron">›</span>
+                </span>
+              </button>
+
+              <button type="button" class="cust-menu-row" id="btnCustomerSupport">
+                <span class="cust-menu-left">
+                  <span class="cust-menu-icon-box" aria-hidden="true">🎧</span>
+                  <span class="cust-menu-texts">
+                    <span class="cust-menu-title" id="menuSupportTitle">Customer Support (Toll-Free)</span>
+                    <span class="cust-menu-sub" id="menuSupportSub">24x7 helpdesk</span>
+                  </span>
+                </span>
+                <span class="cust-menu-right">
+                  <span class="cust-menu-chevron">›</span>
+                </span>
+              </button>
+
+              <!-- 4. Free Service Network Footer Note Pill -->
+              <div class="cust-footer-pill" id="custFooterPill">100% Free Service Network • No Middleman Charges</div>
+
+              <!-- 5. Inline Logout Button -->
+              <button type="button" class="profile-logout-btn" id="btnLogoutAccount">Logout</button>
             </div>
           </div>
         </div>
 
-        <!-- 4-Tab Bottom Navigation Bar -->
-        <nav class="dash-bottom-nav" aria-label="Dashboard Navigation">
+        <!-- Bottom Navigation Bar -->
+        <nav class="dash-bottom-nav" id="dashBottomNav" aria-label="Dashboard Navigation">
           <button type="button" class="dash-nav-btn active" data-tab="find">
             <span class="dash-nav-icon">🔍</span>
             <span class="dash-nav-label" id="navLblFind">Find Worker</span>
             <span class="dash-nav-sub" id="navSubFind">Home Services</span>
           </button>
-          <button type="button" class="dash-nav-btn" data-tab="portal">
+          <button type="button" class="dash-nav-btn" data-tab="portal" id="navBtnPortal">
             <span class="dash-nav-icon">🛠️</span>
             <span class="dash-nav-label" id="navLblPortal">Worker Portal</span>
             <span class="dash-nav-sub" id="navSubPortal">Login/Register</span>
@@ -1931,17 +2311,93 @@
 
       try {
         /* ===================================================================
-           APP STATE & 24 KERALA SERVICE CATEGORIES (2 FULL PAGES OF 12)
+           APP STATE, SESSION PERSISTENCE & 24 KERALA SERVICE CATEGORIES
            =================================================================== */
         var currentLang = 'en';
         var currentView = 'landing';
         var currentTab = 'find';
+        var selectedAuthMode = 'customer'; // 'customer' | 'worker'
+        var isCustomerRegistration = false;
+        var hideWorkerPortalTab = false;
+        var customerSession = null;
+        var customerPhotoDataUrl = '';
+        var CUSTOMER_STORAGE_KEY = 'sahaayamgo_customer_session_v1';
+        var CUSTOMER_PHOTO_KEY = 'sahaayamgo_customer_photo_v1';
         var selectedCategoryId = null;
         var verifiedOnlyFilter = false;
         var searchQuery = '';
         var pendingSheetCat = null;
         var CATS_PER_PAGE = 12;
         var currentCatPage = 0;
+
+        var views = {
+          landing: document.getElementById('landingView'),
+          auth: document.getElementById('findCustomerJoinView'),
+          dashboard: document.getElementById('dashboardView')
+        };
+
+        var tabPanes = {
+          find: document.getElementById('paneFindWorker'),
+          portal: document.getElementById('paneWorkerPortal'),
+          requests: document.getElementById('paneMyRequests'),
+          profile: document.getElementById('paneProfileHelp')
+        };
+
+        var historyStack = ['landing'];
+
+        function loadStoredCustomer() {
+          try {
+            var raw = window.localStorage ? window.localStorage.getItem(CUSTOMER_STORAGE_KEY) : null;
+            if (!raw) return null;
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              return {
+                name: String(parsed.name || ''),
+                phone: String(parsed.phone || ''),
+                district: String(parsed.district || 'Palakkad, Kerala')
+              };
+            }
+          } catch (e) {}
+          return null;
+        }
+
+        function saveStoredCustomer(data) {
+          try {
+            if (window.localStorage) {
+              window.localStorage.setItem(CUSTOMER_STORAGE_KEY, JSON.stringify(data));
+            }
+          } catch (e) {}
+        }
+
+        function clearStoredCustomer() {
+          try {
+            if (window.localStorage) {
+              window.localStorage.removeItem(CUSTOMER_STORAGE_KEY);
+              window.localStorage.removeItem(CUSTOMER_PHOTO_KEY);
+            }
+          } catch (e) {}
+        }
+
+        function loadStoredCustomerPhoto() {
+          try {
+            if (!window.localStorage) return '';
+            return window.localStorage.getItem(CUSTOMER_PHOTO_KEY) || '';
+          } catch (e) {
+            return '';
+          }
+        }
+
+        function saveStoredCustomerPhoto(dataUrl) {
+          try {
+            if (window.localStorage) {
+              if (dataUrl) {
+                window.localStorage.setItem(CUSTOMER_PHOTO_KEY, dataUrl);
+              } else {
+                window.localStorage.removeItem(CUSTOMER_PHOTO_KEY);
+              }
+            }
+          } catch (e) {}
+        }
 
         var CATEGORIES = [
           // Page 1 (12 items)
@@ -1985,7 +2441,7 @@
             authTitle: 'Find Worker / Join Now',
             authSub: 'Sign in or register to access all SahaayamGo services.',
             authTabCustomer: 'Find a Worker',
-            authTabWorker: 'Join Now',
+            authTabWorker: 'Join as a Worker',
             authLblName: 'Full Name',
             authNamePh: 'Enter your name',
             authLblPhone: 'Mobile Number (+91)',
@@ -2043,11 +2499,24 @@
             req2Meta: 'Completed · Verified ID · 0% Commission',
             req2Badge: 'Done',
             openLiveReqBtn: 'Open Live GPS Tracker',
-            profileCardTitle: 'Profile & Kerala Support',
-            profileCardDesc: '100% free service network with verified worker IDs across Kerala.',
-            profileAreaLabel: 'Selected Area',
-            profileStatusBadge: 'Active',
-            helpDeskBtn: 'Kerala Helpdesk & ID Info',
+            defaultCustomerName: 'Vinod K.',
+            defaultCustomerArea: 'Kodumba, Palakkad',
+            verifiedCustomerBadge: 'Verified Customer · 3 Requests',
+            custLangHeading: 'App Language',
+            custLangEn: 'English',
+            custLangMl: 'മലയാളം',
+            menuSavedAddrTitle: 'Saved Addresses',
+            menuSavedAddrSub: 'Home & work locations',
+            menuSavedWorkersTitle: 'Saved Workers (5)',
+            menuSavedWorkersSub: 'Favourite local pros',
+            menuSafetyTitle: 'Safety, OTP & Help Guide',
+            menuSafetySub: 'ID check & start OTP rules',
+            menuSupportTitle: 'Customer Support (Toll-Free)',
+            menuSupportSub: '24x7 helpdesk',
+            custFooterPill: '100% Free Service Network • No Middleman Charges',
+            logoutBtn: 'Logout',
+            logoutSuccessTitle: 'Logged Out',
+            logoutSuccessBody: 'You have been logged out and returned to the home screen.',
             exitTitle: 'Are you sure want to exit',
             exitDesc: 'നിങ്ങൾ ഹോം സ്ക്രീനിലേക്ക് ആയിരിക്കും പോകുന്നത്. ഇത് ക്ലോസ് ചെയ്തു കഴിഞ്ഞാൽ'
           },
@@ -2121,289 +2590,456 @@
             req2Meta: 'പൂർത്തിയായി · വെരിഫൈഡ് ഐഡി · 0% കമ്മീഷൻ',
             req2Badge: 'പൂർത്തിയായി',
             openLiveReqBtn: 'ലൈവ് ജിപിഎസ് ട്രാക്കർ തുറക്കുക',
-            profileCardTitle: 'പ്രൊഫൈൽ & കേരള സപ്പോർട്ട്',
-            profileCardDesc: 'കേരളത്തിലുടനീളം വെരിഫൈഡ് ഐഡികളുള്ള 100% സൗജന്യ സേവന ശൃംഖല.',
-            profileAreaLabel: 'തിരഞ്ഞെടുത്ത സ്ഥലം',
-            profileStatusBadge: 'സജീവം',
-            helpDeskBtn: 'കേരള ഹെൽപ്പ്‌ഡെസ്ക് & ഐഡി വിവരം',
+            defaultCustomerName: 'വിനോദ് കെ.',
+            defaultCustomerArea: 'കൊടുമ്പ്, പാലക്കാട്',
+            verifiedCustomerBadge: 'വെരിഫൈഡ് കസ്റ്റമർ · 3 റിക്വസ്റ്റുകൾ',
+            custLangHeading: 'ഭാഷ തിരഞ്ഞെടുക്കുക',
+            custLangEn: 'English',
+            custLangMl: 'മലയാളം',
+            menuSavedAddrTitle: 'സംരക്ഷിച്ച വിലാസങ്ങൾ',
+            menuSavedAddrSub: 'വീട്, ഓഫീസ് വിലാസങ്ങൾ',
+            menuSavedWorkersTitle: 'പ്രിയപ്പെട്ട വർക്കർമാർ (5)',
+            menuSavedWorkersSub: 'സേവ് ചെയ്ത തൊഴിലാളികൾ',
+            menuSafetyTitle: 'സുരക്ഷാ മാർഗ്ഗനിർദ്ദേശം & OTP',
+            menuSafetySub: 'ഐഡി പരിശോധനയും ഒടിപി നിയമങ്ങളും',
+            menuSupportTitle: 'സഹായ കേന്ദ്രം (ടോൾ ഫ്രീ)',
+            menuSupportSub: '24x7 കസ്റ്റമർ സപ്പോർട്ട്',
+            custFooterPill: '100% സൗജന്യ സേവന ശൃംഖല • ഇടനിലക്കാരില്ല',
+            logoutBtn: 'ലോഗ് ഔട്ട്',
+            logoutSuccessTitle: 'ലോഗ് ഔട്ട് പൂർത്തിയായി',
+            logoutSuccessBody: 'നിങ്ങൾ ലോഗ് ഔട്ട് ചെയ്ത് ഹോം സ്ക്രീനിലേക്ക് മടങ്ങിയിരിക്കുന്നു.',
             exitTitle: 'Are you sure want to exit',
             exitDesc: 'നിങ്ങൾ ഹോം സ്ക്രീനിലേക്ക് ആയിരിക്കും പോകുന്നത്. ഇത് ക്ലോസ് ചെയ്തു കഴിഞ്ഞാൽ'
           }
         };
 
         /* ===================================================================
-           VIEW SWITCHING & AUTH GATE FLOW
+           VIEW & TAB NAVIGATION + HISTORY STACK FOR BACK/EXIT GUARD
            =================================================================== */
-        var views = {
-          landing: document.getElementById('landingView'),
-          auth: document.getElementById('findCustomerJoinView'),
-          dashboard: document.getElementById('dashboardView')
-        };
+        function currentHistoryKey() {
+          return currentView === 'dashboard' ? 'dashboard:' + currentTab : currentView;
+        }
 
-        function switchView(v) {
+        function recordHistoryStep() {
+          var key = currentHistoryKey();
+          if (historyStack[historyStack.length - 1] !== key) {
+            historyStack.push(key);
+          }
+        }
+
+        function switchView(v, skipRecord) {
           currentView = v;
           Object.keys(views).forEach(function (k) {
             if (views[k]) views[k].classList.toggle('active-view', k === v);
           });
+          if (!skipRecord) recordHistoryStep();
+        }
+
+        function setLandingCtaActive(target) {
+          var activeKey = target === 'join' ? 'join' : 'find';
+          var btnFind = document.getElementById('btnFind');
+          var btnJoin = document.getElementById('btnJoin');
+          var findActive = activeKey === 'find';
+
+          if (btnFind) {
+            btnFind.classList.remove('is-active', 'is-outlined');
+            btnFind.classList.add(findActive ? 'is-active' : 'is-outlined');
+          }
+          if (btnJoin) {
+            btnJoin.classList.remove('is-active', 'is-outlined');
+            btnJoin.classList.add(!findActive ? 'is-active' : 'is-outlined');
+          }
         }
 
         function setAuthMode(mode) {
-          var isWorker = mode === 'worker';
+          selectedAuthMode = mode === 'worker' ? 'worker' : 'customer';
+          var isWorker = selectedAuthMode === 'worker';
           document.getElementById('tabModeCustomer').classList.toggle('active', !isWorker);
           document.getElementById('tabModeWorker').classList.toggle('active', isWorker);
         }
 
-        document.getElementById('btnFind').addEventListener('click', function () {
+        function renderCustomerProfileDetails() {
+          var t = UI_COPY[currentLang];
+          var nameVal = (customerSession && customerSession.name) ? customerSession.name : t.defaultCustomerName;
+          var areaVal = (customerSession && customerSession.district) ? customerSession.district : t.defaultCustomerArea;
+          setText('custProfileName', nameVal);
+          setText('custProfileArea', areaVal);
+          setText('custVerifiedBadgeText', t.verifiedCustomerBadge);
+
+          var box = document.getElementById('custAvatarBox');
+          var img = document.getElementById('custAvatarImg');
+          if (box && img) {
+            if (customerPhotoDataUrl) {
+              img.src = customerPhotoDataUrl;
+              box.classList.add('has-photo');
+            } else {
+              img.removeAttribute('src');
+              box.classList.remove('has-photo');
+            }
+          }
+        }
+
+        function applyDashboardNavVisibility() {
+          var shouldHidePortal = Boolean(hideWorkerPortalTab || isCustomerRegistration);
+          var portalBtn = document.getElementById('navBtnPortal') || document.querySelector('.dash-nav-btn[data-tab="portal"]');
+          var bottomNav = document.getElementById('dashBottomNav');
+          if (portalBtn) {
+            portalBtn.classList.toggle('hidden-for-customer', shouldHidePortal);
+          }
+          if (bottomNav) {
+            bottomNav.classList.toggle('customer-three-tabs', shouldHidePortal);
+          }
+          if (shouldHidePortal && currentTab === 'portal') {
+            selectDashboardTab('find', true);
+          }
+        }
+
+        function openAuthGate(mode) {
+          setAuthMode(mode);
+          if (customerSession) {
+            if (customerSession.name) document.getElementById('authFullNameInput').value = customerSession.name;
+            if (customerSession.phone) document.getElementById('authPhoneInput').value = customerSession.phone;
+            if (customerSession.district) document.getElementById('authDistrictSelect').value = customerSession.district;
+          }
+          switchView('auth');
+        }
+
+        function openDashboardTab(tab) {
+          var shouldHidePortal = Boolean(hideWorkerPortalTab || isCustomerRegistration);
+          var targetTab = (shouldHidePortal && tab === 'portal') ? 'find' : tab;
+          switchView('dashboard', true);
+          selectDashboardTab(targetTab, true);
+          applyDashboardNavVisibility();
+          recordHistoryStep();
+        }
+
+        var btnFindEl = document.getElementById('btnFind');
+        var btnJoinEl = document.getElementById('btnJoin');
+
+        function handleLandingFindSelect() {
+          setLandingCtaActive('find');
+          isCustomerRegistration = true;
+          openAuthGate('customer');
+        }
+
+        function handleLandingJoinSelect() {
+          setLandingCtaActive('join');
+          isCustomerRegistration = false;
+          openAuthGate('worker');
+        }
+
+        if (btnFindEl) {
+          btnFindEl.addEventListener('pointerdown', function () { setLandingCtaActive('find'); }, { passive: true });
+          btnFindEl.addEventListener('touchstart', function () { setLandingCtaActive('find'); }, { passive: true });
+          btnFindEl.addEventListener('mousedown', function () { setLandingCtaActive('find'); });
+          btnFindEl.addEventListener('click', handleLandingFindSelect);
+        }
+
+        if (btnJoinEl) {
+          btnJoinEl.addEventListener('pointerdown', function () { setLandingCtaActive('join'); }, { passive: true });
+          btnJoinEl.addEventListener('touchstart', function () { setLandingCtaActive('join'); }, { passive: true });
+          btnJoinEl.addEventListener('mousedown', function () { setLandingCtaActive('join'); });
+          btnJoinEl.addEventListener('click', handleLandingJoinSelect);
+        }
+
+        document.getElementById('btnAuthBackToLanding').addEventListener('click', function () {
+          switchView('landing');
+        });
+        document.getElementById('tabModeCustomer').addEventListener('click', function () {
+          setLandingCtaActive('find');
+          isCustomerRegistration = true;
           setAuthMode('customer');
-          switchView('auth');
         });
-        document.getElementById('btnJoin').addEventListener('click', function () {
+        document.getElementById('tabModeWorker').addEventListener('click', function () {
+          setLandingCtaActive('join');
+          isCustomerRegistration = false;
           setAuthMode('worker');
-          switchView('auth');
         });
-        document.getElementById('tabModeCustomer').addEventListener('click', function () { setAuthMode('customer'); });
-        document.getElementById('tabModeWorker').addEventListener('click', function () { setAuthMode('worker'); });
-        document.getElementById('btnAuthBackToLanding').addEventListener('click', function () { switchView('landing'); });
 
         document.getElementById('btnSendAuthOtp').addEventListener('click', function () {
-          var otpEl = document.getElementById('authOtpInput');
-          if (otpEl) otpEl.value = '4829';
+          var otpInput = document.getElementById('authOtpInput');
+          if (!otpInput.value.trim()) otpInput.value = '4829';
           openSheet(
             currentLang === 'ml' ? 'ഒടിപി അയച്ചു' : 'OTP Sent',
-            currentLang === 'ml'
-              ? 'ഡെമോ വെരിഫിക്കേഷൻ ഒടിപി: 4829'
-              : 'Demo verification OTP sent and auto-filled: 4829'
+            currentLang === 'ml' ? 'ഡെമോ ഒടിപി: 4829 (ഓട്ടോ-ഫിൽ ചെയ്തു)' : 'Demo OTP: 4829 (auto-filled for quick sign-in)'
           );
         });
 
         document.getElementById('findCustomerJoinForm').addEventListener('submit', function (e) {
           e.preventDefault();
-          var distEl = document.getElementById('authDistrictSelect');
-          if (distEl && document.getElementById('locationSelect')) {
-            document.getElementById('locationSelect').value = distEl.value;
-            document.getElementById('profileLocationText').textContent = distEl.value;
+          var nameVal = document.getElementById('authFullNameInput').value.trim();
+          var phoneVal = document.getElementById('authPhoneInput').value.trim();
+          var districtVal = document.getElementById('authDistrictSelect').value;
+          var locSelect = document.getElementById('locationSelect');
+          if (locSelect && districtVal) locSelect.value = districtVal;
+
+          if (selectedAuthMode === 'worker') {
+            isCustomerRegistration = false;
+            hideWorkerPortalTab = false;
+            if (nameVal) document.getElementById('portalNameInput').value = nameVal;
+            applyDashboardNavVisibility();
+            openDashboardTab('portal');
+          } else {
+            isCustomerRegistration = true;
+            hideWorkerPortalTab = true;
+            customerSession = {
+              name: nameVal || 'Vinod K.',
+              phone: phoneVal || '',
+              district: districtVal || 'Palakkad, Kerala'
+            };
+            saveStoredCustomer(customerSession);
+            renderCustomerProfileDetails();
+            applyDashboardNavVisibility();
+            openDashboardTab('find');
           }
-          switchView('dashboard');
+        });
+
+        function selectDashboardTab(tab, skipRecord) {
+          var shouldHidePortal = Boolean(hideWorkerPortalTab || isCustomerRegistration);
+          if (shouldHidePortal && tab === 'portal') {
+            tab = 'find';
+          }
+          currentTab = tab;
+          document.querySelectorAll('.dash-nav-btn').forEach(function (b) {
+            b.classList.toggle('active', b.getAttribute('data-tab') === tab);
+          });
+          Object.keys(tabPanes).forEach(function (k) {
+            tabPanes[k].classList.toggle('active-tab', k === tab);
+          });
+          var scrollArea = document.getElementById('dashScrollArea');
+          if (scrollArea) scrollArea.scrollTop = 0;
+          if (tab === 'profile') {
+            renderCustomerProfileDetails();
+          }
+          if (!skipRecord) recordHistoryStep();
+        }
+
+        document.querySelectorAll('.dash-nav-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            selectDashboardTab(btn.getAttribute('data-tab'));
+          });
         });
 
         /* ===================================================================
-           BOTTOM-SHEET FEEDBACK MODAL & EXIT MODAL
+           EXIT MODAL & BOTTOM-SHEET FEEDBACK MODAL
            =================================================================== */
+        var exitBackdrop = document.getElementById('exitModalBackdrop');
         var sheetBackdrop = document.getElementById('sheetModalBackdrop');
+        var sheetConfirmBtn = document.getElementById('btnSheetConfirmAction');
+
+        function openExitModal() { exitBackdrop.classList.add('open'); }
+        function closeExitModal() { exitBackdrop.classList.remove('open'); }
+        function closeSheet() { pendingSheetCat = null; sheetBackdrop.classList.remove('open'); }
+
         function openSheet(title, body, catObj) {
           pendingSheetCat = catObj || null;
           document.getElementById('sheetModalTitle').textContent = title;
           document.getElementById('sheetModalBody').textContent = body;
-          var confirmBtn = document.getElementById('btnSheetConfirmAction');
-          confirmBtn.style.display = catObj ? 'inline-flex' : 'none';
-          confirmBtn.textContent = currentLang === 'ml' ? 'റിക്വസ്റ്റ് അയക്കുക' : 'Send Request';
-          document.getElementById('btnCloseSheet').textContent = currentLang === 'ml' ? 'ശരി' : 'OK';
+          sheetConfirmBtn.style.display = pendingSheetCat ? 'inline-block' : 'none';
+          sheetConfirmBtn.textContent = currentLang === 'ml' ? 'റിക്വസ്റ്റ് അയക്കുക' : 'Send Request';
           sheetBackdrop.classList.add('open');
         }
-        document.getElementById('btnCloseSheet').addEventListener('click', function () {
-          sheetBackdrop.classList.remove('open');
+
+        document.getElementById('btnExitNo').addEventListener('click', closeExitModal);
+        document.getElementById('btnExitYes').addEventListener('click', function () {
+          closeExitModal();
+          historyStack = ['landing'];
+          setLandingCtaActive('find');
+          switchView('landing', true);
+          try {
+            window.close();
+          } catch (e) {}
         });
-        sheetBackdrop.addEventListener('click', function (e) {
-          if (e.target === sheetBackdrop) sheetBackdrop.classList.remove('open');
-        });
-        document.getElementById('btnSheetConfirmAction').addEventListener('click', function () {
-          var c = pendingSheetCat;
-          sheetBackdrop.classList.remove('open');
-          if (c) {
+        exitBackdrop.addEventListener('click', function (e) { if (e.target === exitBackdrop) closeExitModal(); });
+
+        function applyHistoryEntry(entry) {
+          if (!entry) return;
+          if (entry.indexOf('dashboard:') === 0) {
+            var tName = entry.slice('dashboard:'.length);
+            switchView('dashboard', true);
+            selectDashboardTab(tName, true);
+            applyDashboardNavVisibility();
+          } else if (entry === 'auth') {
+            switchView('auth', true);
+          } else {
+            switchView('landing', true);
+          }
+        }
+
+        if (window.history && window.history.pushState) {
+          window.history.pushState({ sgExitGuard: true }, '', window.location.href);
+          window.addEventListener('popstate', function () {
+            window.history.pushState({ sgExitGuard: true }, '', window.location.href);
+            if (sheetBackdrop.classList.contains('open')) {
+              closeSheet();
+              return;
+            }
+            if (exitBackdrop.classList.contains('open')) {
+              closeExitModal();
+              return;
+            }
+            if (historyStack.length > 1) {
+              historyStack.pop();
+              applyHistoryEntry(historyStack[historyStack.length - 1]);
+              return;
+            }
+            if (currentView === 'dashboard' && currentTab === 'find') {
+              openExitModal();
+              return;
+            }
+            if (currentView !== 'landing') {
+              historyStack = ['landing'];
+              switchView('landing', true);
+            }
+          });
+        }
+
+        document.getElementById('btnCloseSheet').addEventListener('click', closeSheet);
+        sheetBackdrop.addEventListener('click', function (e) { if (e.target === sheetBackdrop) closeSheet(); });
+        sheetConfirmBtn.addEventListener('click', function () {
+          var chosen = pendingSheetCat;
+          closeSheet();
+          if (chosen) {
             var loc = document.getElementById('locationSelect').value;
             openSheet(
               currentLang === 'ml' ? 'റിക്വസ്റ്റ് അയച്ചു' : 'Request Sent',
-              currentLang === 'ml'
-                ? c.ml + ' (' + loc + ') റിക്വസ്റ്റ് അയച്ചു • Start OTP: 4829'
-                : c.en + ' request dispatched in ' + loc + ' • Start OTP: 4829'
+              (currentLang === 'ml' ? chosen.ml + ' — ' + loc + '-ലെ അടുത്തുള്ള വർക്കർമാർക്ക് റിക്വസ്റ്റ് അയച്ചു.' : chosen.en + ' — Direct request sent to nearby verified workers in ' + loc + '.')
             );
           }
         });
 
-        var exitBackdrop = document.getElementById('exitModalBackdrop');
-        window.exitSahaayamApp = function () {
-          try {
-            var capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
-            if (capApp && typeof capApp.exitApp === 'function') {
-              capApp.exitApp();
-              return;
-            }
-          } catch (e) {}
-          try {
-            if (navigator.app && typeof navigator.app.exitApp === 'function') {
-              navigator.app.exitApp();
-              return;
-            }
-          } catch (e) {}
-          try {
-            window.close();
-          } catch (e) {}
-          document.getElementById('exitModalDesc').textContent = 'നിങ്ങൾ ഹോം സ്ക്രീനിലേക്ക് ആയിരിക്കും പോകുന്നത്. ഇത് ക്ലോസ് ചെയ്തു കഴിഞ്ഞാൽ (Preview)';
-          setTimeout(function () {
-            exitBackdrop.classList.remove('open');
-            document.getElementById('exitModalDesc').textContent = UI_COPY[currentLang].exitDesc;
-          }, 1000);
-        };
-        document.getElementById('btnExitNo').addEventListener('click', function () { exitBackdrop.classList.remove('open'); });
-        document.getElementById('btnExitYes').addEventListener('click', function () {
-          window.exitSahaayamApp();
-        });
-        exitBackdrop.addEventListener('click', function (e) {
-          if (e.target === exitBackdrop) exitBackdrop.classList.remove('open');
-        });
-
-        function handleBackAction() {
-          if (sheetBackdrop.classList.contains('open')) {
-            sheetBackdrop.classList.remove('open');
-            return;
-          }
-          if (exitBackdrop.classList.contains('open')) {
-            exitBackdrop.classList.remove('open');
-            return;
-          }
-          exitBackdrop.classList.add('open');
-        }
-
-        try { window.history.pushState({ view: 'landing' }, ''); } catch (e) {}
-        window.addEventListener('popstate', function () {
-          try { window.history.pushState({ view: currentView }, ''); } catch (e) {}
-          handleBackAction();
-        });
-        window.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape') handleBackAction();
-        });
-        document.addEventListener('DOMContentLoaded', function () {
-          try {
-            var capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
-            if (capApp && typeof capApp.addListener === 'function') {
-              capApp.addListener('backButton', handleBackAction);
-            }
-          } catch (e) {}
-        });
-
         /* ===================================================================
-           DASHBOARD TABS & HERO CAROUSEL
+           4-SLIDE AUTO-SLIDING HERO BANNER CAROUSEL
            =================================================================== */
-        var tabPanes = {
-          find: document.getElementById('paneFindWorker'),
-          portal: document.getElementById('paneWorkerPortal'),
-          requests: document.getElementById('paneMyRequests'),
-          profile: document.getElementById('paneProfileHelp')
-        };
-        document.querySelectorAll('.dash-nav-btn').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            currentTab = btn.getAttribute('data-tab');
-            document.querySelectorAll('.dash-nav-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
-            Object.keys(tabPanes).forEach(function (k) { tabPanes[k].classList.toggle('active-tab', k === currentTab); });
-            document.getElementById('dashScrollArea').scrollTop = 0;
-          });
+        var slidesTrack = document.getElementById('heroSlidesTrack');
+        var carouselDots = Array.prototype.slice.call(document.querySelectorAll('.carousel-dot'));
+        var activeSlide = 0;
+
+        function goToSlide(idx) {
+          activeSlide = ((idx % 4) + 4) % 4;
+          slidesTrack.scrollTo({ left: activeSlide * slidesTrack.clientWidth, behavior: 'smooth' });
+          carouselDots.forEach(function (d, i) { d.classList.toggle('active', i === activeSlide); });
+        }
+
+        carouselDots.forEach(function (d) {
+          d.addEventListener('click', function () { goToSlide(parseInt(d.getAttribute('data-slide'), 10)); });
         });
 
-        var heroTrack = document.getElementById('heroSlidesTrack');
-        var heroDots = Array.prototype.slice.call(document.querySelectorAll('.carousel-dot'));
-        var heroIdx = 0;
-        function goHero(idx) {
-          heroIdx = ((idx % 4) + 4) % 4;
-          heroTrack.scrollTo({ left: heroIdx * (heroTrack.clientWidth || 360), behavior: 'smooth' });
-          heroDots.forEach(function (d, i) { d.classList.toggle('active', i === heroIdx); });
-        }
-        heroDots.forEach(function (d) {
-          d.addEventListener('click', function () { goHero(Number(d.getAttribute('data-slide'))); });
-        });
-        heroTrack.addEventListener('scroll', function () {
-          var w = heroTrack.clientWidth || 360;
-          var active = Math.round(heroTrack.scrollLeft / w);
-          if (active >= 0 && active < 4) {
-            heroIdx = active;
-            heroDots.forEach(function (d, i) { d.classList.toggle('active', i === active); });
+        slidesTrack.addEventListener('scroll', function () {
+          var w = slidesTrack.clientWidth || 1;
+          var idx = Math.round(slidesTrack.scrollLeft / w);
+          if (idx !== activeSlide && idx >= 0 && idx < 4) {
+            activeSlide = idx;
+            carouselDots.forEach(function (d, i) { d.classList.toggle('active', i === activeSlide); });
           }
         });
-        setInterval(function () { if (currentView === 'dashboard') goHero(heroIdx + 1); }, 3500);
+
+        setInterval(function () {
+          if (currentView === 'dashboard' && currentTab === 'find' && !sheetBackdrop.classList.contains('open')) {
+            goToSlide(activeSlide + 1);
+          }
+        }, 4200);
 
         /* ===================================================================
-           SWIPEABLE 24-CATEGORY PAGINATED SLIDER (12 PER PAGE: 3x4)
+           24 CATEGORIES RENDERER (2 PAGES x 12 [3x4]) & SEARCH / FILTER
            =================================================================== */
         var categoriesGrid = document.getElementById('categoriesGrid');
         var catDotsWrap = document.getElementById('catCarouselDots');
 
-        function updateSelectedBanner() {
-          var banner = document.getElementById('selectedCatBanner');
-          if (!selectedCategoryId) {
-            banner.classList.remove('show');
-            return;
+        function getFilteredCategories() {
+          var q = searchQuery.trim().toLowerCase();
+          return CATEGORIES.filter(function (c) {
+            return !q || c.en.toLowerCase().indexOf(q) !== -1 || c.ml.indexOf(q) !== -1;
+          });
+        }
+
+        function renderCatDots(totalPages) {
+          catDotsWrap.innerHTML = '';
+          if (totalPages <= 1) return;
+          for (var p = 0; p < totalPages; p++) {
+            var dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'cat-carousel-dot' + (p === currentCatPage ? ' active' : '');
+            dot.setAttribute('aria-label', 'Category Page ' + (p + 1));
+            (function (pageIdx) {
+              dot.addEventListener('click', function () {
+                currentCatPage = pageIdx;
+                categoriesGrid.scrollTo({ left: pageIdx * categoriesGrid.clientWidth, behavior: 'smooth' });
+                Array.prototype.slice.call(catDotsWrap.children).forEach(function (d, idx) {
+                  d.classList.toggle('active', idx === pageIdx);
+                });
+              });
+            })(p);
+            catDotsWrap.appendChild(dot);
           }
-          var found = CATEGORIES.find(function (c) { return c.id === selectedCategoryId; });
-          if (!found) {
-            banner.classList.remove('show');
-            return;
-          }
-          var label = currentLang === 'ml' ? found.ml : found.en;
-          document.getElementById('selectedCatText').textContent = (currentLang === 'ml' ? 'തിരഞ്ഞെടുത്തത്: ' : 'Selected: ') + label;
-          banner.classList.add('show');
         }
 
         function renderCategories() {
-          var q = searchQuery.trim().toLowerCase();
-          var filtered = CATEGORIES.filter(function (c) {
-            return !q || c.en.toLowerCase().indexOf(q) !== -1 || c.ml.toLowerCase().indexOf(q) !== -1;
-          });
+          var list = getFilteredCategories();
           categoriesGrid.innerHTML = '';
-          catDotsWrap.innerHTML = '';
-          currentCatPage = 0;
-          categoriesGrid.scrollLeft = 0;
 
-          var totalPages = Math.max(1, Math.ceil(filtered.length / CATS_PER_PAGE));
+          if (!list.length) {
+            catDotsWrap.innerHTML = '';
+            var empty = document.createElement('div');
+            empty.style.cssText = 'flex:0 0 100%;text-align:center;padding:14px;font-size:0.74rem;color:#54695e;font-weight:700;';
+            empty.textContent = currentLang === 'ml' ? 'ചേരുന്ന വിഭാഗങ്ങളൊന്നും കണ്ടെത്തിയില്ല' : 'No matching categories found';
+            categoriesGrid.appendChild(empty);
+            return;
+          }
+
+          var totalPages = Math.ceil(list.length / CATS_PER_PAGE);
+          if (currentCatPage >= totalPages) currentCatPage = 0;
+
           for (var p = 0; p < totalPages; p++) {
             var pageEl = document.createElement('div');
             pageEl.className = 'categories-page';
-            var slice = filtered.slice(p * CATS_PER_PAGE, (p + 1) * CATS_PER_PAGE);
-            if (!slice.length) {
-              var empty = document.createElement('div');
-              empty.className = 'category-grid-card';
-              empty.style.gridColumn = '1 / -1';
-              empty.textContent = currentLang === 'ml' ? 'വിഭാഗങ്ങളൊന്നും കണ്ടെത്തിയില്ല' : 'No matching category found';
-              pageEl.appendChild(empty);
-            } else {
-              slice.forEach(function (cat) {
-                var card = document.createElement('button');
-                card.type = 'button';
-                card.className = 'category-grid-card' + (selectedCategoryId === cat.id ? ' selected' : '');
-                var label = currentLang === 'ml' ? cat.ml : cat.en;
-                card.innerHTML = '<span class="cat-svg-box">' + cat.svg + '</span><span class="cat-name-primary">' + label + '</span>';
-                card.addEventListener('click', function () {
-                  selectedCategoryId = selectedCategoryId === cat.id ? null : cat.id;
-                  renderCategories();
-                  updateSelectedBanner();
-                  if (selectedCategoryId) {
-                    var loc = document.getElementById('locationSelect').value;
-                    var msg = currentLang === 'ml'
-                      ? cat.ml + ' (' + loc + ') വിഭാഗത്തിൽ ലഭ്യമായ വർക്കർമാരെ കാണുന്നു.'
-                      : 'Showing ' + cat.en + ' pros in ' + loc + (verifiedOnlyFilter ? ' • Verified IDs only' : '') + '. Tap Send Request to alert nearby workers.';
-                    openSheet(label, msg, cat);
-                  }
-                });
-                pageEl.appendChild(card);
-              });
-            }
-            categoriesGrid.appendChild(pageEl);
+            var slice = list.slice(p * CATS_PER_PAGE, (p + 1) * CATS_PER_PAGE);
 
-            if (totalPages > 1) {
-              var dot = document.createElement('button');
-              dot.type = 'button';
-              dot.className = 'cat-carousel-dot' + (p === 0 ? ' active' : '');
-              dot.setAttribute('aria-label', 'Page ' + (p + 1));
-              (function (pageIndex) {
-                dot.addEventListener('click', function () {
-                  currentCatPage = pageIndex;
-                  categoriesGrid.scrollTo({ left: pageIndex * (categoriesGrid.clientWidth || 360), behavior: 'smooth' });
-                  Array.prototype.slice.call(catDotsWrap.children).forEach(function (d, idx) {
-                    d.classList.toggle('active', idx === pageIndex);
-                  });
-                });
-              })(p);
-              catDotsWrap.appendChild(dot);
-            }
+            slice.forEach(function (cat) {
+              var card = document.createElement('button');
+              card.type = 'button';
+              card.className = 'category-grid-card' + (selectedCategoryId === cat.id ? ' selected' : '');
+              var primaryTitle = currentLang === 'ml' ? cat.ml : cat.en;
+
+              card.innerHTML =
+                '<div class="cat-svg-box">' + cat.svg + '</div>' +
+                '<div class="cat-name-primary">' + primaryTitle + '</div>';
+
+              card.addEventListener('click', function () {
+                selectedCategoryId = cat.id;
+                renderCategories();
+                updateSelectedBanner();
+                var loc = document.getElementById('locationSelect').value;
+                openSheet(
+                  primaryTitle + ' • ' + loc,
+                  currentLang === 'ml'
+                    ? loc + '-ൽ വെരിഫൈഡ് ' + cat.ml + ' തൊഴിലാളികൾ ലഭ്യമാണ്. നേരിട്ട് റിക്വസ്റ്റ് അയക്കാം.'
+                    : 'Verified ' + cat.en + ' pros available in ' + loc + '. Send a direct local request now.',
+                  cat
+                );
+              });
+
+              pageEl.appendChild(card);
+            });
+
+            categoriesGrid.appendChild(pageEl);
           }
+
+          renderCatDots(totalPages);
+          categoriesGrid.scrollLeft = currentCatPage * (categoriesGrid.clientWidth || 0);
+        }
+
+        function updateSelectedBanner() {
+          var banner = document.getElementById('selectedCatBanner');
+          if (!selectedCategoryId) { banner.classList.remove('show'); return; }
+          var found = null;
+          for (var i = 0; i < CATEGORIES.length; i++) {
+            if (CATEGORIES[i].id === selectedCategoryId) { found = CATEGORIES[i]; break; }
+          }
+          if (!found) { banner.classList.remove('show'); return; }
+          var lbl = currentLang === 'ml' ? found.ml : found.en;
+          document.getElementById('selectedCatText').textContent = (currentLang === 'ml' ? 'തിരഞ്ഞെടുത്തത്: ' : 'Selected: ') + lbl;
+          banner.classList.add('show');
         }
 
         categoriesGrid.addEventListener('scroll', function () {
@@ -2438,10 +3074,14 @@
         });
 
         /* ===================================================================
-           ACTION BUTTONS (TRACK LIVE, URGENT HELP, POST JOB, NOTIF, LOCATION)
+           ACTION BUTTONS (TRACK LIVE, URGENT HELP, POST JOB, LOGOUT, ETC.)
            =================================================================== */
         document.getElementById('locationSelect').addEventListener('change', function (e) {
-          document.getElementById('profileLocationText').textContent = e.target.value;
+          if (customerSession) {
+            customerSession.district = e.target.value;
+            saveStoredCustomer(customerSession);
+          }
+          renderCustomerProfileDetails();
           openSheet(
             currentLang === 'ml' ? 'ലൊക്കേഷൻ' : 'Location Updated',
             (currentLang === 'ml' ? 'തിരഞ്ഞെടുത്ത സ്ഥലം: ' : 'Showing workers in ') + e.target.value
@@ -2501,10 +3141,106 @@
           );
         });
 
-        document.getElementById('btnHelpDeskAction').addEventListener('click', function () {
+        document.getElementById('btnLogoutAccount').addEventListener('click', function () {
+          var t = UI_COPY[currentLang];
+          customerSession = null;
+          customerPhotoDataUrl = '';
+          isCustomerRegistration = false;
+          hideWorkerPortalTab = false;
+          clearStoredCustomer();
+          currentTab = 'find';
+          document.querySelectorAll('.dash-nav-btn').forEach(function (b) {
+            b.classList.toggle('active', b.getAttribute('data-tab') === 'find');
+          });
+          Object.keys(tabPanes).forEach(function (k) {
+            tabPanes[k].classList.toggle('active-tab', k === 'find');
+          });
+          applyDashboardNavVisibility();
+          historyStack = ['landing'];
+          setLandingCtaActive('find');
+          switchView('landing', true);
+          openSheet(t.logoutSuccessTitle, t.logoutSuccessBody);
+        });
+
+        /* ===================================================================
+           CUSTOMER PHOTO PICKER, LANGUAGE CHIPS & PROFILE ACTION MENU ROWS
+           =================================================================== */
+        var photoInputEl = document.getElementById('customerPhotoInput');
+        function triggerPhotoPicker() {
+          if (photoInputEl) photoInputEl.click();
+        }
+        document.getElementById('custAvatarBox').addEventListener('click', triggerPhotoPicker);
+        document.getElementById('btnPickCustomerPhoto').addEventListener('click', triggerPhotoPicker);
+
+        if (photoInputEl) {
+          photoInputEl.addEventListener('change', function (e) {
+            var file = e.target && e.target.files && e.target.files[0];
+            if (!file) return;
+            var reader = new FileReader();
+            reader.onload = function (ev) {
+              customerPhotoDataUrl = (ev && ev.target && ev.target.result) || '';
+              saveStoredCustomerPhoto(customerPhotoDataUrl);
+              renderCustomerProfileDetails();
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+
+        function syncLangChips(lang) {
+          var activeLang = lang === 'ml' ? 'ml' : 'en';
+          var enBtn = document.getElementById('langChipEn');
+          var mlBtn = document.getElementById('langChipMl');
+          if (enBtn) {
+            enBtn.classList.toggle('active', activeLang === 'en');
+            enBtn.textContent = (activeLang === 'en' ? '✓ ' : '') + UI_COPY.en.custLangEn;
+          }
+          if (mlBtn) {
+            mlBtn.classList.toggle('active', activeLang === 'ml');
+            mlBtn.textContent = (activeLang === 'ml' ? '✓ ' : '') + UI_COPY.ml.custLangMl;
+          }
+        }
+
+        document.getElementById('langChipEn').addEventListener('click', function () {
+          applyLang('en');
+        });
+        document.getElementById('langChipMl').addEventListener('click', function () {
+          applyLang('ml');
+        });
+
+        document.getElementById('btnSavedAddresses').addEventListener('click', function () {
+          var area = (customerSession && customerSession.district) || document.getElementById('locationSelect').value || 'Palakkad, Kerala';
           openSheet(
-            currentLang === 'ml' ? 'കേരള ഹെൽപ്പ്‌ഡെസ്ക്' : 'Kerala Helpdesk',
-            currentLang === 'ml' ? '100% സൗജന്യ ശൃംഖല • support@sahaayamgo.in' : '100% free local service network with verified IDs • support@sahaayamgo.in'
+            currentLang === 'ml' ? 'സംരക്ഷിച്ച വിലാസങ്ങൾ' : 'Saved Addresses',
+            currentLang === 'ml'
+              ? 'പ്രധാന വിലാസം: ' + area + ' • വീട്, ഓഫീസ് വിലാസങ്ങൾ തയ്യാറാണ്.'
+              : 'Primary Address: ' + area + ' • Home & Work pins ready for direct worker dispatch.'
+          );
+        });
+
+        document.getElementById('btnSavedWorkers').addEventListener('click', function () {
+          openSheet(
+            currentLang === 'ml' ? 'പ്രിയപ്പെട്ട വർക്കർമാർ (5)' : 'Saved Workers (5)',
+            currentLang === 'ml'
+              ? 'നിങ്ങൾ സേവ് ചെയ്ത 5 വെരിഫൈഡ് പ്രാദേശിക വർക്കർമാർ (ഇലക്ട്രീഷ്യൻ, പ്ലംബർ, എസി, കാർപെന്റർ, ഡ്രൈവർ).'
+              : 'You have 5 saved verified workers across Electrician, Plumber, AC, Carpenter & Driver categories.'
+          );
+        });
+
+        document.getElementById('btnSafetyOtpGuide').addEventListener('click', function () {
+          openSheet(
+            currentLang === 'ml' ? 'സുരക്ഷാ മാർഗ്ഗനിർദ്ദേശം & OTP' : 'Safety, OTP & Help Guide',
+            currentLang === 'ml'
+              ? 'ജോലി തുടങ്ങുന്നതിന് മുൻപ് വർക്കറുടെ വെരിഫൈഡ് ഐഡിയും Start OTP (4829) പരിശോധിക്കുക. ഇടനിലക്കാർക്കോ അധിക കമ്മീഷനോ നൽകരുത്.'
+              : 'Always check the worker Verified ID badge and share your Start OTP (4829) only upon arrival. Zero middleman fees.'
+          );
+        });
+
+        document.getElementById('btnCustomerSupport').addEventListener('click', function () {
+          openSheet(
+            currentLang === 'ml' ? 'സഹായ കേന്ദ്രം (Toll-Free)' : 'Customer Support (Toll-Free)',
+            currentLang === 'ml'
+              ? 'കേരള കസ്റ്റമർ സപ്പോർട്ട്: 1800-123-4567 (സൗജന്യം) • support@sahaayamgo.in'
+              : 'Kerala Toll-Free Support: 1800-123-4567 • support@sahaayamgo.in • 100% Free Service Network.'
           );
         });
 
@@ -2609,11 +3345,21 @@
           setText('req2Meta', t.req2Meta);
           setText('req2Badge', t.req2Badge);
           setText('btnOpenLiveFromRequests', t.openLiveReqBtn);
-          setText('profileCardTitle', t.profileCardTitle);
-          setText('profileCardDesc', t.profileCardDesc);
-          setText('profileAreaLabel', t.profileAreaLabel);
-          setText('profileStatusBadge', t.profileStatusBadge);
-          setText('btnHelpDeskAction', t.helpDeskBtn);
+
+          // Customer Profile Tab (#paneProfileHelp) — strictly selected language only
+          setText('custLangHeading', t.custLangHeading);
+          setText('menuSavedAddrTitle', t.menuSavedAddrTitle);
+          setText('menuSavedAddrSub', t.menuSavedAddrSub);
+          setText('menuSavedWorkersTitle', t.menuSavedWorkersTitle);
+          setText('menuSavedWorkersSub', t.menuSavedWorkersSub);
+          setText('menuSafetyTitle', t.menuSafetyTitle);
+          setText('menuSafetySub', t.menuSafetySub);
+          setText('menuSupportTitle', t.menuSupportTitle);
+          setText('menuSupportSub', t.menuSupportSub);
+          setText('custFooterPill', t.custFooterPill);
+          setText('btnLogoutAccount', t.logoutBtn);
+          syncLangChips(currentLang);
+          renderCustomerProfileDetails();
 
           // Bottom Navigation
           setText('navLblFind', t.navFind); setText('navSubFind', t.navSubFind);
@@ -2630,14 +3376,31 @@
         }
 
         ['btnEn', 'dashPillEn', 'authPillEn'].forEach(function (id) {
-          document.getElementById(id).addEventListener('click', function () { applyLang('en'); });
+          document.getElementById(id).addEventListener('click', function () {
+            applyLang('en');
+          });
         });
         ['btnMl', 'dashPillMl', 'authPillMl'].forEach(function (id) {
-          document.getElementById(id).addEventListener('click', function () { applyLang('ml'); });
+          document.getElementById(id).addEventListener('click', function () {
+            applyLang('ml');
+          });
         });
 
+        customerPhotoDataUrl = loadStoredCustomerPhoto();
+        var savedCustomer = loadStoredCustomer();
+        if (savedCustomer) {
+          customerSession = savedCustomer;
+          isCustomerRegistration = true;
+          hideWorkerPortalTab = true;
+          if (document.getElementById('locationSelect') && savedCustomer.district) {
+            document.getElementById('locationSelect').value = savedCustomer.district;
+          }
+          applyDashboardNavVisibility();
+        }
+
+        setLandingCtaActive('find');
         applyLang('en');
-      } catch (err) {
+      } catch (runtimeErr) {
         dismissSplash();
       }
     })();
