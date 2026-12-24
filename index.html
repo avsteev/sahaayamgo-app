@@ -306,8 +306,9 @@
     .auth-gate-scroll {
       flex: 1 1 auto;
       overflow-y: auto;
-      padding: 16px 16px 20px;
+      padding: 16px 16px 24px;
       background: linear-gradient(180deg, #f4fbf7 0%, #ffffff 48%, #f8fcfa 100%);
+      -webkit-overflow-scrolling: touch;
     }
 
     .auth-gate-card {
@@ -318,43 +319,18 @@
       box-shadow: 0 10px 24px rgba(11, 93, 59, 0.08);
     }
 
-    .auth-role-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      height: 44px;
-      min-height: 44px;
-      max-height: 44px;
-      background: #eef5f1;
-      padding: 4px;
-      border-radius: 14px;
-      margin-bottom: 14px;
-    }
-
-    .auth-role-tab,
-    html[lang="ml"] .auth-role-tab {
-      height: 36px;
-      min-height: 36px;
-      max-height: 36px;
-      border: none;
-      border-radius: 10px;
-      background: transparent;
-      font-family: inherit;
-      font-size: 0.72rem;
-      font-weight: 700;
-      line-height: 1;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      color: #4b5d53;
-      cursor: pointer;
-    }
-
-    .auth-role-tab.active {
-      background: #ffffff;
-      color: #07472c;
+    .auth-card-title {
+      font-size: 1rem;
       font-weight: 800;
-      box-shadow: 0 2px 6px rgba(11, 93, 59, 0.12);
+      color: #07472c;
+      margin-bottom: 3px;
+    }
+
+    .auth-card-sub {
+      font-size: 0.72rem;
+      color: #4b5d53;
+      line-height: 1.38;
+      margin-bottom: 12px;
     }
 
     .auth-field-label,
@@ -371,6 +347,12 @@
       text-overflow: ellipsis;
       color: #264034;
       margin-bottom: 4px;
+    }
+
+    .req-star {
+      color: #dc2626;
+      font-weight: 800;
+      margin-left: 2px;
     }
 
     .auth-input,
@@ -391,35 +373,121 @@
       outline: none;
     }
 
-    .auth-otp-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 8px;
-      height: 38px;
-      min-height: 38px;
-      max-height: 38px;
-      align-items: center;
-      margin-bottom: 12px;
+    .auth-input:focus {
+      border-color: #0b5d3b;
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(11, 93, 59, 0.12);
     }
 
-    .auth-otp-btn,
-    html[lang="ml"] .auth-otp-btn {
-      height: 38px;
-      min-height: 38px;
-      max-height: 38px;
-      padding: 0 12px;
-      border-radius: 11px;
-      border: 1px solid #b8decb;
-      background: #e6f6ee;
-      color: #07472c;
-      font-family: inherit;
-      font-size: 0.68rem;
-      font-weight: 800;
-      line-height: 1;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .auth-pin-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .inline-dd-wrap {
+      position: relative;
+      margin-bottom: 11px;
+    }
+
+    .inline-dd-wrap .auth-input {
+      margin-bottom: 0;
+      padding-right: 30px;
+    }
+
+    .inline-dd-arrow {
+      position: absolute;
+      right: 8px;
+      top: 29px;
+      width: 22px;
+      height: 22px;
+      border: none;
+      background: transparent;
+      color: #4b5d53;
+      font-size: 0.78rem;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .inline-dd-list {
+      display: none;
+      position: relative;
+      width: 100%;
+      max-height: 156px;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1px solid #b8decb;
+      border-radius: 11px;
+      margin-top: 4px;
+      box-shadow: 0 6px 16px rgba(11, 93, 59, 0.1);
+      z-index: 20;
+    }
+
+    .inline-dd-list.open {
+      display: block;
+    }
+
+    .inline-dd-item {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid #edf5f1;
+      background: #ffffff;
+      color: #0b2419;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-align: left;
+      padding: 8px 11px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .inline-dd-item:last-child {
+      border-bottom: none;
+    }
+
+    .inline-dd-item:hover,
+    .inline-dd-item.selected {
+      background: #eaf7f0;
+      color: #07472c;
+      font-weight: 800;
+    }
+
+    .inline-dd-empty {
+      padding: 8px 11px;
+      font-size: 0.68rem;
+      color: #54695e;
+      font-weight: 600;
+    }
+
+    .auth-status-banner {
+      display: none;
+      border-radius: 11px;
+      padding: 8px 10px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .auth-status-banner.show {
+      display: block;
+    }
+
+    .auth-status-banner.error {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+    }
+
+    .auth-status-banner.success {
+      background: #eaf7f0;
+      border: 1px solid #b8decb;
+      color: #07472c;
     }
 
     .auth-primary-submit,
@@ -442,15 +510,43 @@
       text-overflow: ellipsis;
       cursor: pointer;
       box-shadow: 0 8px 18px rgba(11, 93, 59, 0.22);
-      margin-bottom: 10px;
+      margin-bottom: 6px;
     }
 
-    .auth-guest-note,
-    html[lang="ml"] .auth-guest-note {
-      font-size: 0.66rem;
-      color: #54695e;
+    .auth-switch-link-wrap {
       text-align: center;
-      line-height: 1.38;
+      padding-top: 8px;
+      margin-top: 6px;
+      border-top: 1px solid #e6f0eb;
+    }
+
+    .auth-free-service-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      margin: 6px 0 10px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: #edf9f2;
+      border: 1px solid #c5e6d4;
+      color: #0b5d3b;
+      font-size: 0.65rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .auth-switch-link {
+      border: none;
+      background: transparent;
+      color: #0b5d3b;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 4px 6px;
     }
 
     /* =====================================================================
@@ -2287,7 +2383,7 @@
       </section>
 
       <!-- VIEW 1B: AUTH GATE SCREEN -->
-      <section class="app-view" id="findCustomerJoinView" aria-label="Find Worker and Join Now">
+      <section class="app-view" id="findCustomerJoinView" aria-label="Customer Registration, Login and Worker Auth">
         <header class="auth-gate-header">
           <button type="button" class="auth-back-btn" id="btnAuthBackToLanding">← <span id="authBackLbl">Back</span></button>
           <span class="dash-brand-title" style="font-size:1.02rem;">SahaayamGo</span>
@@ -2298,40 +2394,110 @@
         </header>
 
         <div class="auth-gate-scroll">
-          <div class="auth-gate-card">
-            <div style="font-size:1rem;font-weight:800;color:#07472c;margin-bottom:3px;" id="authGateTitle">Find Worker / Join Now</div>
-            <div style="font-size:0.72rem;color:#4b5d53;margin-bottom:12px;" id="authGateSub">Sign in or register to access all SahaayamGo services.</div>
+          <!-- CARD A: CUSTOMER REGISTRATION (STRICTLY CUSTOMER-ONLY, ZERO WORKER REFERENCES) -->
+          <div class="auth-gate-card" id="customerRegisterCard">
+            <div class="auth-card-title" id="custRegTitle">Customer Registration</div>
+            <div class="auth-card-sub" id="custRegSub">Create your customer account to find trusted local services in your area.</div>
 
-            <div class="auth-role-tabs">
-              <button type="button" class="auth-role-tab active" id="tabModeCustomer">Find a Worker</button>
-              <button type="button" class="auth-role-tab" id="tabModeWorker">Join as a Worker</button>
-            </div>
+            <div class="auth-status-banner error" id="custRegErrorBanner"></div>
 
-            <form id="findCustomerJoinForm">
-              <label class="auth-field-label" for="authFullNameInput" id="lblAuthName">Full Name</label>
-              <input type="text" class="auth-input" id="authFullNameInput" placeholder="Enter your name" />
+            <form id="customerRegisterForm" novalidate>
+              <label class="auth-field-label" for="regFullName"><span id="lblRegName">Full Name</span><span class="req-star">*</span></label>
+              <input type="text" class="auth-input" id="regFullName" placeholder="Enter your full name" autocomplete="name" />
 
-              <label class="auth-field-label" for="authPhoneInput" id="lblAuthPhone">Mobile Number (+91)</label>
-              <input type="tel" class="auth-input" id="authPhoneInput" placeholder="98XXXXXXXX" />
+              <label class="auth-field-label" for="regMobile"><span id="lblRegPhone">10-digit Mobile Number</span><span class="req-star">*</span></label>
+              <input type="tel" inputmode="numeric" maxlength="10" class="auth-input" id="regMobile" placeholder="9847000000" autocomplete="tel" />
 
-              <label class="auth-field-label" for="authDistrictSelect" id="lblAuthDistrict">Kerala District / Town</label>
-              <select class="auth-input" id="authDistrictSelect">
-                <option value="Palakkad, Kerala" selected>Palakkad, Kerala</option>
-                <option value="Kochi, Kerala">Kochi, Kerala</option>
-                <option value="Thrissur, Kerala">Thrissur, Kerala</option>
-                <option value="Kozhikode, Kerala">Kozhikode, Kerala</option>
-                <option value="Thiruvananthapuram, Kerala">Thiruvananthapuram, Kerala</option>
-              </select>
-
-              <label class="auth-field-label" for="authOtpInput" id="lblAuthOtp">Verification OTP</label>
-              <div class="auth-otp-row">
-                <input type="text" class="auth-input" id="authOtpInput" placeholder="4829" maxlength="6" style="margin-bottom:0;" />
-                <button type="button" class="auth-otp-btn" id="btnSendAuthOtp">Send OTP</button>
+              <div class="inline-dd-wrap" id="regDistrictWrap">
+                <label class="auth-field-label" for="regDistrictInput"><span id="lblRegDistrict">District</span><span class="req-star">*</span></label>
+                <input type="text" class="auth-input" id="regDistrictInput" placeholder="Search &amp; select district..." autocomplete="off" />
+                <button type="button" class="inline-dd-arrow" id="btnToggleDistrictDd" aria-label="Toggle districts">▾</button>
+                <div class="inline-dd-list" id="regDistrictList"></div>
               </div>
 
-              <button type="submit" class="auth-primary-submit" id="btnCompleteAuthLogin">Continue to SahaayamGo →</button>
+              <div class="inline-dd-wrap" id="regAreaWrap">
+                <label class="auth-field-label" for="regAreaInput"><span id="lblRegArea">Area / Town / Village / Gramam</span><span class="req-star">*</span></label>
+                <input type="text" class="auth-input" id="regAreaInput" placeholder="Search &amp; select area or type custom..." autocomplete="off" />
+                <button type="button" class="inline-dd-arrow" id="btnToggleAreaDd" aria-label="Toggle areas">▾</button>
+                <div class="inline-dd-list" id="regAreaList"></div>
+              </div>
+
+              <div class="auth-pin-grid">
+                <div>
+                  <label class="auth-field-label" for="regPin"><span id="lblRegPin">4–6 Digit PIN</span><span class="req-star">*</span></label>
+                  <input type="password" inputmode="numeric" maxlength="6" class="auth-input" id="regPin" placeholder="••••" autocomplete="new-password" />
+                </div>
+                <div>
+                  <label class="auth-field-label" for="regConfirmPin"><span id="lblRegConfirmPin">Confirm PIN</span><span class="req-star">*</span></label>
+                  <input type="password" inputmode="numeric" maxlength="6" class="auth-input" id="regConfirmPin" placeholder="••••" autocomplete="new-password" />
+                </div>
+              </div>
+
+              <button type="submit" class="auth-primary-submit" id="btnSubmitCustReg">Register as Customer →</button>
             </form>
-            <p class="auth-guest-note" id="authGateFooterNote">Quick demo sign-in enabled for live preview.</p>
+
+            <div class="auth-free-service-note" id="custRegFreeNote">✓ 100% Free Service • No registration fees or hidden charges.</div>
+
+            <div class="auth-switch-link-wrap">
+              <button type="button" class="auth-switch-link" id="btnSwitchToCustLogin">Already registered? Login here</button>
+            </div>
+          </div>
+
+          <!-- CARD B: CUSTOMER LOGIN (AUTO-SHOWN AFTER REGISTRATION) -->
+          <div class="auth-gate-card" id="customerLoginCard" style="display:none;">
+            <div class="auth-card-title" id="custLoginTitle">Customer Login</div>
+            <div class="auth-card-sub" id="custLoginSub">Sign in using your registered 10-digit mobile number and 4–6 digit PIN.</div>
+
+            <div class="auth-status-banner success" id="custLoginSuccessBanner"></div>
+            <div class="auth-status-banner error" id="custLoginErrorBanner"></div>
+
+            <form id="customerLoginForm" novalidate>
+              <label class="auth-field-label" for="loginMobile"><span id="lblLoginPhone">10-digit Mobile Number</span><span class="req-star">*</span></label>
+              <input type="tel" inputmode="numeric" maxlength="10" class="auth-input" id="loginMobile" placeholder="9847000000" autocomplete="tel" />
+
+              <label class="auth-field-label" for="loginPin"><span id="lblLoginPin">4–6 Digit PIN</span><span class="req-star">*</span></label>
+              <input type="password" inputmode="numeric" maxlength="6" class="auth-input" id="loginPin" placeholder="••••" autocomplete="current-password" />
+
+              <button type="submit" class="auth-primary-submit" id="btnSubmitCustLogin">Login to SahaayamGo →</button>
+            </form>
+
+            <div class="auth-switch-link-wrap">
+              <button type="button" class="auth-switch-link" id="btnSwitchToCustReg">New customer? Create an account</button>
+            </div>
+          </div>
+
+          <!-- CARD C: WORKER AUTH (SEPARATE FLOW FROM JOIN AS A WORKER) -->
+          <div class="auth-gate-card" id="workerAuthCard" style="display:none;">
+            <div class="auth-card-title" id="workerAuthTitle">Join as a Worker</div>
+            <div class="auth-card-sub" id="workerAuthSub">Register your trade to receive direct local work requests with 0% commission.</div>
+
+            <form id="workerAuthForm" novalidate>
+              <label class="auth-field-label" for="workerAuthName"><span id="lblWorkerAuthName">Full Name</span><span class="req-star">*</span></label>
+              <input type="text" class="auth-input" id="workerAuthName" placeholder="Enter your name" />
+
+              <label class="auth-field-label" for="workerAuthPhone"><span id="lblWorkerAuthPhone">10-digit Mobile Number</span><span class="req-star">*</span></label>
+              <input type="tel" inputmode="numeric" maxlength="10" class="auth-input" id="workerAuthPhone" placeholder="9847000000" />
+
+              <label class="auth-field-label" for="workerAuthDistrict"><span id="lblWorkerAuthDistrict">District</span><span class="req-star">*</span></label>
+              <select class="auth-input" id="workerAuthDistrict">
+                <option value="Palakkad, Kerala" selected>Palakkad</option>
+                <option value="Ernakulam, Kerala">Ernakulam</option>
+                <option value="Thrissur, Kerala">Thrissur</option>
+                <option value="Kozhikode, Kerala">Kozhikode</option>
+                <option value="Thiruvananthapuram, Kerala">Thiruvananthapuram</option>
+                <option value="Kollam, Kerala">Kollam</option>
+                <option value="Pathanamthitta, Kerala">Pathanamthitta</option>
+                <option value="Alappuzha, Kerala">Alappuzha</option>
+                <option value="Kottayam, Kerala">Kottayam</option>
+                <option value="Idukki, Kerala">Idukki</option>
+                <option value="Malappuram, Kerala">Malappuram</option>
+                <option value="Wayanad, Kerala">Wayanad</option>
+                <option value="Kannur, Kerala">Kannur</option>
+                <option value="Kasaragod, Kerala">Kasaragod</option>
+              </select>
+
+              <button type="submit" class="auth-primary-submit" id="btnSubmitWorkerAuth">Continue to Worker Portal →</button>
+            </form>
           </div>
         </div>
       </section>
@@ -2370,10 +2536,19 @@
               <span style="font-size:0.65rem;margin-right:2px;">📍</span>
               <select class="location-select" id="locationSelect" aria-label="Location">
                 <option value="Palakkad, Kerala" selected>Palakkad</option>
-                <option value="Kochi, Kerala">Kochi</option>
+                <option value="Ernakulam, Kerala">Ernakulam</option>
                 <option value="Thrissur, Kerala">Thrissur</option>
                 <option value="Kozhikode, Kerala">Kozhikode</option>
                 <option value="Thiruvananthapuram, Kerala">Trivandrum</option>
+                <option value="Kollam, Kerala">Kollam</option>
+                <option value="Pathanamthitta, Kerala">Pathanamthitta</option>
+                <option value="Alappuzha, Kerala">Alappuzha</option>
+                <option value="Kottayam, Kerala">Kottayam</option>
+                <option value="Idukki, Kerala">Idukki</option>
+                <option value="Malappuram, Kerala">Malappuram</option>
+                <option value="Wayanad, Kerala">Wayanad</option>
+                <option value="Kannur, Kerala">Kannur</option>
+                <option value="Kasaragod, Kerala">Kasaragod</option>
               </select>
             </div>
             <button type="button" class="notif-btn" id="btnNotif" aria-label="Notifications">
@@ -2618,7 +2793,7 @@
                 </div>
               </div>
 
-              <!-- 2. Single-Language Selector Card (Strictly English OR Malayalam only) -->
+              <!-- 2. Single-Language Selector Card -->
               <div class="cust-lang-card">
                 <div class="cust-lang-heading" id="custLangHeading">App Language</div>
                 <div class="cust-lang-options" role="group" aria-label="App Language">
@@ -2730,6 +2905,16 @@
     </div>
   </div>
 
+  <!-- Registration Successful Pop-up Modal -->
+  <div class="exit-modal-backdrop" id="regSuccessModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="regSuccessTitle">
+    <div class="exit-modal-card">
+      <div class="exit-brand-pill">✓ SAHAAYAMGO</div>
+      <h2 class="exit-modal-title" id="regSuccessTitle">Registration Successful</h2>
+      <p class="exit-modal-desc" id="regSuccessDesc">Your customer account has been created. Tap below to sign in with your registered mobile number and PIN.</p>
+      <button type="button" class="auth-primary-submit" id="btnContinueToLogin" style="margin-bottom:0;">Continue to Login →</button>
+    </div>
+  </div>
+
   <!-- Bottom-Sheet Feedback Modal -->
   <div class="sheet-modal-backdrop" id="sheetModalBackdrop" role="dialog" aria-modal="true">
     <div class="sheet-modal-card">
@@ -2782,13 +2967,79 @@
         var customerSession = null;
         var customerPhotoDataUrl = '';
         var CUSTOMER_STORAGE_KEY = 'sahaayamgo_customer_session_v1';
+        var CUSTOMERS_DB_KEY = 'sahaayamgo_customers_db_v1';
         var CUSTOMER_PHOTO_KEY = 'sahaayamgo_customer_photo_v1';
+        var selectedDistrict = '';
+        var selectedArea = '';
         var selectedCategoryId = null;
         var verifiedOnlyFilter = false;
         var searchQuery = '';
         var pendingSheetCat = null;
         var CATS_PER_PAGE = 12;
         var currentCatPage = 0;
+
+        var KERALA_LOCATIONS = {
+          'Palakkad': [
+            'Palakkad Town', 'Kodumba', 'Ottapalam', 'Shoranur', 'Chittur', 'Alathur',
+            'Mannarkkad', 'Pattambi', 'Cherpulassery', 'Kollengode', 'Malampuzha',
+            'Vadakkencherry', 'Nenmara', 'Kongad', 'Parli', 'Walayar', 'Kanjikode',
+            'Kuzhalmannam', 'Thrithala', 'Olavakkode', 'Kallekkad', 'Pudussery',
+            'Mundur', 'Sreekrishnapuram', 'Koduvayur', 'Kozhinjampara', 'Elappully',
+            'Coyalmannam', 'Kizhakkencherry', 'Mangalam Dam', 'Attappadi', 'Agali',
+            'Kottayi', 'Marutha Road', 'Pirayiri', 'Akathethara', 'Koppam',
+            'Ongallur', 'Ambalapara', 'Vaniyamkulam'
+          ],
+          'Thiruvananthapuram': ['Thiruvananthapuram City', 'Technopark', 'Kazhakkoottam', 'Pattom', 'Kowdiar', 'Neyyattinkara', 'Attingal', 'Nedumangad', 'Varkala', 'Kovalam', 'Balaramapuram'],
+          'Kollam': ['Kollam City', 'Karunagappally', 'Punalur', 'Kottarakkara', 'Paravur', 'Chathannoor', 'Kundara', 'Sasthamkotta'],
+          'Pathanamthitta': ['Pathanamthitta Town', 'Thiruvalla', 'Adoor', 'Ranni', 'Kozhencherry', 'Konni', 'Pandalam', 'Mallappally'],
+          'Alappuzha': ['Alappuzha Town', 'Cherthala', 'Kayamkulam', 'Mavelikkara', 'Chengannur', 'Ambalappuzha', 'Haripad', 'Kuttanad'],
+          'Kottayam': ['Kottayam Town', 'Changanassery', 'Pala', 'Ettumanoor', 'Kanjirappally', 'Vaikom', 'Erattupetta', 'Pampady'],
+          'Idukki': ['Thodupuzha', 'Munnar', 'Adimali', 'Kattappana', 'Nedumkandam', 'Kumily', 'Peermade', 'Cheruthoni'],
+          'Ernakulam': ['Kochi', 'Edappally', 'Kakkanad', 'Aluva', 'Kaloor', 'Vyttila', 'Tripunithura', 'Perumbavoor', 'Angamaly', 'Muvattupuzha', 'North Paravur', 'Fort Kochi'],
+          'Thrissur': ['Thrissur City', 'Chalakudy', 'Irinjalakuda', 'Guruvayur', 'Kunnamkulam', 'Kodungallur', 'Wadakkanchery', 'Chavakkad', 'Pudukkad', 'Ollur'],
+          'Malappuram': ['Malappuram Town', 'Manjeri', 'Perinthalmanna', 'Tirur', 'Kottakkal', 'Ponnani', 'Kondotty', 'Nilambur', 'Tanur', 'Valanchery'],
+          'Kozhikode': ['Kozhikode City', 'Vadakara', 'Koyilandy', 'Feroke', 'Ramanattukara', 'Thamarassery', 'Balussery', 'Kunnamangalam', 'Mavoor'],
+          'Wayanad': ['Kalpetta', 'Sulthan Bathery', 'Mananthavady', 'Meenangadi', 'Pulpally', 'Vythiri', 'Panamaram'],
+          'Kannur': ['Kannur City', 'Thalassery', 'Payyanur', 'Taliparamba', 'Iritty', 'Mattannur', 'Koothuparamba', 'Chakkarakkal'],
+          'Kasaragod': ['Kasaragod Town', 'Kanhangad', 'Nileshwar', 'Uppala', 'Kumbla', 'Cheruvathur', 'Badiyadka']
+        };
+        var ALL_DISTRICTS = Object.keys(KERALA_LOCATIONS);
+
+        function loadCustomersDb() {
+          try {
+            var raw = window.localStorage ? window.localStorage.getItem(CUSTOMERS_DB_KEY) : null;
+            return raw ? JSON.parse(raw) : {};
+          } catch (e) { return {}; }
+        }
+
+        function saveCustomersDb(db) {
+          try {
+            if (window.localStorage) window.localStorage.setItem(CUSTOMERS_DB_KEY, JSON.stringify(db));
+          } catch (e) {}
+        }
+
+        function sanitizeDigits(el, maxLen) {
+          if (!el) return;
+          el.value = String(el.value || '').replace(/\D/g, '').slice(0, maxLen);
+        }
+
+        function hashPinBackground(pin) {
+          var payload = 'sg_pin_v1::' + String(pin);
+          if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+            var bytes = new TextEncoder().encode(payload);
+            return window.crypto.subtle.digest('SHA-256', bytes).then(function (buf) {
+              var arr = Array.prototype.slice.call(new Uint8Array(buf));
+              return arr.map(function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+            });
+          }
+          return Promise.resolve().then(function () {
+            var h = 5381;
+            for (var i = 0; i < payload.length; i++) {
+              h = ((h << 5) + h) + payload.charCodeAt(i);
+            }
+            return 'fb_' + (h >>> 0).toString(16);
+          });
+        }
 
         var views = {
           landing: document.getElementById('landingView'),
@@ -2898,18 +3149,35 @@
             findBtn: 'Find a Worker →',
             joinBtn: 'Join as a Worker',
             authBack: 'Back',
-            authTitle: 'Find Worker / Join Now',
-            authSub: 'Sign in or register to access all SahaayamGo services.',
-            authTabCustomer: 'Find a Worker',
-            authTabWorker: 'Join as a Worker',
-            authLblName: 'Full Name',
-            authNamePh: 'Enter your name',
-            authLblPhone: 'Mobile Number (+91)',
-            authLblDistrict: 'Kerala District / Town',
-            authLblOtp: 'Verification OTP',
-            authSendOtp: 'Send OTP',
-            authSubmit: 'Continue to SahaayamGo →',
-            authFooterNote: 'Quick demo sign-in enabled for live preview.',
+            custRegTitle: 'Customer Registration',
+            custRegSub: 'Create your customer account to find trusted local services in your area.',
+            lblRegName: 'Full Name',
+            regNamePh: 'Enter your full name',
+            lblRegPhone: '10-digit Mobile Number',
+            lblRegDistrict: 'District',
+            regDistrictPh: 'Search & select district...',
+            lblRegArea: 'Area / Town / Village / Gramam',
+            regAreaPh: 'Search & select area or type custom...',
+            lblRegPin: '4–6 Digit PIN',
+            lblRegConfirmPin: 'Confirm PIN',
+            btnSubmitCustReg: 'Register as Customer →',
+            custRegFreeNote: '✓ 100% Free Service • No registration fees or hidden charges.',
+            regSuccessTitle: 'Registration Successful',
+            regSuccessDesc: 'Your customer account has been created. Tap below to sign in with your registered mobile number and PIN.',
+            btnContinueToLogin: 'Continue to Login →',
+            btnSwitchToCustLogin: 'Already registered? Login here',
+            custLoginTitle: 'Customer Login',
+            custLoginSub: 'Sign in using your registered 10-digit mobile number and 4–6 digit PIN.',
+            lblLoginPhone: '10-digit Mobile Number',
+            lblLoginPin: '4–6 Digit PIN',
+            btnSubmitCustLogin: 'Login to SahaayamGo →',
+            btnSwitchToCustReg: 'New customer? Create an account',
+            workerAuthTitle: 'Join as a Worker',
+            workerAuthSub: 'Register your trade to receive direct local work requests with 0% commission.',
+            lblWorkerAuthName: 'Full Name',
+            lblWorkerAuthPhone: '10-digit Mobile Number',
+            lblWorkerAuthDistrict: 'District',
+            btnSubmitWorkerAuth: 'Continue to Worker Portal →',
             dashTagline: 'Any job, always here.',
             slide1Title: "Kerala's Trusted Local Workers, Just a Tap Away!",
             slide1Sub: 'Fast, reliable local help near you',
@@ -2989,18 +3257,35 @@
             findBtn: 'തൊഴിലാളിയെ കണ്ടെത്തുക →',
             joinBtn: 'തൊഴിലാളിയായി ചേരുക',
             authBack: 'തിരികെ',
-            authTitle: 'വർക്കറെ തേടുക / ഇപ്പോൾ ചേരുക',
-            authSub: 'എല്ലാ SahaayamGo സേവനങ്ങളും ലഭിക്കാൻ ലോഗിൻ ചെയ്യുക അല്ലെങ്കിൽ രജിസ്റ്റർ ചെയ്യുക.',
-            authTabCustomer: 'വർക്കറെ തേടുക',
-            authTabWorker: 'ഇപ്പോൾ ചേരുക',
-            authLblName: 'പൂർണ്ണ നാമം',
-            authNamePh: 'നിങ്ങളുടെ പേര് നൽകുക',
-            authLblPhone: 'മൊബൈൽ നമ്പർ (+91)',
-            authLblDistrict: 'ജില്ല / സ്ഥലം',
-            authLblOtp: 'ഒടിപി (OTP)',
-            authSendOtp: 'OTP അയക്കുക',
-            authSubmit: 'SahaayamGo-ലേക്ക് തുടരുക →',
-            authFooterNote: 'ലൈവ് പ്രിവ്യൂവിനായി ക്വിക്ക് ഡെമോ സൈൻ-ഇൻ ലഭ്യമാണ്.',
+            custRegTitle: 'കസ്റ്റമർ രജിസ്ട്രേഷൻ',
+            custRegSub: 'നിങ്ങളുടെ പ്രദേശത്തെ വിശ്വസ്ത പ്രാദേശിക സേവനങ്ങൾ കണ്ടെത്താൻ അക്കൗണ്ട് തുടങ്ങുക.',
+            lblRegName: 'പൂർണ്ണ നാമം',
+            regNamePh: 'നിങ്ങളുടെ പൂർണ്ണ നാമം നൽകുക',
+            lblRegPhone: '10 അക്ക മൊബൈൽ നമ്പർ',
+            lblRegDistrict: 'ജില്ല',
+            regDistrictPh: 'ജില്ല തിരഞ്ഞ് തിരഞ്ഞെടുക്കുക...',
+            lblRegArea: 'സ്ഥലം / ടൗൺ / വില്ലേജ് / ഗ്രാമം',
+            regAreaPh: 'സ്ഥലം തിരയുക അല്ലെങ്കിൽ ടൈപ്പ് ചെയ്യുക...',
+            lblRegPin: '4–6 അക്ക PIN',
+            lblRegConfirmPin: 'PIN ഉറപ്പിക്കുക',
+            btnSubmitCustReg: 'കസ്റ്റമറായി രജിസ്റ്റർ ചെയ്യുക →',
+            custRegFreeNote: '✓ 100% സൗജന്യ സേവനം • രജിസ്ട്രേഷൻ ഫീസോ മറ്റ് ചാർജുകളോ ഇല്ല.',
+            regSuccessTitle: 'രജിസ്ട്രേഷൻ വിജയകരം',
+            regSuccessDesc: 'നിങ്ങളുടെ കസ്റ്റമർ അക്കൗണ്ട് വിജയകരമായി സൃഷ്ടിച്ചു. രജിസ്റ്റർ ചെയ്ത മൊബൈൽ നമ്പറും PIN-ഉം ഉപയോഗിച്ച് ലോഗിൻ ചെയ്യാം.',
+            btnContinueToLogin: 'ലോഗിനിലേക്ക് തുടരുക →',
+            btnSwitchToCustLogin: 'ഇതിനകം രജിസ്റ്റർ ചെയ്തതാണോ? ഇവിടെ ലോഗിൻ ചെയ്യുക',
+            custLoginTitle: 'കസ്റ്റമർ ലോഗിൻ',
+            custLoginSub: 'രജിസ്റ്റർ ചെയ്ത 10 അക്ക മൊബൈൽ നമ്പറും 4–6 അക്ക PIN-ഉം ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക.',
+            lblLoginPhone: '10 അക്ക മൊബൈൽ നമ്പർ',
+            lblLoginPin: '4–6 അക്ക PIN',
+            btnSubmitCustLogin: 'SahaayamGo-ലേക്ക് ലോഗിൻ ചെയ്യുക →',
+            btnSwitchToCustReg: 'പുതിയ കസ്റ്റമർ ആണോ? അക്കൗണ്ട് തുടങ്ങുക',
+            workerAuthTitle: 'തൊഴിലാളിയായി ചേരുക',
+            workerAuthSub: '0% കമ്മീഷനിൽ നേരിട്ടുള്ള ജോലി റിക്വസ്റ്റുകൾ ലഭിക്കാൻ രജിസ്റ്റർ ചെയ്യൂ.',
+            lblWorkerAuthName: 'പൂർണ്ണ നാമം',
+            lblWorkerAuthPhone: '10 അക്ക മൊബൈൽ നമ്പർ',
+            lblWorkerAuthDistrict: 'ജില്ല',
+            btnSubmitWorkerAuth: 'വർക്കർ പോർട്ടലിലേക്ക് തുടരുക →',
             dashTagline: 'ഏത് ജോലിക്കും ഒപ്പമുണ്ട്.',
             slide1Title: 'കേരളത്തിലെ വിശ്വസ്തരായ തൊഴിലാളികൾ, ഒരു ടാപ്പിൽ!',
             slide1Sub: 'നിങ്ങളുടെ അടുത്തുള്ള വേഗതയേറിയ പ്രാദേശിക സഹായം',
@@ -3113,9 +3398,132 @@
 
         function setAuthMode(mode) {
           selectedAuthMode = mode === 'worker' ? 'worker' : 'customer';
-          var isWorker = selectedAuthMode === 'worker';
-          document.getElementById('tabModeCustomer').classList.toggle('active', !isWorker);
-          document.getElementById('tabModeWorker').classList.toggle('active', isWorker);
+          var regCard = document.getElementById('customerRegisterCard');
+          var loginCard = document.getElementById('customerLoginCard');
+          var workerCard = document.getElementById('workerAuthCard');
+          if (!regCard || !loginCard || !workerCard) return;
+
+          if (selectedAuthMode === 'worker') {
+            regCard.style.display = 'none';
+            loginCard.style.display = 'none';
+            workerCard.style.display = 'block';
+          } else {
+            workerCard.style.display = 'none';
+            regCard.style.display = 'block';
+            loginCard.style.display = 'none';
+          }
+        }
+
+        function showAuthBanner(id, msg) {
+          var el = document.getElementById(id);
+          if (!el) return;
+          if (!msg) {
+            el.textContent = '';
+            el.classList.remove('show');
+          } else {
+            el.textContent = msg;
+            el.classList.add('show');
+          }
+        }
+
+        function closeInlineDropdowns() {
+          var dl = document.getElementById('regDistrictList');
+          var al = document.getElementById('regAreaList');
+          if (dl) dl.classList.remove('open');
+          if (al) al.classList.remove('open');
+        }
+
+        function switchCustomerAuthCard(card, opts) {
+          opts = opts || {};
+          var regCard = document.getElementById('customerRegisterCard');
+          var loginCard = document.getElementById('customerLoginCard');
+          var workerCard = document.getElementById('workerAuthCard');
+          if (workerCard) workerCard.style.display = 'none';
+          showAuthBanner('custRegErrorBanner', '');
+          showAuthBanner('custLoginErrorBanner', '');
+          if (!opts.keepSuccess) showAuthBanner('custLoginSuccessBanner', '');
+          closeInlineDropdowns();
+
+          if (card === 'login') {
+            regCard.style.display = 'none';
+            loginCard.style.display = 'block';
+            if (opts.prefillMobile) {
+              document.getElementById('loginMobile').value = opts.prefillMobile;
+            }
+            if (opts.focusPin) {
+              document.getElementById('loginPin').value = '';
+              setTimeout(function () { document.getElementById('loginPin').focus(); }, 100);
+            }
+          } else {
+            loginCard.style.display = 'none';
+            regCard.style.display = 'block';
+          }
+        }
+
+        function renderInlineDistrictList(query) {
+          var listEl = document.getElementById('regDistrictList');
+          if (!listEl) return;
+          var q = String(query || '').trim().toLowerCase();
+          var matches = ALL_DISTRICTS.filter(function (d) { return d.toLowerCase().indexOf(q) !== -1; });
+          listEl.innerHTML = '';
+          if (!matches.length) {
+            var emp = document.createElement('div');
+            emp.className = 'inline-dd-empty';
+            emp.textContent = currentLang === 'ml' ? 'ജില്ല കണ്ടെത്തിയില്ല' : 'No matching district';
+            listEl.appendChild(emp);
+            return;
+          }
+          matches.forEach(function (d) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'inline-dd-item' + (selectedDistrict === d ? ' selected' : '');
+            btn.textContent = d + (selectedDistrict === d ? ' ✓' : '');
+            btn.addEventListener('click', function () {
+              selectedDistrict = d;
+              selectedArea = '';
+              document.getElementById('regDistrictInput').value = d;
+              document.getElementById('regAreaInput').value = '';
+              listEl.classList.remove('open');
+              renderInlineAreaList('');
+            });
+            listEl.appendChild(btn);
+          });
+        }
+
+        function renderInlineAreaList(query) {
+          var listEl = document.getElementById('regAreaList');
+          if (!listEl) return;
+          var dist = selectedDistrict || document.getElementById('regDistrictInput').value.trim();
+          var pool = (dist && KERALA_LOCATIONS[dist]) ? KERALA_LOCATIONS[dist] : [];
+          var q = String(query || '').trim().toLowerCase();
+          listEl.innerHTML = '';
+          if (!pool.length) {
+            var emp = document.createElement('div');
+            emp.className = 'inline-dd-empty';
+            emp.textContent = currentLang === 'ml' ? 'ആദ്യം ഒരു ജില്ല തിരഞ്ഞെടുക്കുക' : 'Select a district first';
+            listEl.appendChild(emp);
+            return;
+          }
+          var matches = pool.filter(function (a) { return a.toLowerCase().indexOf(q) !== -1; });
+          if (!matches.length) {
+            var customMsg = document.createElement('div');
+            customMsg.className = 'inline-dd-empty';
+            customMsg.textContent = currentLang === 'ml' ? 'ലിസ്റ്റിൽ ഇല്ല — ടൈപ്പ് ചെയ്ത സ്ഥലം ഉപയോഗിക്കാം' : 'Not in list — you can keep your typed area';
+            listEl.appendChild(customMsg);
+            return;
+          }
+          matches.forEach(function (a) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'inline-dd-item' + (selectedArea === a ? ' selected' : '');
+            btn.textContent = a + (selectedArea === a ? ' ✓' : '');
+            btn.addEventListener('click', function () {
+              selectedArea = a;
+              document.getElementById('regAreaInput').value = a;
+              listEl.classList.remove('open');
+            });
+            listEl.appendChild(btn);
+          });
         }
 
         function renderCustomerProfileDetails() {
@@ -3156,10 +3564,10 @@
 
         function openAuthGate(mode) {
           setAuthMode(mode);
-          if (customerSession) {
-            if (customerSession.name) document.getElementById('authFullNameInput').value = customerSession.name;
-            if (customerSession.phone) document.getElementById('authPhoneInput').value = customerSession.phone;
-            if (customerSession.district) document.getElementById('authDistrictSelect').value = customerSession.district;
+          if (mode !== 'worker' && customerSession) {
+            switchCustomerAuthCard('login', { prefillMobile: customerSession.phone || '' });
+          } else if (mode !== 'worker') {
+            switchCustomerAuthCard('register');
           }
           switchView('auth');
         }
@@ -3203,55 +3611,179 @@
         }
 
         document.getElementById('btnAuthBackToLanding').addEventListener('click', function () {
+          closeInlineDropdowns();
           switchView('landing');
         });
-        document.getElementById('tabModeCustomer').addEventListener('click', function () {
-          setLandingCtaActive('find');
-          isCustomerRegistration = true;
-          setAuthMode('customer');
-        });
-        document.getElementById('tabModeWorker').addEventListener('click', function () {
-          setLandingCtaActive('join');
-          isCustomerRegistration = false;
-          setAuthMode('worker');
-        });
 
-        document.getElementById('btnSendAuthOtp').addEventListener('click', function () {
-          var otpInput = document.getElementById('authOtpInput');
-          if (!otpInput.value.trim()) otpInput.value = '4829';
-          openSheet(
-            currentLang === 'ml' ? 'ഒടിപി അയച്ചു' : 'OTP Sent',
-            currentLang === 'ml' ? 'ഡെമോ ഒടിപി: 4829 (ഓട്ടോ-ഫിൽ ചെയ്തു)' : 'Demo OTP: 4829 (auto-filled for quick sign-in)'
-          );
+        ['regMobile', 'loginMobile', 'workerAuthPhone'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.addEventListener('input', function () { sanitizeDigits(el, 10); });
+        });
+        ['regPin', 'regConfirmPin', 'loginPin'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.addEventListener('input', function () { sanitizeDigits(el, 6); });
         });
 
-        document.getElementById('findCustomerJoinForm').addEventListener('submit', function (e) {
-          e.preventDefault();
-          var nameVal = document.getElementById('authFullNameInput').value.trim();
-          var phoneVal = document.getElementById('authPhoneInput').value.trim();
-          var districtVal = document.getElementById('authDistrictSelect').value;
-          var locSelect = document.getElementById('locationSelect');
-          if (locSelect && districtVal) locSelect.value = districtVal;
+        document.getElementById('btnSwitchToCustLogin').addEventListener('click', function () {
+          switchCustomerAuthCard('login');
+        });
+        document.getElementById('btnSwitchToCustReg').addEventListener('click', function () {
+          switchCustomerAuthCard('register');
+        });
 
-          if (selectedAuthMode === 'worker') {
-            isCustomerRegistration = false;
-            hideWorkerPortalTab = false;
-            if (nameVal) document.getElementById('portalNameInput').value = nameVal;
-            applyDashboardNavVisibility();
-            openDashboardTab('portal');
+        var regDistInput = document.getElementById('regDistrictInput');
+        var regAreaInput = document.getElementById('regAreaInput');
+
+        regDistInput.addEventListener('focus', function () {
+          document.getElementById('regAreaList').classList.remove('open');
+          renderInlineDistrictList(regDistInput.value);
+          document.getElementById('regDistrictList').classList.add('open');
+        });
+        regDistInput.addEventListener('input', function () {
+          selectedDistrict = '';
+          renderInlineDistrictList(regDistInput.value);
+          document.getElementById('regDistrictList').classList.add('open');
+        });
+        document.getElementById('btnToggleDistrictDd').addEventListener('click', function () {
+          var dl = document.getElementById('regDistrictList');
+          if (dl.classList.contains('open')) {
+            dl.classList.remove('open');
           } else {
+            document.getElementById('regAreaList').classList.remove('open');
+            renderInlineDistrictList(regDistInput.value);
+            dl.classList.add('open');
+          }
+        });
+
+        regAreaInput.addEventListener('focus', function () {
+          document.getElementById('regDistrictList').classList.remove('open');
+          renderInlineAreaList(regAreaInput.value);
+          document.getElementById('regAreaList').classList.add('open');
+        });
+        regAreaInput.addEventListener('input', function () {
+          selectedArea = regAreaInput.value.trim();
+          renderInlineAreaList(regAreaInput.value);
+          document.getElementById('regAreaList').classList.add('open');
+        });
+        document.getElementById('btnToggleAreaDd').addEventListener('click', function () {
+          var al = document.getElementById('regAreaList');
+          if (al.classList.contains('open')) {
+            al.classList.remove('open');
+          } else {
+            document.getElementById('regDistrictList').classList.remove('open');
+            renderInlineAreaList(regAreaInput.value);
+            al.classList.add('open');
+          }
+        });
+
+        document.addEventListener('click', function (e) {
+          if (!e.target.closest || (!e.target.closest('#regDistrictWrap') && !e.target.closest('#regAreaWrap'))) {
+            closeInlineDropdowns();
+          }
+        });
+
+        document.getElementById('customerRegisterForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          showAuthBanner('custRegErrorBanner', '');
+          var fullName = document.getElementById('regFullName').value.trim();
+          var mobile = document.getElementById('regMobile').value.replace(/\D/g, '');
+          var district = document.getElementById('regDistrictInput').value.trim();
+          var area = document.getElementById('regAreaInput').value.trim();
+          var pin = document.getElementById('regPin').value.replace(/\D/g, '');
+          var confirmPin = document.getElementById('regConfirmPin').value.replace(/\D/g, '');
+
+          if (!fullName || fullName.length < 2) {
+            return showAuthBanner('custRegErrorBanner', currentLang === 'ml' ? 'ദയവായി നിങ്ങളുടെ പൂർണ്ണ നാമം നൽകുക.' : 'Please enter your full name.');
+          }
+          if (mobile.length !== 10) {
+            return showAuthBanner('custRegErrorBanner', currentLang === 'ml' ? 'ദയവായി ശരിയായ 10 അക്ക മൊബൈൽ നമ്പർ നൽകുക.' : 'Please enter a valid 10-digit mobile number.');
+          }
+          if (!district || ALL_DISTRICTS.indexOf(district) === -1) {
+            return showAuthBanner('custRegErrorBanner', currentLang === 'ml' ? 'ദയവായി ലിസ്റ്റിൽ നിന്ന് ഒരു ജില്ല തിരഞ്ഞെടുക്കുക.' : 'Please select a valid district from the list.');
+          }
+          if (!area) {
+            return showAuthBanner('custRegErrorBanner', currentLang === 'ml' ? 'ദയവായി നിങ്ങളുടെ സ്ഥലം / ടൗൺ / വില്ലേജ് നൽകുക.' : 'Please select or enter your area / town / village.');
+          }
+          if (pin.length < 4 || pin.length > 6) {
+            return showAuthBanner('custRegErrorBanner', currentLang === 'ml' ? 'PIN 4 മുതൽ 6 അക്കങ്ങൾക്കിടയിലായിരിക്കണം.' : 'PIN must be 4 to 6 digits.');
+          }
+          if (pin !== confirmPin) {
+            return showAuthBanner('custRegErrorBanner', currentLang === 'ml' ? 'PIN-ഉം Confirm PIN-ഉം ഒരേപോലെയല്ല.' : 'PIN and Confirm PIN do not match.');
+          }
+
+          var db = loadCustomersDb();
+          if (db[mobile]) {
+            return showAuthBanner('custRegErrorBanner', currentLang === 'ml' ? 'ഈ മൊബൈൽ നമ്പർ ഇതിനകം രജിസ്റ്റർ ചെയ്തതാണ്. ദയവായി ലോഗിൻ ചെയ്യുക.' : 'This mobile number is already registered. Please login instead.');
+          }
+
+          hashPinBackground(pin).then(function (pinHash) {
+            db[mobile] = {
+              name: fullName,
+              phone: mobile,
+              district: area + ', ' + district,
+              districtOnly: district,
+              areaOnly: area,
+              pinHash: pinHash
+            };
+            saveCustomersDb(db);
+            document.getElementById('customerRegisterForm').reset();
+            selectedDistrict = '';
+            selectedArea = '';
+            pendingRegisteredMobile = mobile;
+            openRegSuccessModal();
+          });
+        });
+
+        document.getElementById('customerLoginForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          showAuthBanner('custLoginErrorBanner', '');
+          var mobile = document.getElementById('loginMobile').value.replace(/\D/g, '');
+          var pin = document.getElementById('loginPin').value.replace(/\D/g, '');
+
+          if (mobile.length !== 10) {
+            return showAuthBanner('custLoginErrorBanner', currentLang === 'ml' ? 'ദയവായി 10 അക്ക മൊബൈൽ നമ്പർ നൽകുക.' : 'Please enter your 10-digit mobile number.');
+          }
+          if (pin.length < 4 || pin.length > 6) {
+            return showAuthBanner('custLoginErrorBanner', currentLang === 'ml' ? 'ദയവായി 4–6 അക്ക PIN നൽകുക.' : 'Please enter your 4–6 digit PIN.');
+          }
+
+          var db = loadCustomersDb();
+          var user = db[mobile];
+          if (!user) {
+            return showAuthBanner('custLoginErrorBanner', currentLang === 'ml' ? 'ഈ നമ്പർ രജിസ്റ്റർ ചെയ്തിട്ടില്ല. ആദ്യം അക്കൗണ്ട് തുടങ്ങുക.' : 'Mobile number not found. Please create an account first.');
+          }
+
+          hashPinBackground(pin).then(function (enteredHash) {
+            if (enteredHash !== user.pinHash) {
+              return showAuthBanner('custLoginErrorBanner', currentLang === 'ml' ? 'തെറ്റായ PIN. വീണ്ടും ശ്രമിക്കുക.' : 'Incorrect PIN. Please try again.');
+            }
             isCustomerRegistration = true;
             hideWorkerPortalTab = true;
             customerSession = {
-              name: nameVal || 'Vinod K.',
-              phone: phoneVal || '',
-              district: districtVal || 'Palakkad, Kerala'
+              name: user.name,
+              phone: user.phone,
+              district: user.district
             };
             saveStoredCustomer(customerSession);
+            var locSelect = document.getElementById('locationSelect');
+            if (locSelect && user.districtOnly) locSelect.value = user.districtOnly + ', Kerala';
             renderCustomerProfileDetails();
             applyDashboardNavVisibility();
             openDashboardTab('find');
-          }
+          });
+        });
+
+        document.getElementById('workerAuthForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var nameVal = document.getElementById('workerAuthName').value.trim();
+          var distVal = document.getElementById('workerAuthDistrict').value;
+          isCustomerRegistration = false;
+          hideWorkerPortalTab = false;
+          var locSelect = document.getElementById('locationSelect');
+          if (locSelect && distVal) locSelect.value = distVal;
+          if (nameVal) document.getElementById('portalNameInput').value = nameVal;
+          applyDashboardNavVisibility();
+          openDashboardTab('portal');
         });
 
         function selectDashboardTab(tab, skipRecord) {
@@ -3281,76 +3813,32 @@
         });
 
         /* ===================================================================
-           EXIT MODAL & BOTTOM-SHEET FEEDBACK MODAL
+           EXIT MODAL, REG SUCCESS MODAL & BOTTOM-SHEET FEEDBACK MODAL
            =================================================================== */
         var exitBackdrop = document.getElementById('exitModalBackdrop');
+        var regSuccessBackdrop = document.getElementById('regSuccessModalBackdrop');
         var sheetBackdrop = document.getElementById('sheetModalBackdrop');
         var sheetConfirmBtn = document.getElementById('btnSheetConfirmAction');
+        var pendingRegisteredMobile = '';
 
         function openExitModal() { exitBackdrop.classList.add('open'); }
         function closeExitModal() { exitBackdrop.classList.remove('open'); }
+        function openRegSuccessModal() {
+          if (regSuccessBackdrop) regSuccessBackdrop.classList.add('open');
+        }
+        function closeRegSuccessModal() {
+          if (regSuccessBackdrop) regSuccessBackdrop.classList.remove('open');
+        }
         function closeSheet() { pendingSheetCat = null; sheetBackdrop.classList.remove('open'); }
 
-        function openSheet(title, body, catObj) {
-          pendingSheetCat = catObj || null;
-          document.getElementById('sheetModalTitle').textContent = title;
-          document.getElementById('sheetModalBody').textContent = body;
-          sheetConfirmBtn.style.display = pendingSheetCat ? 'inline-block' : 'none';
-          sheetConfirmBtn.textContent = currentLang === 'ml' ? 'റിക്വസ്റ്റ് അയക്കുക' : 'Send Request';
-          sheetBackdrop.classList.add('open');
-        }
-
-        document.getElementById('btnExitNo').addEventListener('click', closeExitModal);
-        document.getElementById('btnExitYes').addEventListener('click', function () {
-          closeExitModal();
-          navHistory = ['landing'];
-          setLandingCtaActive('find');
-          switchView('landing', true);
-          try {
-            window.close();
-          } catch (e) {}
-        });
-        exitBackdrop.addEventListener('click', function (e) { if (e.target === exitBackdrop) closeExitModal(); });
-
-        function applyHistoryEntry(entry) {
-          if (!entry) return;
-          if (entry.indexOf('dashboard:') === 0) {
-            var tName = entry.slice('dashboard:'.length);
-            switchView('dashboard', true);
-            selectDashboardTab(tName, true);
-            applyDashboardNavVisibility();
-          } else if (entry === 'auth') {
-            switchView('auth', true);
-          } else {
-            switchView('landing', true);
-          }
-        }
-
-        if (window.history && window.history.pushState) {
-          window.history.pushState({ sgExitGuard: true }, '', window.location.href);
-          window.addEventListener('popstate', function () {
-            window.history.pushState({ sgExitGuard: true }, '', window.location.href);
-            if (sheetBackdrop.classList.contains('open')) {
-              closeSheet();
-              return;
-            }
-            if (exitBackdrop.classList.contains('open')) {
-              closeExitModal();
-              return;
-            }
-            if (navHistory.length > 1) {
-              navHistory.pop();
-              applyHistoryEntry(navHistory[navHistory.length - 1]);
-              return;
-            }
-            if (currentView === 'dashboard' && currentTab === 'find') {
-              openExitModal();
-              return;
-            }
-            if (currentView !== 'landing') {
-              navHistory = ['landing'];
-              switchView('landing', true);
-            }
+        var btnContinueToLoginEl = document.getElementById('btnContinueToLogin');
+        if (btnContinueToLoginEl) {
+          btnContinueToLoginEl.addEventListener('click', function () {
+            closeRegSuccessModal();
+            switchCustomerAuthCard('login', {
+              prefillMobile: pendingRegisteredMobile,
+              focusPin: true
+            });
           });
         }
 
@@ -3730,18 +4218,35 @@
 
           // Auth Gate View
           setText('authBackLbl', t.authBack);
-          setText('authGateTitle', t.authTitle);
-          setText('authGateSub', t.authSub);
-          setText('tabModeCustomer', t.authTabCustomer);
-          setText('tabModeWorker', t.authTabWorker);
-          setText('lblAuthName', t.authLblName);
-          setPlaceholder('authFullNameInput', t.authNamePh);
-          setText('lblAuthPhone', t.authLblPhone);
-          setText('lblAuthDistrict', t.authLblDistrict);
-          setText('lblAuthOtp', t.authLblOtp);
-          setText('btnSendAuthOtp', t.authSendOtp);
-          setText('btnCompleteAuthLogin', t.authSubmit);
-          setText('authGateFooterNote', t.authFooterNote);
+          setText('custRegTitle', t.custRegTitle);
+          setText('custRegSub', t.custRegSub);
+          setText('lblRegName', t.lblRegName);
+          setPlaceholder('regFullName', t.regNamePh);
+          setText('lblRegPhone', t.lblRegPhone);
+          setText('lblRegDistrict', t.lblRegDistrict);
+          setPlaceholder('regDistrictInput', t.regDistrictPh);
+          setText('lblRegArea', t.lblRegArea);
+          setPlaceholder('regAreaInput', t.regAreaPh);
+          setText('lblRegPin', t.lblRegPin);
+          setText('lblRegConfirmPin', t.lblRegConfirmPin);
+          setText('btnSubmitCustReg', t.btnSubmitCustReg);
+          setText('custRegFreeNote', t.custRegFreeNote);
+          setText('regSuccessTitle', t.regSuccessTitle);
+          setText('regSuccessDesc', t.regSuccessDesc);
+          setText('btnContinueToLogin', t.btnContinueToLogin);
+          setText('btnSwitchToCustLogin', t.btnSwitchToCustLogin);
+          setText('custLoginTitle', t.custLoginTitle);
+          setText('custLoginSub', t.custLoginSub);
+          setText('lblLoginPhone', t.lblLoginPhone);
+          setText('lblLoginPin', t.lblLoginPin);
+          setText('btnSubmitCustLogin', t.btnSubmitCustLogin);
+          setText('btnSwitchToCustReg', t.btnSwitchToCustReg);
+          setText('workerAuthTitle', t.workerAuthTitle);
+          setText('workerAuthSub', t.workerAuthSub);
+          setText('lblWorkerAuthName', t.lblWorkerAuthName);
+          setText('lblWorkerAuthPhone', t.lblWorkerAuthPhone);
+          setText('lblWorkerAuthDistrict', t.lblWorkerAuthDistrict);
+          setText('btnSubmitWorkerAuth', t.btnSubmitWorkerAuth);
 
           // Dashboard Header & All 4 Hero Banner Slides
           setText('dashTagline', t.dashTagline);
@@ -3800,7 +4305,7 @@
           setText('req2Badge', t.req2Badge);
           setText('btnOpenLiveFromRequests', t.openLiveReqBtn);
 
-          // Customer Profile Tab (#paneProfileHelp) — strictly selected language only
+          // Customer Profile Tab
           setText('custLangHeading', t.custLangHeading);
           setText('menuSavedAddrTitle', t.menuSavedAddrTitle);
           setText('menuSavedAddrSub', t.menuSavedAddrSub);
