@@ -246,7 +246,7 @@
     }
 
     /* =====================================================================
-       4. SPA VIEW SWITCHING (LANDING, AUTH GATE & DASHBOARD)
+       4. SPA VIEW SWITCHING
        ===================================================================== */
     .app-view {
       display: none;
@@ -261,7 +261,7 @@
     }
 
     /* =====================================================================
-       4B. AUTH / GATE SCREEN (#findCustomerJoinView)
+       4B. AUTH GATE SCREEN (#findCustomerJoinView)
        ===================================================================== */
     .auth-gate-header,
     html[lang="ml"] .auth-gate-header {
@@ -306,7 +306,7 @@
     .auth-gate-scroll {
       flex: 1 1 auto;
       overflow-y: auto;
-      padding: 16px 16px 24px;
+      padding: 14px 15px 22px;
       background: linear-gradient(180deg, #f4fbf7 0%, #ffffff 48%, #f8fcfa 100%);
       -webkit-overflow-scrolling: touch;
     }
@@ -315,27 +315,44 @@
       background: #ffffff;
       border: 1.5px solid #d5e7de;
       border-radius: 20px;
-      padding: 18px 15px;
+      padding: 16px 15px;
       box-shadow: 0 10px 24px rgba(11, 93, 59, 0.08);
     }
 
-    .auth-card-title {
-      font-size: 1rem;
+    .auth-card-title,
+    html[lang="ml"] .auth-card-title {
+      height: 24px;
+      min-height: 24px;
+      max-height: 24px;
+      font-size: 0.98rem;
       font-weight: 800;
+      line-height: 24px;
       color: #07472c;
       margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .auth-card-sub {
-      font-size: 0.72rem;
+    .auth-card-sub,
+    html[lang="ml"] .auth-card-sub {
+      height: 32px;
+      min-height: 32px;
+      max-height: 32px;
+      font-size: 0.7rem;
       color: #4b5d53;
-      line-height: 1.38;
-      margin-bottom: 12px;
+      line-height: 1.32;
+      margin-bottom: 11px;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
     }
 
     .auth-field-label,
     html[lang="ml"] .auth-field-label {
-      display: block;
+      display: flex;
+      align-items: center;
       height: 18px;
       min-height: 18px;
       max-height: 18px;
@@ -353,6 +370,7 @@
       color: #dc2626;
       font-weight: 800;
       margin-left: 2px;
+      flex-shrink: 0;
     }
 
     .auth-input,
@@ -365,11 +383,11 @@
       border-radius: 11px;
       padding: 0 11px;
       font-family: inherit;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       color: #0b2419;
       background: #f9fcfa;
-      margin-bottom: 11px;
+      margin-bottom: 10px;
       outline: none;
     }
 
@@ -387,7 +405,7 @@
 
     .inline-dd-wrap {
       position: relative;
-      margin-bottom: 11px;
+      margin-bottom: 10px;
     }
 
     .inline-dd-wrap .auth-input {
@@ -397,10 +415,10 @@
 
     .inline-dd-arrow {
       position: absolute;
-      right: 8px;
-      top: 29px;
-      width: 22px;
-      height: 22px;
+      right: 6px;
+      top: 25px;
+      width: 26px;
+      height: 26px;
       border: none;
       background: transparent;
       color: #4b5d53;
@@ -415,7 +433,7 @@
       display: none;
       position: relative;
       width: 100%;
-      max-height: 156px;
+      max-height: 164px;
       overflow-y: auto;
       background: #ffffff;
       border: 1px solid #b8decb;
@@ -429,6 +447,35 @@
       display: block;
     }
 
+    .inline-dd-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 9px;
+      background: #f4fbf7;
+      border-bottom: 1px solid #e1efe8;
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: #3d5448;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+
+    .inline-dd-clear-btn {
+      border: 1px solid #b8decb;
+      background: #ffffff;
+      color: #07472c;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-family: inherit;
+      font-size: 0.6rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
     .inline-dd-item {
       width: 100%;
       border: none;
@@ -439,7 +486,7 @@
       font-size: 0.72rem;
       font-weight: 600;
       text-align: left;
-      padding: 8px 11px;
+      padding: 8px 10px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -458,36 +505,135 @@
     }
 
     .inline-dd-empty {
-      padding: 8px 11px;
+      padding: 9px 10px;
       font-size: 0.68rem;
       color: #54695e;
       font-weight: 600;
+      text-align: center;
     }
 
-    .auth-status-banner {
-      display: none;
+    .auth-area-gps-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .auth-inline-gps-btn,
+    html[lang="ml"] .auth-inline-gps-btn {
+      height: 38px;
+      min-height: 38px;
+      max-height: 38px;
+      padding: 0 9px;
       border-radius: 11px;
-      padding: 8px 10px;
-      font-size: 0.68rem;
+      border: 1px solid #b8decb;
+      background: #eaf7f0;
+      color: #07472c;
+      font-family: inherit;
+      font-size: 0.66rem;
+      font-weight: 800;
+      line-height: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .auth-inline-gps-btn:active {
+      background: #d5eee1;
+    }
+
+    .gps-control-cluster {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .gps-signal-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 30px;
+      padding: 0 7px;
+      border-radius: 999px;
+      border: 1px solid #c5ddd1;
+      background: #f4fbf7;
+      color: #07472c;
+      font-family: inherit;
+      font-size: 0.6rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .gps-signal-toggle.off {
+      background: #f3f6f4;
+      color: #6b7d73;
+      border-color: #d6e0db;
+    }
+
+    .gps-switch-track {
+      position: relative;
+      width: 24px;
+      height: 14px;
+      border-radius: 999px;
+      background: #0b5d3b;
+      transition: background 0.16s ease;
+      flex-shrink: 0;
+    }
+
+    .gps-signal-toggle.off .gps-switch-track {
+      background: #9fb0a7;
+    }
+
+    .gps-switch-knob {
+      position: absolute;
+      top: 2px;
+      left: 12px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: left 0.16s ease;
+    }
+
+    .gps-signal-toggle.off .gps-switch-knob {
+      left: 2px;
+    }
+
+    .gps-manual-set-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 9px;
+      border-radius: 10px;
+      background: #fff8e6;
+      border: 1px solid #edd494;
+      font-size: 0.65rem;
       font-weight: 700;
-      line-height: 1.35;
+      color: #5a3e05;
       margin-bottom: 10px;
     }
 
-    .auth-status-banner.show {
-      display: block;
+    .gps-manual-set-bar.show {
+      display: flex;
     }
 
-    .auth-status-banner.error {
-      background: #fef2f2;
-      border: 1px solid #fecaca;
-      color: #b91c1c;
-    }
-
-    .auth-status-banner.success {
-      background: #eaf7f0;
-      border: 1px solid #b8decb;
-      color: #07472c;
+    .gps-manual-set-btn {
+      border: none;
+      border-radius: 8px;
+      background: #0b5d3b;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 5px 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .auth-primary-submit,
@@ -502,7 +648,7 @@
       background: linear-gradient(90deg, #07472c 0%, #0b6b43 56%, #d89b16 100%);
       color: #ffffff;
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 800;
       line-height: 1;
       white-space: nowrap;
@@ -510,43 +656,94 @@
       text-overflow: ellipsis;
       cursor: pointer;
       box-shadow: 0 8px 18px rgba(11, 93, 59, 0.22);
-      margin-bottom: 6px;
+      margin-top: 2px;
+      margin-bottom: 8px;
     }
 
-    .auth-switch-link-wrap {
-      text-align: center;
-      padding-top: 8px;
-      margin-top: 6px;
-      border-top: 1px solid #e6f0eb;
-    }
-
-    .auth-free-service-note {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 6px;
-      margin: 6px 0 10px;
-      padding: 7px 10px;
+    .auth-free-service-note,
+    html[lang="ml"] .auth-free-service-note {
+      height: 30px;
+      min-height: 30px;
+      max-height: 30px;
+      padding: 0 10px;
       border-radius: 10px;
       background: #edf9f2;
       border: 1px solid #c5e6d4;
-      color: #0b5d3b;
-      font-size: 0.65rem;
+      color: #0e5a34;
+      font-size: 0.64rem;
       font-weight: 700;
-      line-height: 1.3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      margin-bottom: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .auth-switch-link {
+    .auth-switch-link-row,
+    html[lang="ml"] .auth-switch-link-row {
+      height: 28px;
+      min-height: 28px;
+      max-height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      color: #4b5d53;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .auth-switch-link-btn,
+    html[lang="ml"] .auth-switch-link-btn {
       border: none;
       background: transparent;
       color: #0b5d3b;
       font-family: inherit;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
-      cursor: pointer;
       text-decoration: underline;
-      padding: 4px 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .auth-inline-error {
+      display: none;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      font-size: 0.68rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .auth-inline-error.show {
+      display: block;
+    }
+
+    .auth-inline-success {
+      display: none;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #e7f7ef;
+      border: 1px solid #b8decb;
+      color: #07472c;
+      font-size: 0.68rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .auth-inline-success.show {
+      display: block;
     }
 
     /* =====================================================================
@@ -829,6 +1026,7 @@
       gap: 6px;
       z-index: 5;
       overflow: hidden;
+      position: relative;
     }
 
     .dash-brand-left {
@@ -941,25 +1139,180 @@
       background: #f0f8f4;
       border: 1px solid #c5ddd1;
       border-radius: 999px;
-      padding: 2px 6px;
+      padding: 2px 7px;
       height: 28px;
       min-height: 28px;
       max-height: 28px;
-      max-width: 96px;
-    }
-
-    .location-select,
-    html[lang="ml"] .location-select {
-      border: none;
-      background: transparent;
+      max-width: 108px;
+      cursor: pointer;
+      gap: 3px;
       font-family: inherit;
       font-size: 0.62rem;
       font-weight: 700;
       color: #0b2419;
-      outline: none;
-      cursor: pointer;
-      width: 100%;
+      flex-shrink: 0;
+    }
+
+    .location-pill-wrap:active {
+      background: #e2f5ea;
+      border-color: #0b5d3b;
+    }
+
+    .location-pill-text {
       min-width: 0;
+      max-width: 62px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1;
+    }
+
+    .location-pill-caret {
+      font-size: 0.58rem;
+      color: #0b5d3b;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    /* Inline Anchored Dashboard Location Dropdown Panel (#dashLocDropdownPanel) */
+    .dash-loc-dropdown {
+      display: none;
+      position: absolute;
+      top: 63px;
+      left: 10px;
+      right: 10px;
+      z-index: 60;
+      background: #ffffff;
+      border: 1.5px solid #b8decb;
+      border-radius: 16px;
+      padding: 10px;
+      box-shadow: 0 14px 32px rgba(7, 36, 24, 0.18);
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .dash-loc-dropdown.open {
+      display: flex;
+    }
+
+    .dash-loc-search-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      min-height: 36px;
+      max-height: 36px;
+      background: #f4fbf7;
+      border: 1px solid #c5ddd1;
+      border-radius: 10px;
+      padding: 0 8px;
+    }
+
+    .dash-loc-search-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #0b2419;
+    }
+
+    .dash-loc-gps-btn,
+    html[lang="ml"] .dash-loc-gps-btn {
+      height: 34px;
+      min-height: 34px;
+      max-height: 34px;
+      border: 1px solid #b8decb;
+      border-radius: 10px;
+      background: #eaf7f0;
+      color: #07472c;
+      font-family: inherit;
+      font-size: 0.68rem;
+      font-weight: 800;
+      line-height: 1;
+      padding: 0 9px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .dash-loc-gps-btn:active {
+      background: #d5eee1;
+    }
+
+    .dash-loc-list {
+      max-height: 205px;
+      overflow-y: auto;
+      border: 1px solid #e6f0eb;
+      border-radius: 10px;
+      background: #ffffff;
+    }
+
+    .dash-loc-item {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid #edf5f1;
+      background: #ffffff;
+      color: #0b2419;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-align: left;
+      padding: 8px 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .dash-loc-item:last-child {
+      border-bottom: none;
+    }
+
+    .dash-loc-item:hover,
+    .dash-loc-item.selected {
+      background: #eaf7f0;
+      color: #07472c;
+      font-weight: 800;
+    }
+
+    .dash-loc-item-sub {
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: #54695e;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .dash-loc-empty {
+      padding: 10px;
+      font-size: 0.68rem;
+      color: #54695e;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .dash-loc-custom-btn {
+      width: 100%;
+      border: none;
+      border-top: 1px solid #e6f0eb;
+      background: #f9fcfa;
+      color: #0b5d3b;
+      font-family: inherit;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 9px 10px;
+      cursor: pointer;
+      text-align: left;
     }
 
     .notif-btn {
@@ -1313,7 +1666,6 @@
       margin-top: 1px;
     }
 
-    /* Section Headline Above Paginated Categories Slider */
     .categories-section-heading,
     html[lang="ml"] .categories-section-heading {
       font-size: 0.88rem;
@@ -1330,7 +1682,6 @@
       text-overflow: ellipsis;
     }
 
-    /* Swipeable Paginated Categories Slider (2 Pages x 12 [3x4]) */
     .categories-slider-track {
       display: flex;
       overflow-x: auto;
@@ -1457,49 +1808,8 @@
     .selected-category-banner,
     html[lang="ml"] .selected-category-banner {
       display: none !important;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      height: 34px;
-      min-height: 34px;
-      max-height: 34px;
-      background: #eaf7f0;
-      border: 1px solid #b8decb;
-      border-radius: 11px;
-      padding: 0 10px;
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: #0b5d3b;
-      overflow: hidden;
     }
 
-    .selected-category-banner.show {
-      display: none !important;
-    }
-
-    #selectedCatText {
-      min-width: 0;
-      flex: 1;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .clear-cat-btn {
-      border: none;
-      background: #0b5d3b;
-      color: #ffffff;
-      border-radius: 999px;
-      height: 22px;
-      padding: 0 9px;
-      font-size: 0.62rem;
-      font-weight: 700;
-      white-space: nowrap;
-      flex-shrink: 0;
-      cursor: pointer;
-    }
-
-    /* Stationary Live Request & Worker Tracking Card */
     .track-request-card,
     html[lang="ml"] .track-request-card {
       background: linear-gradient(90deg, #effaf4 0%, #f7fcf9 65%, #fff8e7 100%);
@@ -1583,7 +1893,6 @@
       cursor: pointer;
     }
 
-    /* 2-Column Quick Job CTA Strip (Urgent Help / Post Custom Job) */
     .quick-job-cta-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1737,9 +2046,7 @@
       cursor: pointer;
     }
 
-    /* =====================================================================
-       CUSTOMER PROFILE TAB (#paneProfileHelp) STYLES
-       ===================================================================== */
+    /* Customer Profile Tab */
     .cust-profile-stack {
       display: flex;
       flex-direction: column;
@@ -1790,13 +2097,8 @@
       display: none;
     }
 
-    .cust-avatar-box.has-photo img {
-      display: block;
-    }
-
-    .cust-avatar-box.has-photo .cust-avatar-svg {
-      display: none;
-    }
+    .cust-avatar-box.has-photo img { display: block; }
+    .cust-avatar-box.has-photo .cust-avatar-svg { display: none; }
 
     .cust-avatar-cam-badge {
       position: absolute;
@@ -1816,10 +2118,7 @@
       box-shadow: 0 2px 6px rgba(11, 93, 59, 0.25);
     }
 
-    .cust-profile-info {
-      min-width: 0;
-      flex: 1;
-    }
+    .cust-profile-info { min-width: 0; flex: 1; }
 
     .cust-profile-name,
     html[lang="ml"] .cust-profile-name {
@@ -1923,7 +2222,6 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
-      transition: all 0.15s ease;
     }
 
     .cust-lang-chip.active {
@@ -1950,13 +2248,7 @@
       text-align: left;
       cursor: pointer;
       box-shadow: 0 2px 8px rgba(11, 93, 59, 0.04);
-      transition: transform 0.12s ease, border-color 0.15s ease;
       overflow: hidden;
-    }
-
-    .cust-menu-row:active {
-      transform: scale(0.99);
-      border-color: #0b5d3b;
     }
 
     .cust-menu-left {
@@ -2077,12 +2369,6 @@
       overflow: hidden;
       text-overflow: ellipsis;
       cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
-    }
-
-    .profile-logout-btn:active {
-      transform: scale(0.985);
-      background: #fee2e2;
     }
 
     .request-item-row {
@@ -2112,7 +2398,7 @@
       flex-shrink: 0;
     }
 
-    /* Bottom Navigation Bar (4 Tabs Default, 3 Tabs When Worker Portal Hidden) */
+    /* Bottom Navigation Bar */
     .dash-bottom-nav,
     html[lang="ml"] .dash-bottom-nav {
       flex: 0 0 auto;
@@ -2153,10 +2439,7 @@
       overflow: hidden;
     }
 
-    .dash-nav-btn.hidden-for-customer {
-      display: none !important;
-    }
-
+    .dash-nav-btn.hidden-for-customer { display: none !important; }
     .dash-nav-btn.active { color: #0b5d3b; font-weight: 800; }
     .dash-nav-icon { font-size: 0.96rem; line-height: 1; flex-shrink: 0; }
     .dash-nav-label,
@@ -2182,7 +2465,7 @@
     }
 
     /* =====================================================================
-       7. EXIT CONFIRMATION MODAL & BOTTOM-SHEET FEEDBACK MODAL
+       7. MODALS (EXIT, BOTTOM-SHEET, SAHAARAMGO REGISTRATION)
        ===================================================================== */
     .exit-modal-backdrop,
     .sheet-modal-backdrop {
@@ -2234,28 +2517,35 @@
 
     .exit-modal-title,
     html[lang="ml"] .exit-modal-title {
-      font-size: 1.02rem;
+      height: 26px;
+      min-height: 26px;
+      max-height: 26px;
+      line-height: 26px;
+      font-size: 1rem;
       font-weight: 800;
-      line-height: 1.25;
-      color: #0b2419;
+      color: #07472c;
       margin-bottom: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .exit-modal-desc,
     html[lang="ml"] .exit-modal-desc {
-      font-size: 0.76rem;
+      min-height: 36px;
+      font-size: 0.74rem;
       color: #4b5d53;
-      line-height: 1.42;
-      margin-bottom: 18px;
+      line-height: 1.4;
+      margin-bottom: 16px;
     }
 
     .exit-modal-actions, .sheet-modal-actions { display: flex; gap: 10px; }
 
     .exit-btn, .sheet-modal-secondary, .sheet-modal-close {
       flex: 1;
-      height: 40px;
-      min-height: 40px;
-      max-height: 40px;
+      height: 42px;
+      min-height: 42px;
+      max-height: 42px;
       padding: 0 10px;
       border-radius: 12px;
       font-family: inherit;
@@ -2314,7 +2604,7 @@
     <span class="side-btn pwr-btn" aria-hidden="true"></span>
 
     <div class="phone-screen">
-      <!-- SPLASH SCREEN (1.6s bar, ~1.8s auto-dismiss or tap) -->
+      <!-- SPLASH SCREEN -->
       <div class="splash-screen" id="splashScreen" role="status" aria-label="Loading SahaayamGo">
         <div class="splash-logo-slot">
           <img
@@ -2333,7 +2623,7 @@
         <div class="splash-loader" aria-hidden="true"><div class="splash-loader-bar"></div></div>
       </div>
 
-      <!-- VIEW 1: LANDING SCREEN (DEFAULT ACTIVE VIEW AFTER SPLASH) -->
+      <!-- VIEW 1: LANDING SCREEN -->
       <section class="app-view active-view" id="landingView" aria-label="SahaayamGo Landing">
         <div class="workers-band">
           <img
@@ -2382,8 +2672,8 @@
         </main>
       </section>
 
-      <!-- VIEW 1B: AUTH GATE SCREEN -->
-      <section class="app-view" id="findCustomerJoinView" aria-label="Customer Registration, Login and Worker Auth">
+      <!-- VIEW 1B: AUTH GATE SCREEN (#findCustomerJoinView) -->
+      <section class="app-view" id="findCustomerJoinView" aria-label="Authentication">
         <header class="auth-gate-header">
           <button type="button" class="auth-back-btn" id="btnAuthBackToLanding">← <span id="authBackLbl">Back</span></button>
           <span class="dash-brand-title" style="font-size:1.02rem;">SahaayamGo</span>
@@ -2394,109 +2684,119 @@
         </header>
 
         <div class="auth-gate-scroll">
-          <!-- CARD A: CUSTOMER REGISTRATION (STRICTLY CUSTOMER-ONLY, ZERO WORKER REFERENCES) -->
+          <!-- CARD A: CUSTOMER REGISTRATION ONLY (Zero Worker References) -->
           <div class="auth-gate-card" id="customerRegisterCard">
             <div class="auth-card-title" id="custRegTitle">Customer Registration</div>
-            <div class="auth-card-sub" id="custRegSub">Create your customer account to find trusted local services in your area.</div>
+            <div class="auth-card-sub" id="custRegSub">Create your free customer account to find trusted local workers.</div>
 
-            <div class="auth-status-banner error" id="custRegErrorBanner"></div>
+            <div class="auth-inline-error" id="custRegErrorBanner"></div>
 
             <form id="customerRegisterForm" novalidate>
               <label class="auth-field-label" for="regFullName"><span id="lblRegName">Full Name</span><span class="req-star">*</span></label>
               <input type="text" class="auth-input" id="regFullName" placeholder="Enter your full name" autocomplete="name" />
 
-              <label class="auth-field-label" for="regMobile"><span id="lblRegPhone">10-digit Mobile Number</span><span class="req-star">*</span></label>
-              <input type="tel" inputmode="numeric" maxlength="10" class="auth-input" id="regMobile" placeholder="9847000000" autocomplete="tel" />
+              <label class="auth-field-label" for="regMobile"><span id="lblRegMobile">Mobile Number (10 digits)</span><span class="req-star">*</span></label>
+              <input type="tel" class="auth-input" id="regMobile" placeholder="10-digit mobile number" maxlength="10" inputmode="numeric" autocomplete="tel" />
 
               <div class="inline-dd-wrap" id="regDistrictWrap">
-                <label class="auth-field-label" for="regDistrictInput"><span id="lblRegDistrict">District</span><span class="req-star">*</span></label>
-                <input type="text" class="auth-input" id="regDistrictInput" placeholder="Search &amp; select district..." autocomplete="off" />
+                <label class="auth-field-label" for="regDistrictInput"><span id="lblRegDistrict">Kerala District</span><span class="req-star">*</span></label>
+                <input type="text" class="auth-input" id="regDistrictInput" placeholder="Select District" autocomplete="off" />
                 <button type="button" class="inline-dd-arrow" id="btnToggleDistrictDd" aria-label="Toggle districts">▾</button>
                 <div class="inline-dd-list" id="regDistrictList"></div>
               </div>
 
               <div class="inline-dd-wrap" id="regAreaWrap">
                 <label class="auth-field-label" for="regAreaInput"><span id="lblRegArea">Area / Town / Village / Gramam</span><span class="req-star">*</span></label>
-                <input type="text" class="auth-input" id="regAreaInput" placeholder="Search &amp; select area or type custom..." autocomplete="off" />
-                <button type="button" class="inline-dd-arrow" id="btnToggleAreaDd" aria-label="Toggle areas">▾</button>
+                <div class="auth-area-gps-row">
+                  <div style="position:relative;min-width:0;">
+                    <input type="text" class="auth-input" id="regAreaInput" placeholder="Select Area / Town / Village" autocomplete="off" style="margin-bottom:0;padding-right:28px;" />
+                    <button type="button" class="inline-dd-arrow" id="btnToggleAreaDd" aria-label="Toggle areas" style="top:6px;">▾</button>
+                  </div>
+                  <div class="gps-control-cluster">
+                    <button type="button" class="auth-inline-gps-btn" id="btnRegUseGps">📡 GPS</button>
+                    <button type="button" class="gps-signal-toggle" id="btnRegGpsSwitch" aria-pressed="true" title="GPS Signal Switch">
+                      <span class="gps-switch-track"><span class="gps-switch-knob"></span></span>
+                    </button>
+                  </div>
+                </div>
                 <div class="inline-dd-list" id="regAreaList"></div>
+              </div>
+
+              <div class="gps-manual-set-bar" id="regManualSetBar">
+                <span id="regManualSetText"></span>
+                <button type="button" class="gps-manual-set-btn" id="btnRegManualSet">Set Location</button>
               </div>
 
               <div class="auth-pin-grid">
                 <div>
-                  <label class="auth-field-label" for="regPin"><span id="lblRegPin">4–6 Digit PIN</span><span class="req-star">*</span></label>
-                  <input type="password" inputmode="numeric" maxlength="6" class="auth-input" id="regPin" placeholder="••••" autocomplete="new-password" />
+                  <label class="auth-field-label" for="regPin"><span id="lblRegPin">PIN (4–6 digits)</span><span class="req-star">*</span></label>
+                  <input type="password" class="auth-input" id="regPin" placeholder="4–6 digits" maxlength="6" inputmode="numeric" autocomplete="new-password" />
                 </div>
                 <div>
                   <label class="auth-field-label" for="regConfirmPin"><span id="lblRegConfirmPin">Confirm PIN</span><span class="req-star">*</span></label>
-                  <input type="password" inputmode="numeric" maxlength="6" class="auth-input" id="regConfirmPin" placeholder="••••" autocomplete="new-password" />
+                  <input type="password" class="auth-input" id="regConfirmPin" placeholder="Re-enter PIN" maxlength="6" inputmode="numeric" autocomplete="new-password" />
                 </div>
               </div>
 
-              <button type="submit" class="auth-primary-submit" id="btnSubmitCustReg">Register as Customer →</button>
+              <button type="submit" class="auth-primary-submit" id="btnCustRegisterSubmit">Register as Customer →</button>
             </form>
 
-            <div class="auth-free-service-note" id="custRegFreeNote">✓ 100% Free Service • No registration fees or hidden charges.</div>
+            <div class="auth-free-service-note" id="custRegFreeNote">✓ 100% Free Service — No Registration Fees or Hidden Charges</div>
 
-            <div class="auth-switch-link-wrap">
-              <button type="button" class="auth-switch-link" id="btnSwitchToCustLogin">Already registered? Login here</button>
+            <div class="auth-switch-link-row">
+              <span id="txtAlreadyRegistered">Already registered?</span>
+              <button type="button" class="auth-switch-link-btn" id="btnSwitchToCustLogin">Login here</button>
             </div>
           </div>
 
-          <!-- CARD B: CUSTOMER LOGIN (AUTO-SHOWN AFTER REGISTRATION) -->
+          <!-- CARD B: CUSTOMER LOGIN ONLY -->
           <div class="auth-gate-card" id="customerLoginCard" style="display:none;">
             <div class="auth-card-title" id="custLoginTitle">Customer Login</div>
-            <div class="auth-card-sub" id="custLoginSub">Sign in using your registered 10-digit mobile number and 4–6 digit PIN.</div>
+            <div class="auth-card-sub" id="custLoginSub">Enter your registered 10-digit mobile number and 4–6 digit PIN to sign in.</div>
 
-            <div class="auth-status-banner success" id="custLoginSuccessBanner"></div>
-            <div class="auth-status-banner error" id="custLoginErrorBanner"></div>
+            <div class="auth-inline-success" id="custLoginSuccessBanner"></div>
+            <div class="auth-inline-error" id="custLoginErrorBanner"></div>
 
             <form id="customerLoginForm" novalidate>
-              <label class="auth-field-label" for="loginMobile"><span id="lblLoginPhone">10-digit Mobile Number</span><span class="req-star">*</span></label>
-              <input type="tel" inputmode="numeric" maxlength="10" class="auth-input" id="loginMobile" placeholder="9847000000" autocomplete="tel" />
+              <label class="auth-field-label" for="loginMobile"><span id="lblLoginMobile">Mobile Number (10 digits)</span><span class="req-star">*</span></label>
+              <input type="tel" class="auth-input" id="loginMobile" placeholder="10-digit mobile number" maxlength="10" inputmode="numeric" autocomplete="tel" />
 
-              <label class="auth-field-label" for="loginPin"><span id="lblLoginPin">4–6 Digit PIN</span><span class="req-star">*</span></label>
-              <input type="password" inputmode="numeric" maxlength="6" class="auth-input" id="loginPin" placeholder="••••" autocomplete="current-password" />
+              <label class="auth-field-label" for="loginPin"><span id="lblLoginPin">PIN (4–6 digits)</span><span class="req-star">*</span></label>
+              <input type="password" class="auth-input" id="loginPin" placeholder="Enter your PIN" maxlength="6" inputmode="numeric" autocomplete="current-password" />
 
-              <button type="submit" class="auth-primary-submit" id="btnSubmitCustLogin">Login to SahaayamGo →</button>
+              <button type="submit" class="auth-primary-submit" id="btnCustLoginSubmit">Login to SahaayamGo →</button>
             </form>
 
-            <div class="auth-switch-link-wrap">
-              <button type="button" class="auth-switch-link" id="btnSwitchToCustReg">New customer? Create an account</button>
+            <div class="auth-switch-link-row">
+              <span id="txtNewCustomer">New customer?</span>
+              <button type="button" class="auth-switch-link-btn" id="btnSwitchToCustReg">Create an account</button>
             </div>
           </div>
 
-          <!-- CARD C: WORKER AUTH (SEPARATE FLOW FROM JOIN AS A WORKER) -->
+          <!-- CARD C: SEPARATE WORKER AUTH (Opened only via "Join as a Worker") -->
           <div class="auth-gate-card" id="workerAuthCard" style="display:none;">
             <div class="auth-card-title" id="workerAuthTitle">Join as a Worker</div>
-            <div class="auth-card-sub" id="workerAuthSub">Register your trade to receive direct local work requests with 0% commission.</div>
+            <div class="auth-card-sub" id="workerAuthSub">Register for the 0% commission verified worker portal.</div>
 
-            <form id="workerAuthForm" novalidate>
-              <label class="auth-field-label" for="workerAuthName"><span id="lblWorkerAuthName">Full Name</span><span class="req-star">*</span></label>
+            <form id="workerAuthForm">
+              <label class="auth-field-label" for="workerAuthName"><span id="lblWorkerName">Worker Full Name</span><span class="req-star">*</span></label>
               <input type="text" class="auth-input" id="workerAuthName" placeholder="Enter your name" />
 
-              <label class="auth-field-label" for="workerAuthPhone"><span id="lblWorkerAuthPhone">10-digit Mobile Number</span><span class="req-star">*</span></label>
-              <input type="tel" inputmode="numeric" maxlength="10" class="auth-input" id="workerAuthPhone" placeholder="9847000000" />
+              <label class="auth-field-label" for="workerAuthPhone"><span id="lblWorkerPhone">Mobile Number (+91)</span><span class="req-star">*</span></label>
+              <input type="tel" class="auth-input" id="workerAuthPhone" placeholder="10-digit mobile number" maxlength="10" inputmode="numeric" />
 
-              <label class="auth-field-label" for="workerAuthDistrict"><span id="lblWorkerAuthDistrict">District</span><span class="req-star">*</span></label>
+              <label class="auth-field-label" for="workerAuthDistrict"><span id="lblWorkerDistrict">Kerala District</span><span class="req-star">*</span></label>
               <select class="auth-input" id="workerAuthDistrict">
-                <option value="Palakkad, Kerala" selected>Palakkad</option>
-                <option value="Ernakulam, Kerala">Ernakulam</option>
-                <option value="Thrissur, Kerala">Thrissur</option>
-                <option value="Kozhikode, Kerala">Kozhikode</option>
-                <option value="Thiruvananthapuram, Kerala">Thiruvananthapuram</option>
-                <option value="Kollam, Kerala">Kollam</option>
-                <option value="Pathanamthitta, Kerala">Pathanamthitta</option>
-                <option value="Alappuzha, Kerala">Alappuzha</option>
-                <option value="Kottayam, Kerala">Kottayam</option>
-                <option value="Idukki, Kerala">Idukki</option>
-                <option value="Malappuram, Kerala">Malappuram</option>
-                <option value="Wayanad, Kerala">Wayanad</option>
-                <option value="Kannur, Kerala">Kannur</option>
-                <option value="Kasaragod, Kerala">Kasaragod</option>
+                <option value="Palakkad, Kerala" selected>Palakkad, Kerala</option>
+                <option value="Kozhikode, Kerala">Kozhikode, Kerala</option>
+                <option value="Ernakulam, Kerala">Ernakulam, Kerala</option>
+                <option value="Thrissur, Kerala">Thrissur, Kerala</option>
+                <option value="Thiruvananthapuram, Kerala">Thiruvananthapuram, Kerala</option>
+                <option value="Malappuram, Kerala">Malappuram, Kerala</option>
+                <option value="Kannur, Kerala">Kannur, Kerala</option>
               </select>
 
-              <button type="submit" class="auth-primary-submit" id="btnSubmitWorkerAuth">Continue to Worker Portal →</button>
+              <button type="submit" class="auth-primary-submit" id="btnWorkerAuthSubmit">Continue to Worker Portal →</button>
             </form>
           </div>
         </div>
@@ -2532,25 +2832,12 @@
               <button type="button" class="dash-lang-seg active" id="dashPillEn">Eng</button>
               <button type="button" class="dash-lang-seg" id="dashPillMl">മല</button>
             </div>
-            <div class="location-pill-wrap">
-              <span style="font-size:0.65rem;margin-right:2px;">📍</span>
-              <select class="location-select" id="locationSelect" aria-label="Location">
-                <option value="Palakkad, Kerala" selected>Palakkad</option>
-                <option value="Ernakulam, Kerala">Ernakulam</option>
-                <option value="Thrissur, Kerala">Thrissur</option>
-                <option value="Kozhikode, Kerala">Kozhikode</option>
-                <option value="Thiruvananthapuram, Kerala">Trivandrum</option>
-                <option value="Kollam, Kerala">Kollam</option>
-                <option value="Pathanamthitta, Kerala">Pathanamthitta</option>
-                <option value="Alappuzha, Kerala">Alappuzha</option>
-                <option value="Kottayam, Kerala">Kottayam</option>
-                <option value="Idukki, Kerala">Idukki</option>
-                <option value="Malappuram, Kerala">Malappuram</option>
-                <option value="Wayanad, Kerala">Wayanad</option>
-                <option value="Kannur, Kerala">Kannur</option>
-                <option value="Kasaragod, Kerala">Kasaragod</option>
-              </select>
-            </div>
+            <button type="button" class="location-pill-wrap" id="dashLocPill" aria-expanded="false" aria-haspopup="listbox" aria-label="Select Location">
+              <span style="font-size:0.65rem;flex-shrink:0;">📍</span>
+              <span class="location-pill-text" id="dashLocPillText">Palakkad</span>
+              <span class="location-pill-caret">▾</span>
+            </button>
+            <input type="hidden" id="locationSelect" value="Palakkad, Kerala" />
             <button type="button" class="notif-btn" id="btnNotif" aria-label="Notifications">
               <span>🔔</span>
               <span class="notif-dot"></span>
@@ -2558,13 +2845,36 @@
           </div>
         </header>
 
+        <!-- INLINE ANCHORED DASHBOARD LOCATION SEARCH DROPDOWN (#dashLocDropdownPanel) -->
+        <div class="dash-loc-dropdown" id="dashLocDropdownPanel" role="dialog" aria-label="Search Kerala Location">
+          <div class="dash-loc-search-row">
+            <span style="font-size:0.78rem;color:#54695e;">🔍</span>
+            <input type="text" class="dash-loc-search-input" id="dashLocSearchInput" placeholder="Search district, town, village, gramam..." autocomplete="off" />
+            <button type="button" class="inline-dd-clear-btn" id="btnDashLocClear">Clear</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <button type="button" class="dash-loc-gps-btn" id="btnDashUseGps" style="flex:1;">
+              <span>📡</span>
+              <span id="dashGpsBtnText">Use Live GPS</span>
+            </button>
+            <button type="button" class="gps-signal-toggle" id="btnDashGpsSwitch" aria-pressed="true" title="GPS Signal Switch">
+              <span id="dashGpsSwitchLbl">ON</span>
+              <span class="gps-switch-track"><span class="gps-switch-knob"></span></span>
+            </button>
+            <button type="button" class="gps-manual-set-btn" id="btnDashDirectSet">Set Location</button>
+          </div>
+          <div class="gps-manual-set-bar" id="dashManualSetBar">
+            <span id="dashManualSetText"></span>
+            <button type="button" class="gps-manual-set-btn" id="btnDashManualSet">Set Location</button>
+          </div>
+          <div class="dash-loc-list" id="dashLocList"></div>
+        </div>
+
         <div class="dash-scroll-area" id="dashScrollArea">
           <!-- TAB 1: FIND WORKER -->
           <div class="dash-tab-pane active-tab" id="paneFindWorker">
-            <!-- 4-Slide Auto-Sliding Hero Banner Carousel (192px Uniform Height) -->
             <div class="hero-carousel-wrap" id="heroCarouselWrap">
               <div class="hero-slides-track" id="heroSlidesTrack">
-                <!-- Slide 1 -->
                 <div class="hero-slide">
                   <img src="banner-1.png" alt="Local Workers" class="hero-slide-bg-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
                   <div class="hero-slide-bg-fallback" aria-hidden="true">
@@ -2586,7 +2896,6 @@
                     </div>
                   </div>
                 </div>
-                <!-- Slide 2 -->
                 <div class="hero-slide">
                   <img src="banner-2.png" alt="Nearest Local Workers" class="hero-slide-bg-img hero-slide-banner-2" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
                   <div class="hero-slide-bg-fallback" aria-hidden="true">
@@ -2607,7 +2916,6 @@
                     </div>
                   </div>
                 </div>
-                <!-- Slide 3 -->
                 <div class="hero-slide">
                   <img src="banner-3.png" alt="Live GPS Tracking" class="hero-slide-bg-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
                   <div class="hero-slide-bg-fallback" aria-hidden="true">
@@ -2627,7 +2935,6 @@
                     </div>
                   </div>
                 </div>
-                <!-- Slide 4 -->
                 <div class="hero-slide">
                   <img src="banner-4.png" alt="500+ Skilled Workers" class="hero-slide-bg-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
                   <div class="hero-slide-bg-fallback" aria-hidden="true">
@@ -2648,7 +2955,6 @@
                 </div>
               </div>
 
-              <!-- Floating White Search Bar + Verified Filter -->
               <div class="hero-floating-search">
                 <div class="search-box-row">
                   <span style="font-size:0.84rem;color:#5b6e64;">🔍</span>
@@ -2658,7 +2964,6 @@
               </div>
             </div>
 
-            <!-- Hero Carousel Dots -->
             <div class="carousel-dots-row">
               <button type="button" class="carousel-dot active" data-slide="0" aria-label="Slide 1"></button>
               <button type="button" class="carousel-dot" data-slide="1" aria-label="Slide 2"></button>
@@ -2666,7 +2971,6 @@
               <button type="button" class="carousel-dot" data-slide="3" aria-label="Slide 4"></button>
             </div>
 
-            <!-- 3-Column Stat Highlight Strip -->
             <div class="highlights-strip">
               <div class="highlight-chip">
                 <span class="highlight-chip-title" id="hl1Title">👷 500+ Workers</span>
@@ -2682,20 +2986,15 @@
               </div>
             </div>
 
-            <!-- Selected Category Banner -->
             <div class="selected-category-banner" id="selectedCatBanner">
               <span id="selectedCatText">Selected: Electrician</span>
               <button type="button" class="clear-cat-btn" id="btnClearCat">Reset</button>
             </div>
 
-            <!-- Select Categories Heading -->
             <h2 class="categories-section-heading" id="selectCategoriesTitle">Select Categories</h2>
-
-            <!-- Swipeable Paginated Categories Slider (Page 1: 12 [3x4], Page 2: 12 [3x4]) -->
             <div class="categories-slider-track" id="categoriesGrid" aria-label="Service Categories"></div>
             <div class="cat-carousel-dots-row" id="catCarouselDots" role="tablist" aria-label="Category Pages"></div>
 
-            <!-- Stationary Live Request & Worker Tracking Card -->
             <div class="track-request-card">
               <div class="track-left">
                 <div class="track-pulse-icon">📡</div>
@@ -2707,7 +3006,6 @@
               <button type="button" class="track-live-btn" id="btnTrackLive">Track Live →</button>
             </div>
 
-            <!-- 2-Column Quick Job CTA Strip -->
             <div class="quick-job-cta-row" id="quickJobCtaRow">
               <button type="button" class="quick-job-card urgent" id="btnUrgentHelp">
                 <span class="quick-job-icon" aria-hidden="true">🚨</span>
@@ -2763,7 +3061,6 @@
           <!-- TAB 4: PROFILE / HELP -->
           <div class="dash-tab-pane" id="paneProfileHelp">
             <div class="cust-profile-stack">
-              <!-- 1. Top Customer Profile Card with Dedicated Photo/Avatar Slot -->
               <div class="cust-top-card">
                 <div class="cust-avatar-slot-wrap">
                   <div class="cust-avatar-box" id="custAvatarBox" title="Change Profile Photo">
@@ -2793,7 +3090,6 @@
                 </div>
               </div>
 
-              <!-- 2. Single-Language Selector Card -->
               <div class="cust-lang-card">
                 <div class="cust-lang-heading" id="custLangHeading">App Language</div>
                 <div class="cust-lang-options" role="group" aria-label="App Language">
@@ -2802,7 +3098,6 @@
                 </div>
               </div>
 
-              <!-- 3. Action Menu Rows -->
               <button type="button" class="cust-menu-row" id="btnSavedAddresses">
                 <span class="cust-menu-left">
                   <span class="cust-menu-icon-box" aria-hidden="true">📍</span>
@@ -2811,9 +3106,7 @@
                     <span class="cust-menu-sub" id="menuSavedAddrSub">Home &amp; work locations</span>
                   </span>
                 </span>
-                <span class="cust-menu-right">
-                  <span class="cust-menu-chevron">›</span>
-                </span>
+                <span class="cust-menu-right"><span class="cust-menu-chevron">›</span></span>
               </button>
 
               <button type="button" class="cust-menu-row" id="btnSavedWorkers">
@@ -2838,9 +3131,7 @@
                     <span class="cust-menu-sub" id="menuSafetySub">ID check &amp; start OTP rules</span>
                   </span>
                 </span>
-                <span class="cust-menu-right">
-                  <span class="cust-menu-chevron">›</span>
-                </span>
+                <span class="cust-menu-right"><span class="cust-menu-chevron">›</span></span>
               </button>
 
               <button type="button" class="cust-menu-row" id="btnCustomerSupport">
@@ -2851,21 +3142,15 @@
                     <span class="cust-menu-sub" id="menuSupportSub">24x7 helpdesk</span>
                   </span>
                 </span>
-                <span class="cust-menu-right">
-                  <span class="cust-menu-chevron">›</span>
-                </span>
+                <span class="cust-menu-right"><span class="cust-menu-chevron">›</span></span>
               </button>
 
-              <!-- 4. Free Service Network Footer Note Pill -->
               <div class="cust-footer-pill" id="custFooterPill">100% Free Service Network • No Middleman Charges</div>
-
-              <!-- 5. Inline Logout Button -->
               <button type="button" class="profile-logout-btn" id="btnLogoutAccount">Logout</button>
             </div>
           </div>
         </div>
 
-        <!-- Bottom Navigation Bar -->
         <nav class="dash-bottom-nav" id="dashBottomNav" aria-label="Dashboard Navigation">
           <button type="button" class="dash-nav-btn active" data-tab="find">
             <span class="dash-nav-icon">🔍</span>
@@ -2892,6 +3177,18 @@
     </div>
   </div>
 
+  <!-- SahaayamGo Registration Pop-up Modal (NO Checkmark Icon) -->
+  <div class="exit-modal-backdrop" id="regSuccessModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="regSuccessModalTitle">
+    <div class="exit-modal-card">
+      <div class="exit-brand-pill">SAHAAYAMGO</div>
+      <h2 class="exit-modal-title" id="regSuccessModalTitle">SahaayamGo Registration</h2>
+      <p class="exit-modal-desc" id="regSuccessModalDesc">Your free customer account is registered. Please continue to login with your 10-digit mobile number and PIN.</p>
+      <div class="exit-modal-actions">
+        <button type="button" class="exit-btn exit-btn-yes" id="btnContinueToLogin">Continue to Login →</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Exit Confirmation Modal -->
   <div class="exit-modal-backdrop" id="exitModalBackdrop" role="dialog" aria-modal="true">
     <div class="exit-modal-card">
@@ -2902,16 +3199,6 @@
         <button type="button" class="exit-btn exit-btn-yes" id="btnExitYes">YES</button>
         <button type="button" class="exit-btn exit-btn-no" id="btnExitNo">NO</button>
       </div>
-    </div>
-  </div>
-
-  <!-- Registration Successful Pop-up Modal -->
-  <div class="exit-modal-backdrop" id="regSuccessModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="regSuccessTitle">
-    <div class="exit-modal-card">
-      <div class="exit-brand-pill">✓ SAHAAYAMGO</div>
-      <h2 class="exit-modal-title" id="regSuccessTitle">Registration Successful</h2>
-      <p class="exit-modal-desc" id="regSuccessDesc">Your customer account has been created. Tap below to sign in with your registered mobile number and PIN.</p>
-      <button type="button" class="auth-primary-submit" id="btnContinueToLogin" style="margin-bottom:0;">Continue to Login →</button>
     </div>
   </div>
 
@@ -2956,22 +3243,25 @@
 
       try {
         /* ===================================================================
-           APP STATE, SESSION PERSISTENCE & 24 KERALA SERVICE CATEGORIES
+           APP STATE, STORAGE & KERALA 14-DISTRICT LOCATION DATABASE
            =================================================================== */
         var currentLang = 'en';
         var currentView = 'landing';
         var currentTab = 'find';
-        var selectedAuthMode = 'customer'; // 'customer' | 'worker'
         var isCustomerRegistration = false;
         var hideWorkerPortalTab = false;
         var customerSession = null;
         var customerPhotoDataUrl = '';
-        var CUSTOMER_STORAGE_KEY = 'sahaayamgo_customer_session_v1';
-        var CUSTOMERS_DB_KEY = 'sahaayamgo_customers_db_v1';
-        var CUSTOMER_PHOTO_KEY = 'sahaayamgo_customer_photo_v1';
-        var selectedDistrict = '';
+        var selectedDistrict = 'Palakkad';
         var selectedArea = '';
         var selectedCategoryId = null;
+        var pendingRegisteredMobile = '';
+
+        var CUSTOMER_STORAGE_KEY = 'sahaayamgo_customer_session_v1';
+        var CUSTOMER_USERS_KEY = 'sahaayamgo_customer_users_v1';
+        var CUSTOMER_PHOTO_KEY = 'sahaayamgo_customer_photo_v1';
+        var gpsSignalEnabled = true;
+        var lastGpsCandidate = null;
         var verifiedOnlyFilter = false;
         var searchQuery = '';
         var pendingSheetCat = null;
@@ -2979,67 +3269,46 @@
         var currentCatPage = 0;
 
         var KERALA_LOCATIONS = {
+          'Thiruvananthapuram': ['Thiruvananthapuram City', 'Kazhakkoottam', 'Neyyattinkara', 'Attingal', 'Varkala', 'Nedumangad', 'Pattom', 'Kowdiar', 'Vattiyoorkavu', 'Kovalam', 'Balaramapuram', 'Venjaramoodu', 'Kattakada', 'Parassala', 'Pothencode', 'Sreekaryam', 'Peyad', 'Vellanad', 'Kilimanoor', 'Poovar', 'Kanjiramkulam', 'Vizhinjam', 'Aryanad', 'Pallichal', 'Kallambalam'],
+          'Kollam': ['Kollam City', 'Karunagappally', 'Punalur', 'Kottarakkara', 'Paravur', 'Chathannoor', 'Kundara', 'Chavara', 'Anchal', 'Sasthamcotta', 'Pathanapuram', 'Oachira', 'Kadakkal', 'Ezhukone', 'Kunnathur', 'Kulathupuzha', 'Kottiyam', 'Neendakara', 'Poothakulam'],
+          'Pathanamthitta': ['Pathanamthitta Town', 'Thiruvalla', 'Adoor', 'Pandalam', 'Ranni', 'Kozhencherry', 'Konni', 'Mallappally', 'Kumbanad', 'Chengannur Border', 'Vadasserikkara', 'Chittar', 'Ezhumattoor', 'Kulanada', 'Elanthoor'],
+          'Alappuzha': ['Alappuzha Town', 'Cherthala', 'Kayamkulam', 'Haripad', 'Mavelikkara', 'Chengannur', 'Ambalappuzha', 'Kuttanad', 'Aroor', 'Mararikulam', 'Thuravoor', 'Mannar', 'Edathua', 'Punnapra', 'Muhamma', 'Kainakary', 'Thakazhy', 'Charummoodu'],
+          'Kottayam': ['Kottayam Town', 'Changanassery', 'Pala', 'Ettumanoor', 'Vaikom', 'Kanjirappally', 'Erattupetta', 'Pampady', 'Ponkunnam', 'Chingavanam', 'Kuravilangad', 'Mundakayam', 'Manarcad', 'Kumarakom', 'Thalayolaparambu', 'Kaduthuruthy', 'Poonjar', 'Bharananganam'],
+          'Idukki': ['Thodupuzha', 'Munnar', 'Kattappana', 'Adimali', 'Nedumkandam', 'Kumily', 'Peermade', 'Cheruthoni', 'Vagamon', 'Moolamattom', 'Rajakkad', 'Upputhara', 'Devikulam', 'Marayoor', 'Vandanmedu', 'Karimannoor'],
+          'Ernakulam': ['Kochi', 'Aluva', 'Kakkanad', 'Edappally', 'Vyttila', 'Tripunithura', 'Kaloor', 'Perumbavoor', 'Angamaly', 'Muvattupuzha', 'Kothamangalam', 'Kalamassery', 'Fort Kochi', 'Maradu', 'North Paravur', 'Piravom', 'Kolenchery', 'Palarivattom', 'Eloor', 'Thrikkakara', 'Pattimattom', 'Koothattukulam', 'Varapuzha', 'Cherai', 'Kalady'],
+          'Thrissur': ['Thrissur City', 'Chalakudy', 'Irinjalakuda', 'Kodungallur', 'Guruvayur', 'Kunnamkulam', 'Chavakkad', 'Wadakkanchery', 'Ollur', 'Pudukkad', 'Koratty', 'Mala', 'Triprayar', 'Mannuthy', 'Viyyur', 'Ayyanthole', 'Peringottukara', 'Pavaratty', 'Chazhur', 'Cherpu', 'Anthikkad', 'Kattur'],
           'Palakkad': [
-            'Palakkad Town', 'Kodumba', 'Ottapalam', 'Shoranur', 'Chittur', 'Alathur',
-            'Mannarkkad', 'Pattambi', 'Cherpulassery', 'Kollengode', 'Malampuzha',
-            'Vadakkencherry', 'Nenmara', 'Kongad', 'Parli', 'Walayar', 'Kanjikode',
-            'Kuzhalmannam', 'Thrithala', 'Olavakkode', 'Kallekkad', 'Pudussery',
-            'Mundur', 'Sreekrishnapuram', 'Koduvayur', 'Kozhinjampara', 'Elappully',
-            'Coyalmannam', 'Kizhakkencherry', 'Mangalam Dam', 'Attappadi', 'Agali',
-            'Kottayi', 'Marutha Road', 'Pirayiri', 'Akathethara', 'Koppam',
-            'Ongallur', 'Ambalapara', 'Vaniyamkulam'
+            'Palakkad Town', 'Kodumba', 'Pudussery', 'Kanjikode', 'Marutha Road',
+            'Olavakkode', 'Kalpathy', 'Chandranagar', 'Pirayiri', 'Yakkara',
+            'Kannadi', 'Akathethara', 'Malampuzha', 'Mundur', 'Kongad',
+            'Ottapalam', 'Shoranur', 'Pattambi', 'Chittur', 'Alathur',
+            'Mannarkkad', 'Cherpulassery', 'Kollengode', 'Nenmara', 'Vadakkencherry',
+            'Kuzhalmannam', 'Parli', 'Mankara', 'Elappully', 'Kojampuzha',
+            'Coyalmannam', 'Kottayi', 'Sreekrishnapuram', 'Thrithala', 'Chalissery',
+            'Koppam', 'Meenakshipuram', 'Govindapuram', 'Attappadi', 'Agali',
+            'Kadamkode', 'Tattamangalam', 'Vandazhy', 'Pazhambalacode', 'Tholanur',
+            'Erimayur', 'Thenkurissi', 'Pudunagaram', 'Koduvayur', 'Vadavannur',
+            'Muthalamada', 'Ayiloor', 'Nallepilly', 'Kozhinjampara', 'Eruthempathy',
+            'Lakkidi', 'Ambalappara', 'Vaniyamkulam', 'Tarur', 'Kavassery'
           ],
-          'Thiruvananthapuram': ['Thiruvananthapuram City', 'Technopark', 'Kazhakkoottam', 'Pattom', 'Kowdiar', 'Neyyattinkara', 'Attingal', 'Nedumangad', 'Varkala', 'Kovalam', 'Balaramapuram'],
-          'Kollam': ['Kollam City', 'Karunagappally', 'Punalur', 'Kottarakkara', 'Paravur', 'Chathannoor', 'Kundara', 'Sasthamkotta'],
-          'Pathanamthitta': ['Pathanamthitta Town', 'Thiruvalla', 'Adoor', 'Ranni', 'Kozhencherry', 'Konni', 'Pandalam', 'Mallappally'],
-          'Alappuzha': ['Alappuzha Town', 'Cherthala', 'Kayamkulam', 'Mavelikkara', 'Chengannur', 'Ambalappuzha', 'Haripad', 'Kuttanad'],
-          'Kottayam': ['Kottayam Town', 'Changanassery', 'Pala', 'Ettumanoor', 'Kanjirappally', 'Vaikom', 'Erattupetta', 'Pampady'],
-          'Idukki': ['Thodupuzha', 'Munnar', 'Adimali', 'Kattappana', 'Nedumkandam', 'Kumily', 'Peermade', 'Cheruthoni'],
-          'Ernakulam': ['Kochi', 'Edappally', 'Kakkanad', 'Aluva', 'Kaloor', 'Vyttila', 'Tripunithura', 'Perumbavoor', 'Angamaly', 'Muvattupuzha', 'North Paravur', 'Fort Kochi'],
-          'Thrissur': ['Thrissur City', 'Chalakudy', 'Irinjalakuda', 'Guruvayur', 'Kunnamkulam', 'Kodungallur', 'Wadakkanchery', 'Chavakkad', 'Pudukkad', 'Ollur'],
-          'Malappuram': ['Malappuram Town', 'Manjeri', 'Perinthalmanna', 'Tirur', 'Kottakkal', 'Ponnani', 'Kondotty', 'Nilambur', 'Tanur', 'Valanchery'],
-          'Kozhikode': ['Kozhikode City', 'Vadakara', 'Koyilandy', 'Feroke', 'Ramanattukara', 'Thamarassery', 'Balussery', 'Kunnamangalam', 'Mavoor'],
-          'Wayanad': ['Kalpetta', 'Sulthan Bathery', 'Mananthavady', 'Meenangadi', 'Pulpally', 'Vythiri', 'Panamaram'],
-          'Kannur': ['Kannur City', 'Thalassery', 'Payyanur', 'Taliparamba', 'Iritty', 'Mattannur', 'Koothuparamba', 'Chakkarakkal'],
-          'Kasaragod': ['Kasaragod Town', 'Kanhangad', 'Nileshwar', 'Uppala', 'Kumbla', 'Cheruvathur', 'Badiyadka']
+          'Malappuram': ['Malappuram Town', 'Manjeri', 'Perinthalmanna', 'Tirur', 'Kottakkal', 'Ponnani', 'Kondotty', 'Nilambur', 'Tanur', 'Valanchery', 'Parappanangadi', 'Tirurangadi', 'Edappal', 'Areekode', 'Wandoor', 'Vengara', 'Kuttippuram', 'Changaramkulam', 'Karuvarakundu', 'Chungathara', 'Mampad', 'Thenhipalam'],
+          'Kozhikode': [
+            'Kozhikode City', 'Vadakara', 'Koyilandy', 'Feroke', 'Ramanattukara',
+            'Beypore', 'Balussery', 'Thamarassery', 'Mukkam', 'Perambra',
+            'Koduvally', 'Kunnamangalam', 'Mavoor', 'Pantheerankavu', 'Nadapuram',
+            'Payyoli', 'Kuttiady', 'Meppayur', 'Atholi', 'Elathur',
+            'Chelannur', 'Narikkuni', 'Kakkodi', 'Olavanna', 'Cheruvannur',
+            'Nallalam', 'Kallai', 'Mananchira', 'Medical College', 'West Hill',
+            'Nadakkavu', 'Karanthur', 'Thiruvambady', 'Kodenchery', 'Omassery',
+            'Kattangal', 'Chathamangalam', 'Nanminda', 'Vellimadukunnu', 'Kottooli',
+            'Chevayur', 'Karaparamba', 'Kappad', 'Orkkatteri', 'Villiappally',
+            'Ulliyeri', 'Koorachundu', 'Changaroth', 'Kayanna', 'Edacheri'
+          ],
+          'Wayanad': ['Kalpetta', 'Sulthan Bathery', 'Mananthavady', 'Meenangadi', 'Pulpally', 'Vythiri', 'Panamaram', 'Meppadi', 'Ambalavayal', 'Kenichira', 'Padinharathara', 'Pozhuthana', 'Vellamunda', 'Thirunelly'],
+          'Kannur': ['Kannur City', 'Thalassery', 'Payyanur', 'Taliparamba', 'Mattannur', 'Iritty', 'Koothuparamba', 'Panoor', 'Sreekandapuram', 'Pappinisseri', 'Chakkarakkal', 'Valapattanam', 'Azhikode', 'Dharmadam', 'Pazhayangadi', 'Mayyil', 'Peringome', 'Alakkode', 'Chokli'],
+          'Kasaragod': ['Kasaragod Town', 'Kanhangad', 'Nileshwaram', 'Cheruvathur', 'Uppala', 'Manjeshwar', 'Kumbla', 'Badiadka', 'Trikaripur', 'Hosdurg', 'Bekal', 'Chittarikkal', 'Vellarikundu', 'Muliyar', 'Paivalike']
         };
         var ALL_DISTRICTS = Object.keys(KERALA_LOCATIONS);
-
-        function loadCustomersDb() {
-          try {
-            var raw = window.localStorage ? window.localStorage.getItem(CUSTOMERS_DB_KEY) : null;
-            return raw ? JSON.parse(raw) : {};
-          } catch (e) { return {}; }
-        }
-
-        function saveCustomersDb(db) {
-          try {
-            if (window.localStorage) window.localStorage.setItem(CUSTOMERS_DB_KEY, JSON.stringify(db));
-          } catch (e) {}
-        }
-
-        function sanitizeDigits(el, maxLen) {
-          if (!el) return;
-          el.value = String(el.value || '').replace(/\D/g, '').slice(0, maxLen);
-        }
-
-        function hashPinBackground(pin) {
-          var payload = 'sg_pin_v1::' + String(pin);
-          if (window.crypto && window.crypto.subtle && window.TextEncoder) {
-            var bytes = new TextEncoder().encode(payload);
-            return window.crypto.subtle.digest('SHA-256', bytes).then(function (buf) {
-              var arr = Array.prototype.slice.call(new Uint8Array(buf));
-              return arr.map(function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
-            });
-          }
-          return Promise.resolve().then(function () {
-            var h = 5381;
-            for (var i = 0; i < payload.length; i++) {
-              h = ((h << 5) + h) + payload.charCodeAt(i);
-            }
-            return 'fb_' + (h >>> 0).toString(16);
-          });
-        }
 
         var views = {
           landing: document.getElementById('landingView'),
@@ -3055,6 +3324,58 @@
         };
 
         var navHistory = ['landing'];
+
+        /* Background SHA-256 PIN Hashing (No UI exposure) */
+        function fallbackHash(str) {
+          var h1 = 0xdeadbeef ^ str.length;
+          var h2 = 0x41c6ce57 ^ str.length;
+          for (var i = 0; i < str.length; i++) {
+            var ch = str.charCodeAt(i);
+            h1 = Math.imul(h1 ^ ch, 2654435761);
+            h2 = Math.imul(h2 ^ ch, 1597334677);
+          }
+          h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+          h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+          return (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
+        }
+
+        function hashPin(pin) {
+          try {
+            if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+              var buf = new TextEncoder().encode(String(pin));
+              return window.crypto.subtle.digest('SHA-256', buf).then(function (hashBuf) {
+                var arr = Array.from(new Uint8Array(hashBuf));
+                return arr.map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+              }).catch(function () { return fallbackHash(String(pin)); });
+            }
+          } catch (e) {}
+          return Promise.resolve(fallbackHash(String(pin)));
+        }
+
+        function enforceNumericOnly(el, maxLen) {
+          if (!el) return;
+          el.addEventListener('input', function () {
+            var clean = el.value.replace(/\D/g, '');
+            if (maxLen && clean.length > maxLen) clean = clean.slice(0, maxLen);
+            if (el.value !== clean) el.value = clean;
+          });
+        }
+
+        function loadRegisteredUsers() {
+          try {
+            var raw = window.localStorage ? window.localStorage.getItem(CUSTOMER_USERS_KEY) : null;
+            var parsed = raw ? JSON.parse(raw) : [];
+            return Array.isArray(parsed) ? parsed : [];
+          } catch (e) { return []; }
+        }
+
+        function saveRegisteredUsers(list) {
+          try {
+            if (window.localStorage) {
+              window.localStorage.setItem(CUSTOMER_USERS_KEY, JSON.stringify(list));
+            }
+          } catch (e) {}
+        }
 
         function loadStoredCustomer() {
           try {
@@ -3093,25 +3414,19 @@
           try {
             if (!window.localStorage) return '';
             return window.localStorage.getItem(CUSTOMER_PHOTO_KEY) || '';
-          } catch (e) {
-            return '';
-          }
+          } catch (e) { return ''; }
         }
 
         function saveStoredCustomerPhoto(dataUrl) {
           try {
             if (window.localStorage) {
-              if (dataUrl) {
-                window.localStorage.setItem(CUSTOMER_PHOTO_KEY, dataUrl);
-              } else {
-                window.localStorage.removeItem(CUSTOMER_PHOTO_KEY);
-              }
+              if (dataUrl) window.localStorage.setItem(CUSTOMER_PHOTO_KEY, dataUrl);
+              else window.localStorage.removeItem(CUSTOMER_PHOTO_KEY);
             }
           } catch (e) {}
         }
 
         var CATEGORIES = [
-          // Page 1 (12 items)
           { id: 'electrician', en: 'Electrician', ml: 'ഇലക്ട്രീഷ്യൻ', svg: '<svg width="24" height="24" viewBox="0 0 36 36" fill="none"><path d="M20.5 3L7.5 20h8.5l-1.5 13L28.5 15h-8.5L20.5 3z" fill="#FACC15" stroke="#1F2937" stroke-width="2" stroke-linejoin="round"/></svg>' },
           { id: 'plumber', en: 'Plumber', ml: 'പ്ലംബർ', svg: '<svg width="24" height="24" viewBox="0 0 36 36" fill="none"><path d="M22.5 6.5a6.5 6.5 0 0 0-8.2 8.2L7 22a2.8 2.8 0 0 0 4 4l7.3-7.3a6.5 6.5 0 0 0 8.2-8.2l-3.6 3.6-3-3 3.6-3.6z" fill="#CBD5E1" stroke="#1F2937" stroke-width="1.9"/><path d="M27.5 19s-4 4.8-4 7.5a4 4 0 0 0 8 0c0-2.7-4-7.5-4-7.5z" fill="#38BDF8" stroke="#1F2937" stroke-width="1.7"/></svg>' },
           { id: 'ac_fridge', en: 'AC & Fridge', ml: 'എസി & ഫ്രിഡ്ജ്', svg: '<svg width="24" height="24" viewBox="0 0 36 36" fill="none"><rect x="4" y="7" width="28" height="12" rx="3" fill="#F1F5F9" stroke="#1F2937" stroke-width="1.9"/><path d="M18 22v9M13.5 24.5l9 4.5M22.5 24.5l-9 4.5" stroke="#0EA5E9" stroke-width="2" stroke-linecap="round"/></svg>' },
@@ -3124,7 +3439,6 @@
           { id: 'welder', en: 'Welder', ml: 'വെൽഡർ', svg: '<svg width="24" height="24" viewBox="0 0 36 36" fill="none"><path d="M8 26l10-10 4 4-10 10H8v-4z" fill="#64748B" stroke="#1F2937" stroke-width="1.8"/><circle cx="22" cy="14" r="3" fill="#FACC15"/></svg>' },
           { id: 'gardener', en: 'Gardener', ml: 'ഗാർഡനർ', svg: '<svg width="24" height="24" viewBox="0 0 36 36" fill="none"><path d="M18 30V15" stroke="#15803D" stroke-width="2.6" stroke-linecap="round"/><path d="M18 20c-6 0-10-4-10-9 6 0 10 4 10 9z" fill="#22C55E" stroke="#1F2937" stroke-width="1.6"/><path d="M18 17c6 0 10-4 10-9-6 0-10 4-10 9z" fill="#4ADE80" stroke="#1F2937" stroke-width="1.6"/></svg>' },
           { id: 'shifting', en: 'Home Shifting', ml: 'ഹോം ഷിഫ്റ്റിംഗ്', svg: '<svg width="24" height="24" viewBox="0 0 36 36" fill="none"><rect x="4" y="12" width="18" height="12" rx="2" fill="#FDE68A" stroke="#1F2937" stroke-width="1.7"/><path d="M22 15h6l4 5v4h-10v-9z" fill="#38BDF8" stroke="#1F2937" stroke-width="1.7"/></svg>' },
-          // Page 2 (12 items)
           { id: 'tailor_boutique', en: 'Tailor / Boutique', ml: 'ടൈലർ / ബുട്ടീക്ക്', svg: '<svg width="24" height="24" viewBox="0 0 36 36" fill="none"><circle cx="11" cy="10" r="3.5" stroke="#0B5D3B" stroke-width="2"/><circle cx="11" cy="26" r="3.5" stroke="#0B5D3B" stroke-width="2"/><path d="M14 12L29 25M14 24L29 11" stroke="#D97706" stroke-width="2.2" stroke-linecap="round"/></svg>' },
           { id: 'driver_carwash', en: 'Driver / Car Wash', ml: 'ഡ്രൈവർ / കാർ വാഷ്', svg: '<svg width="24" height="24" viewBox="0 0 36 36" fill="none"><path d="M7 20l2.5-7h17l2.5 7" fill="#BFDBFE" stroke="#1F2937" stroke-width="1.7"/><rect x="5" y="19" width="26" height="7" rx="2.5" fill="#10B981" stroke="#1F2937" stroke-width="1.7"/></svg>' },
           { id: 'appliance_tv', en: 'Appliance & TV', ml: 'അപ്ലയൻസ് & ടിവി', svg: '<svg width="24" height="24" viewBox="0 0 36 36" fill="none"><rect x="5" y="7" width="26" height="17" rx="2.5" fill="#1E293B" stroke="#0F172A" stroke-width="1.8"/><rect x="8" y="10" width="20" height="11" rx="1" fill="#38BDF8"/></svg>' },
@@ -3149,35 +3463,44 @@
             findBtn: 'Find a Worker →',
             joinBtn: 'Join as a Worker',
             authBack: 'Back',
+            dashGpsBtn: 'Use Live GPS',
+            dashLocSearchPh: 'Search district, town, village, gramam...',
             custRegTitle: 'Customer Registration',
-            custRegSub: 'Create your customer account to find trusted local services in your area.',
+            custRegSub: 'Create your free customer account to find trusted local workers.',
             lblRegName: 'Full Name',
-            regNamePh: 'Enter your full name',
-            lblRegPhone: '10-digit Mobile Number',
-            lblRegDistrict: 'District',
-            regDistrictPh: 'Search & select district...',
+            phRegName: 'Enter your full name',
+            lblRegMobile: 'Mobile Number (10 digits)',
+            phRegMobile: '10-digit mobile number',
+            lblRegDistrict: 'Kerala District',
+            phRegDistrict: 'Select District',
             lblRegArea: 'Area / Town / Village / Gramam',
-            regAreaPh: 'Search & select area or type custom...',
-            lblRegPin: '4–6 Digit PIN',
+            phRegArea: 'Select Area / Town / Village',
+            lblRegPin: 'PIN (4–6 digits)',
+            phRegPin: '4–6 digits',
             lblRegConfirmPin: 'Confirm PIN',
-            btnSubmitCustReg: 'Register as Customer →',
-            custRegFreeNote: '✓ 100% Free Service • No registration fees or hidden charges.',
-            regSuccessTitle: 'Registration Successful',
-            regSuccessDesc: 'Your customer account has been created. Tap below to sign in with your registered mobile number and PIN.',
-            btnContinueToLogin: 'Continue to Login →',
-            btnSwitchToCustLogin: 'Already registered? Login here',
+            phRegConfirmPin: 'Re-enter PIN',
+            btnCustReg: 'Register as Customer →',
+            custRegFreeNote: '✓ 100% Free Service — No Registration Fees or Hidden Charges',
+            txtAlreadyReg: 'Already registered?',
+            btnGoLogin: 'Login here',
+            regSuccessTitle: 'SahaayamGo Registration',
+            regSuccessDesc: 'Your free customer account is registered. Please continue to login with your 10-digit mobile number and PIN.',
+            btnContinueLogin: 'Continue to Login →',
             custLoginTitle: 'Customer Login',
-            custLoginSub: 'Sign in using your registered 10-digit mobile number and 4–6 digit PIN.',
-            lblLoginPhone: '10-digit Mobile Number',
-            lblLoginPin: '4–6 Digit PIN',
-            btnSubmitCustLogin: 'Login to SahaayamGo →',
-            btnSwitchToCustReg: 'New customer? Create an account',
+            custLoginSub: 'Enter your registered 10-digit mobile number and 4–6 digit PIN to sign in.',
+            lblLoginMobile: 'Mobile Number (10 digits)',
+            phLoginMobile: '10-digit mobile number',
+            lblLoginPin: 'PIN (4–6 digits)',
+            phLoginPin: 'Enter your PIN',
+            btnCustLogin: 'Login to SahaayamGo →',
+            txtNewCust: 'New customer?',
+            btnGoReg: 'Create an account',
             workerAuthTitle: 'Join as a Worker',
-            workerAuthSub: 'Register your trade to receive direct local work requests with 0% commission.',
-            lblWorkerAuthName: 'Full Name',
-            lblWorkerAuthPhone: '10-digit Mobile Number',
-            lblWorkerAuthDistrict: 'District',
-            btnSubmitWorkerAuth: 'Continue to Worker Portal →',
+            workerAuthSub: 'Register for the 0% commission verified worker portal.',
+            lblWorkerName: 'Worker Full Name',
+            lblWorkerPhone: 'Mobile Number (+91)',
+            lblWorkerDistrict: 'Kerala District',
+            btnWorkerSubmit: 'Continue to Worker Portal →',
             dashTagline: 'Any job, always here.',
             slide1Title: "Kerala's Trusted Local Workers, Just a Tap Away!",
             slide1Sub: 'Fast, reliable local help near you',
@@ -3257,35 +3580,44 @@
             findBtn: 'തൊഴിലാളിയെ കണ്ടെത്തുക →',
             joinBtn: 'തൊഴിലാളിയായി ചേരുക',
             authBack: 'തിരികെ',
+            dashGpsBtn: 'ലൈവ് GPS ഉപയോഗിക്കുക',
+            dashLocSearchPh: 'ജില്ല, ടൗൺ, വില്ലേജ്, ഗ്രാമം തിരയുക...',
             custRegTitle: 'കസ്റ്റമർ രജിസ്ട്രേഷൻ',
-            custRegSub: 'നിങ്ങളുടെ പ്രദേശത്തെ വിശ്വസ്ത പ്രാദേശിക സേവനങ്ങൾ കണ്ടെത്താൻ അക്കൗണ്ട് തുടങ്ങുക.',
+            custRegSub: 'വിശ്വസ്തരായ തൊഴിലാളികളെ കണ്ടെത്താൻ സൗജന്യ അക്കൗണ്ട് തുടങ്ങുക.',
             lblRegName: 'പൂർണ്ണ നാമം',
-            regNamePh: 'നിങ്ങളുടെ പൂർണ്ണ നാമം നൽകുക',
-            lblRegPhone: '10 അക്ക മൊബൈൽ നമ്പർ',
-            lblRegDistrict: 'ജില്ല',
-            regDistrictPh: 'ജില്ല തിരഞ്ഞ് തിരഞ്ഞെടുക്കുക...',
-            lblRegArea: 'സ്ഥലം / ടൗൺ / വില്ലേജ് / ഗ്രാമം',
-            regAreaPh: 'സ്ഥലം തിരയുക അല്ലെങ്കിൽ ടൈപ്പ് ചെയ്യുക...',
-            lblRegPin: '4–6 അക്ക PIN',
-            lblRegConfirmPin: 'PIN ഉറപ്പിക്കുക',
-            btnSubmitCustReg: 'കസ്റ്റമറായി രജിസ്റ്റർ ചെയ്യുക →',
-            custRegFreeNote: '✓ 100% സൗജന്യ സേവനം • രജിസ്ട്രേഷൻ ഫീസോ മറ്റ് ചാർജുകളോ ഇല്ല.',
-            regSuccessTitle: 'രജിസ്ട്രേഷൻ വിജയകരം',
-            regSuccessDesc: 'നിങ്ങളുടെ കസ്റ്റമർ അക്കൗണ്ട് വിജയകരമായി സൃഷ്ടിച്ചു. രജിസ്റ്റർ ചെയ്ത മൊബൈൽ നമ്പറും PIN-ഉം ഉപയോഗിച്ച് ലോഗിൻ ചെയ്യാം.',
-            btnContinueToLogin: 'ലോഗിനിലേക്ക് തുടരുക →',
-            btnSwitchToCustLogin: 'ഇതിനകം രജിസ്റ്റർ ചെയ്തതാണോ? ഇവിടെ ലോഗിൻ ചെയ്യുക',
+            phRegName: 'നിങ്ങളുടെ പൂർണ്ണ നാമം നൽകുക',
+            lblRegMobile: 'മൊബൈൽ നമ്പർ (10 അക്കം)',
+            phRegMobile: '10 അക്ക മൊബൈൽ നമ്പർ',
+            lblRegDistrict: 'കേരള ജില്ല',
+            phRegDistrict: 'ജില്ല തിരഞ്ഞെടുക്കുക',
+            lblRegArea: 'ഏരിയ / ടൗൺ / വില്ലേജ് / ഗ്രാമം',
+            phRegArea: 'ഏരിയ / ടൗൺ / ഗ്രാമം തിരഞ്ഞെടുക്കുക',
+            lblRegPin: 'പിൻ (4–6 അക്കം)',
+            phRegPin: '4–6 അക്ക പിൻ',
+            lblRegConfirmPin: 'പിൻ സ്ഥിരീകരിക്കുക',
+            phRegConfirmPin: 'വീണ്ടും നൽകുക',
+            btnCustReg: 'കസ്റ്റമറായി രജിസ്റ്റർ ചെയ്യുക →',
+            custRegFreeNote: '✓ 100% സൗജന്യ സേവനം — രജിസ്ട്രേഷൻ ഫീസില്ല',
+            txtAlreadyReg: 'ഇതിനകം രജിസ്റ്റർ ചെയ്തതാണോ?',
+            btnGoLogin: 'ഇവിടെ ലോഗിൻ ചെയ്യുക',
+            regSuccessTitle: 'സഹായം ഗോ രജിസ്ട്രേഷൻ',
+            regSuccessDesc: 'നിങ്ങളുടെ സൗജന്യ കസ്റ്റമർ അക്കൗണ്ട് രജിസ്റ്റർ ചെയ്തു. തുടരാൻ 10 അക്ക മൊബൈൽ നമ്പറും പിന്നും നൽകി ലോഗിൻ ചെയ്യുക.',
+            btnContinueLogin: 'ലോഗിനിലേക്ക് തുടരുക →',
             custLoginTitle: 'കസ്റ്റമർ ലോഗിൻ',
-            custLoginSub: 'രജിസ്റ്റർ ചെയ്ത 10 അക്ക മൊബൈൽ നമ്പറും 4–6 അക്ക PIN-ഉം ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യുക.',
-            lblLoginPhone: '10 അക്ക മൊബൈൽ നമ്പർ',
-            lblLoginPin: '4–6 അക്ക PIN',
-            btnSubmitCustLogin: 'SahaayamGo-ലേക്ക് ലോഗിൻ ചെയ്യുക →',
-            btnSwitchToCustReg: 'പുതിയ കസ്റ്റമർ ആണോ? അക്കൗണ്ട് തുടങ്ങുക',
+            custLoginSub: 'രജിസ്റ്റർ ചെയ്ത 10 അക്ക മൊബൈൽ നമ്പറും 4–6 അക്ക പിന്നും നൽകി ലോഗിൻ ചെയ്യുക.',
+            lblLoginMobile: 'മൊബൈൽ നമ്പർ (10 അക്കം)',
+            phLoginMobile: '10 അക്ക മൊബൈൽ നമ്പർ',
+            lblLoginPin: 'പിൻ (4–6 അക്കം)',
+            phLoginPin: 'നിങ്ങളുടെ പിൻ നൽകുക',
+            btnCustLogin: 'SahaayamGo-ലേക്ക് ലോഗിൻ →',
+            txtNewCust: 'പുതിയ കസ്റ്റമർ ആണോ?',
+            btnGoReg: 'അക്കൗണ്ട് തുടങ്ങുക',
             workerAuthTitle: 'തൊഴിലാളിയായി ചേരുക',
-            workerAuthSub: '0% കമ്മീഷനിൽ നേരിട്ടുള്ള ജോലി റിക്വസ്റ്റുകൾ ലഭിക്കാൻ രജിസ്റ്റർ ചെയ്യൂ.',
-            lblWorkerAuthName: 'പൂർണ്ണ നാമം',
-            lblWorkerAuthPhone: '10 അക്ക മൊബൈൽ നമ്പർ',
-            lblWorkerAuthDistrict: 'ജില്ല',
-            btnSubmitWorkerAuth: 'വർക്കർ പോർട്ടലിലേക്ക് തുടരുക →',
+            workerAuthSub: '0% കമ്മീഷൻ വെരിഫൈഡ് വർക്കർ പോർട്ടലിൽ രജിസ്റ്റർ ചെയ്യുക.',
+            lblWorkerName: 'തൊഴിലാളിയുടെ പേര്',
+            lblWorkerPhone: 'മൊബൈൽ നമ്പർ (+91)',
+            lblWorkerDistrict: 'കേരള ജില്ല',
+            btnWorkerSubmit: 'വർക്കർ പോർട്ടലിലേക്ക് തുടരുക →',
             dashTagline: 'ഏത് ജോലിക്കും ഒപ്പമുണ്ട്.',
             slide1Title: 'കേരളത്തിലെ വിശ്വസ്തരായ തൊഴിലാളികൾ, ഒരു ടാപ്പിൽ!',
             slide1Sub: 'നിങ്ങളുടെ അടുത്തുള്ള വേഗതയേറിയ പ്രാദേശിക സഹായം',
@@ -3359,71 +3691,17 @@
         };
 
         /* ===================================================================
-           VIEW & TAB NAVIGATION + navHistory STACK FOR BACK/EXIT GUARD
+           HELPERS, BANNERS & INLINE DROPDOWNS
            =================================================================== */
-        function currentHistoryKey() {
-          return currentView === 'dashboard' ? 'dashboard:' + currentTab : currentView;
-        }
-
-        function recordHistoryStep() {
-          var key = currentHistoryKey();
-          if (navHistory[navHistory.length - 1] !== key) {
-            navHistory.push(key);
-          }
-        }
-
-        function switchView(v, skipRecord) {
-          currentView = v;
-          Object.keys(views).forEach(function (k) {
-            if (views[k]) views[k].classList.toggle('active-view', k === v);
-          });
-          if (!skipRecord) recordHistoryStep();
-        }
-
-        function setLandingCtaActive(target) {
-          var activeKey = target === 'join' ? 'join' : 'find';
-          var btnFind = document.getElementById('btnFind');
-          var btnJoin = document.getElementById('btnJoin');
-          var findActive = activeKey === 'find';
-
-          if (btnFind) {
-            btnFind.classList.remove('is-active', 'is-outlined');
-            btnFind.classList.add(findActive ? 'is-active' : 'is-outlined');
-          }
-          if (btnJoin) {
-            btnJoin.classList.remove('is-active', 'is-outlined');
-            btnJoin.classList.add(!findActive ? 'is-active' : 'is-outlined');
-          }
-        }
-
-        function setAuthMode(mode) {
-          selectedAuthMode = mode === 'worker' ? 'worker' : 'customer';
-          var regCard = document.getElementById('customerRegisterCard');
-          var loginCard = document.getElementById('customerLoginCard');
-          var workerCard = document.getElementById('workerAuthCard');
-          if (!regCard || !loginCard || !workerCard) return;
-
-          if (selectedAuthMode === 'worker') {
-            regCard.style.display = 'none';
-            loginCard.style.display = 'none';
-            workerCard.style.display = 'block';
-          } else {
-            workerCard.style.display = 'none';
-            regCard.style.display = 'block';
-            loginCard.style.display = 'none';
-          }
-        }
+        function setText(id, val) { var el = document.getElementById(id); if (el) el.textContent = val; }
+        function setHtml(id, val) { var el = document.getElementById(id); if (el) el.innerHTML = val; }
+        function setPlaceholder(id, val) { var el = document.getElementById(id); if (el) el.placeholder = val; }
 
         function showAuthBanner(id, msg) {
           var el = document.getElementById(id);
           if (!el) return;
-          if (!msg) {
-            el.textContent = '';
-            el.classList.remove('show');
-          } else {
-            el.textContent = msg;
-            el.classList.add('show');
-          }
+          if (msg) { el.textContent = msg; el.classList.add('show'); }
+          else { el.textContent = ''; el.classList.remove('show'); }
         }
 
         function closeInlineDropdowns() {
@@ -3433,90 +3711,107 @@
           if (al) al.classList.remove('open');
         }
 
-        function switchCustomerAuthCard(card, opts) {
-          opts = opts || {};
-          var regCard = document.getElementById('customerRegisterCard');
-          var loginCard = document.getElementById('customerLoginCard');
-          var workerCard = document.getElementById('workerAuthCard');
-          if (workerCard) workerCard.style.display = 'none';
-          showAuthBanner('custRegErrorBanner', '');
-          showAuthBanner('custLoginErrorBanner', '');
-          if (!opts.keepSuccess) showAuthBanner('custLoginSuccessBanner', '');
-          closeInlineDropdowns();
-
-          if (card === 'login') {
-            regCard.style.display = 'none';
-            loginCard.style.display = 'block';
-            if (opts.prefillMobile) {
-              document.getElementById('loginMobile').value = opts.prefillMobile;
-            }
-            if (opts.focusPin) {
-              document.getElementById('loginPin').value = '';
-              setTimeout(function () { document.getElementById('loginPin').focus(); }, 100);
-            }
-          } else {
-            loginCard.style.display = 'none';
-            regCard.style.display = 'block';
+        function setDashboardLocationValue(displayVal, shortLabel) {
+          var hiddenInput = document.getElementById('locationSelect');
+          var pillText = document.getElementById('dashLocPillText');
+          var val = String(displayVal || 'Palakkad, Kerala').trim();
+          if (hiddenInput) hiddenInput.value = val;
+          if (pillText) pillText.textContent = shortLabel || val.split(',')[0].trim() || 'Palakkad';
+          if (customerSession) {
+            customerSession.district = val;
+            saveStoredCustomer(customerSession);
           }
+          renderCustomerProfileDetails();
         }
 
-        function renderInlineDistrictList(query) {
+        function closeDashLocDropdown() {
+          var dd = document.getElementById('dashLocDropdownPanel');
+          var btn = document.getElementById('dashLocPill');
+          if (dd) dd.classList.remove('open');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+
+        function renderDistrictDropdown(query) {
           var listEl = document.getElementById('regDistrictList');
           if (!listEl) return;
           var q = String(query || '').trim().toLowerCase();
-          var matches = ALL_DISTRICTS.filter(function (d) { return d.toLowerCase().indexOf(q) !== -1; });
+          var matches = ALL_DISTRICTS.filter(function (d) { return !q || d.toLowerCase().indexOf(q) !== -1; });
           listEl.innerHTML = '';
+
+          var bar = document.createElement('div');
+          bar.className = 'inline-dd-toolbar';
+          bar.innerHTML = '<span>' + (currentLang === 'ml' ? '14 ജില്ലകൾ' : 'All 14 Districts') + '</span>';
+          var clrBtn = document.createElement('button');
+          clrBtn.type = 'button';
+          clrBtn.className = 'inline-dd-clear-btn';
+          clrBtn.textContent = currentLang === 'ml' ? 'മാറ്റുക / ക്ലിയർ' : 'Change / Clear';
+          clrBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            selectedDistrict = '';
+            selectedArea = '';
+            document.getElementById('regDistrictInput').value = '';
+            document.getElementById('regAreaInput').value = '';
+            renderDistrictDropdown('');
+            document.getElementById('regDistrictInput').focus();
+          });
+          bar.appendChild(clrBtn);
+          listEl.appendChild(bar);
+
           if (!matches.length) {
-            var emp = document.createElement('div');
-            emp.className = 'inline-dd-empty';
-            emp.textContent = currentLang === 'ml' ? 'ജില്ല കണ്ടെത്തിയില്ല' : 'No matching district';
-            listEl.appendChild(emp);
+            var empty = document.createElement('div');
+            empty.className = 'inline-dd-empty';
+            empty.textContent = currentLang === 'ml' ? 'ജില്ല കണ്ടെത്തിയില്ല' : 'No district found';
+            listEl.appendChild(empty);
             return;
           }
           matches.forEach(function (d) {
             var btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'inline-dd-item' + (selectedDistrict === d ? ' selected' : '');
-            btn.textContent = d + (selectedDistrict === d ? ' ✓' : '');
+            btn.innerHTML = '<span>' + d + '</span>' + (selectedDistrict === d ? '<span>✓</span>' : '');
             btn.addEventListener('click', function () {
               selectedDistrict = d;
               selectedArea = '';
               document.getElementById('regDistrictInput').value = d;
               document.getElementById('regAreaInput').value = '';
               listEl.classList.remove('open');
-              renderInlineAreaList('');
+              renderAreaDropdown('');
+              document.getElementById('regAreaList').classList.add('open');
             });
             listEl.appendChild(btn);
           });
         }
 
-        function renderInlineAreaList(query) {
+        function renderAreaDropdown(query) {
           var listEl = document.getElementById('regAreaList');
           if (!listEl) return;
-          var dist = selectedDistrict || document.getElementById('regDistrictInput').value.trim();
-          var pool = (dist && KERALA_LOCATIONS[dist]) ? KERALA_LOCATIONS[dist] : [];
           var q = String(query || '').trim().toLowerCase();
+          var baseAreas = KERALA_LOCATIONS[selectedDistrict] || [];
+          var matches = baseAreas.filter(function (a) { return !q || a.toLowerCase().indexOf(q) !== -1; });
           listEl.innerHTML = '';
-          if (!pool.length) {
-            var emp = document.createElement('div');
-            emp.className = 'inline-dd-empty';
-            emp.textContent = currentLang === 'ml' ? 'ആദ്യം ഒരു ജില്ല തിരഞ്ഞെടുക്കുക' : 'Select a district first';
-            listEl.appendChild(emp);
-            return;
-          }
-          var matches = pool.filter(function (a) { return a.toLowerCase().indexOf(q) !== -1; });
-          if (!matches.length) {
-            var customMsg = document.createElement('div');
-            customMsg.className = 'inline-dd-empty';
-            customMsg.textContent = currentLang === 'ml' ? 'ലിസ്റ്റിൽ ഇല്ല — ടൈപ്പ് ചെയ്ത സ്ഥലം ഉപയോഗിക്കാം' : 'Not in list — you can keep your typed area';
-            listEl.appendChild(customMsg);
-            return;
-          }
+
+          var bar = document.createElement('div');
+          bar.className = 'inline-dd-toolbar';
+          bar.innerHTML = '<span>' + (selectedDistrict ? selectedDistrict : (currentLang === 'ml' ? 'ഏരിയ തിരഞ്ഞെടുക്കുക' : 'Select Area')) + '</span>';
+          var clrBtn = document.createElement('button');
+          clrBtn.type = 'button';
+          clrBtn.className = 'inline-dd-clear-btn';
+          clrBtn.textContent = currentLang === 'ml' ? 'മാറ്റുക / ക്ലിയർ' : 'Change / Clear';
+          clrBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            selectedArea = '';
+            document.getElementById('regAreaInput').value = '';
+            renderAreaDropdown('');
+            document.getElementById('regAreaInput').focus();
+          });
+          bar.appendChild(clrBtn);
+          listEl.appendChild(bar);
+
           matches.forEach(function (a) {
             var btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'inline-dd-item' + (selectedArea === a ? ' selected' : '');
-            btn.textContent = a + (selectedArea === a ? ' ✓' : '');
+            btn.innerHTML = '<span>' + a + '</span>' + (selectedArea === a ? '<span>✓</span>' : '');
             btn.addEventListener('click', function () {
               selectedArea = a;
               document.getElementById('regAreaInput').value = a;
@@ -3524,54 +3819,523 @@
             });
             listEl.appendChild(btn);
           });
+          if (q && matches.every(function (a) { return a.toLowerCase() !== q; })) {
+            var customBtn = document.createElement('button');
+            customBtn.type = 'button';
+            customBtn.className = 'inline-dd-item';
+            customBtn.style.color = '#0b5d3b';
+            customBtn.textContent = (currentLang === 'ml' ? '✓ ചേർക്കുക: "' : '✓ Use custom area: "') + query.trim() + '"';
+            customBtn.addEventListener('click', function () {
+              selectedArea = query.trim();
+              document.getElementById('regAreaInput').value = selectedArea;
+              listEl.classList.remove('open');
+            });
+            listEl.appendChild(customBtn);
+          }
+          if (!matches.length && !q) {
+            var empty = document.createElement('div');
+            empty.className = 'inline-dd-empty';
+            empty.textContent = currentLang === 'ml' ? 'ആദ്യം ജില്ല തിരഞ്ഞെടുക്കുക' : 'Select a district first';
+            listEl.appendChild(empty);
+          }
         }
 
+        function renderDashLocList(query) {
+          var listEl = document.getElementById('dashLocList');
+          if (!listEl) return;
+          var q = String(query || '').trim().toLowerCase();
+          var currentVal = (document.getElementById('locationSelect') || {}).value || '';
+          var items = [];
+
+          ALL_DISTRICTS.forEach(function (dist) {
+            if (!q || dist.toLowerCase().indexOf(q) !== -1) {
+              items.push({ label: dist, sub: currentLang === 'ml' ? 'ജില്ല' : 'District', value: dist + ', Kerala' });
+            }
+            var areas = KERALA_LOCATIONS[dist] || [];
+            areas.forEach(function (area) {
+              if (!q || area.toLowerCase().indexOf(q) !== -1 || dist.toLowerCase().indexOf(q) !== -1) {
+                items.push({ label: area, sub: dist, value: area + ', ' + dist });
+              }
+            });
+          });
+
+          listEl.innerHTML = '';
+          if (!items.length && !q) {
+            var empty = document.createElement('div');
+            empty.className = 'dash-loc-empty';
+            empty.textContent = currentLang === 'ml' ? 'സ്ഥലങ്ങൾ ലഭ്യമല്ല' : 'No locations available';
+            listEl.appendChild(empty);
+            return;
+          }
+
+          var capped = q ? items.slice(0, 60) : items.slice(0, 80);
+          capped.forEach(function (it) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'dash-loc-item' + (currentVal === it.value ? ' selected' : '');
+            btn.innerHTML =
+              '<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + it.label + '</span>' +
+              '<span class="dash-loc-item-sub">' + it.sub + '</span>';
+            btn.addEventListener('click', function () {
+              setDashboardLocationValue(it.value, it.label);
+              closeDashLocDropdown();
+            });
+            listEl.appendChild(btn);
+          });
+
+          if (q) {
+            var customBtn = document.createElement('button');
+            customBtn.type = 'button';
+            customBtn.className = 'dash-loc-custom-btn';
+            customBtn.textContent = (currentLang === 'ml' ? '✓ ഉപയോഗിക്കുക: "' : '✓ Use custom area: "') + String(query).trim() + '"';
+            customBtn.addEventListener('click', function () {
+              var typed = String(query).trim();
+              setDashboardLocationValue(typed + ', Kerala', typed);
+              closeDashLocDropdown();
+            });
+            listEl.appendChild(customBtn);
+          }
+        }
+
+        /* Resilient Multi-Source GPS Location Detector for Kerala */
+        function matchKeralaDistrictFromText(text) {
+          var low = String(text || '').toLowerCase();
+          for (var i = 0; i < ALL_DISTRICTS.length; i++) {
+            var d = ALL_DISTRICTS[i];
+            if (low.indexOf(d.toLowerCase()) !== -1) return d;
+          }
+          if (low.indexOf('trivandrum') !== -1 || low.indexOf('tvm') !== -1) return 'Thiruvananthapuram';
+          if (low.indexOf('cochin') !== -1 || low.indexOf('ernakulam') !== -1) return 'Ernakulam';
+          if (low.indexOf('calicut') !== -1 || low.indexOf('kozhikode') !== -1) return 'Kozhikode';
+          if (low.indexOf('palghat') !== -1 || low.indexOf('palakkad') !== -1) return 'Palakkad';
+          return null;
+        }
+
+        function matchNearestLocalPlace(rawArea, dist) {
+          var clean = String(rawArea || '').trim();
+          var low = clean.toLowerCase();
+          var list = (dist && KERALA_LOCATIONS[dist]) ? KERALA_LOCATIONS[dist] : [];
+          for (var i = 0; i < list.length; i++) {
+            var item = list[i].toLowerCase();
+            if (low && (item.indexOf(low) !== -1 || low.indexOf(item) !== -1)) {
+              return list[i];
+            }
+          }
+          for (var dIdx = 0; dIdx < ALL_DISTRICTS.length; dIdx++) {
+            var dName = ALL_DISTRICTS[dIdx];
+            var dAreas = KERALA_LOCATIONS[dName] || [];
+            for (var aIdx = 0; aIdx < dAreas.length; aIdx++) {
+              var aLow = dAreas[aIdx].toLowerCase();
+              if (low && (aLow.indexOf(low) !== -1 || low.indexOf(aLow) !== -1)) {
+                return dAreas[aIdx];
+              }
+            }
+          }
+          return clean || (dist || 'Palakkad');
+        }
+
+        function syncGpsSwitchVisual() {
+          var regSw = document.getElementById('btnRegGpsSwitch');
+          var dashSw = document.getElementById('btnDashGpsSwitch');
+          var dashLbl = document.getElementById('dashGpsSwitchLbl');
+          [regSw, dashSw].forEach(function (btn) {
+            if (!btn) return;
+            btn.classList.toggle('off', !gpsSignalEnabled);
+            btn.setAttribute('aria-pressed', gpsSignalEnabled ? 'true' : 'false');
+          });
+          if (dashLbl) {
+            dashLbl.textContent = gpsSignalEnabled
+              ? (currentLang === 'ml' ? 'ഓൺ' : 'ON')
+              : (currentLang === 'ml' ? 'ഓഫ്' : 'OFF');
+          }
+        }
+
+        function showManualSetSuggestion(dist, area) {
+          lastGpsCandidate = { district: dist, area: area };
+          var label = area + ', ' + dist;
+          var msg = (currentLang === 'ml' ? 'GPS ലൊക്കേഷൻ: ' : 'GPS detected: ') + label;
+          var btnText = currentLang === 'ml' ? 'സെറ്റ് ചെയ്യുക' : 'Set Location';
+
+          var regBar = document.getElementById('regManualSetBar');
+          var regTxt = document.getElementById('regManualSetText');
+          var regBtn = document.getElementById('btnRegManualSet');
+          if (regBar && regTxt && regBtn) {
+            regTxt.textContent = msg;
+            regBtn.textContent = btnText;
+            regBar.classList.add('show');
+          }
+
+          var dashBar = document.getElementById('dashManualSetBar');
+          var dashTxt = document.getElementById('dashManualSetText');
+          var dashBtn = document.getElementById('btnDashManualSet');
+          if (dashBar && dashTxt && dashBtn) {
+            dashTxt.textContent = msg;
+            dashBtn.textContent = btnText;
+            dashBar.classList.add('show');
+          }
+        }
+
+        function reverseGeocodeCoords(lat, lon) {
+          var nominatimUrl = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=' + encodeURIComponent(lat) + '&lon=' + encodeURIComponent(lon) + '&zoom=17&addressdetails=1';
+          var bdcUrl = 'https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + encodeURIComponent(lat) + '&longitude=' + encodeURIComponent(lon) + '&localityLanguage=en';
+
+          return fetch(nominatimUrl)
+            .then(function (r) {
+              if (!r.ok) throw new Error('nominatim');
+              return r.json();
+            })
+            .then(function (data) {
+              var addr = (data && data.address) || {};
+              var rawArea = addr.hamlet || addr.village || addr.neighbourhood || addr.suburb || addr.town || addr.city_district || addr.city || addr.county || '';
+              var combinedText = [addr.state_district, addr.county, addr.city, addr.town, addr.village, addr.suburb, data.display_name].filter(Boolean).join(' ');
+              var dist = matchKeralaDistrictFromText(combinedText) || 'Palakkad';
+              var matchedArea = matchNearestLocalPlace(rawArea, dist);
+              return { district: dist, area: matchedArea };
+            })
+            .catch(function () {
+              return fetch(bdcUrl)
+                .then(function (r) {
+                  if (!r.ok) throw new Error('bdc');
+                  return r.json();
+                })
+                .then(function (bdc) {
+                  var rawArea = bdc.locality || bdc.city || (bdc.localityInfo && bdc.localityInfo.administrative && bdc.localityInfo.administrative[3] && bdc.localityInfo.administrative[3].name) || '';
+                  var combinedText = [bdc.principalSubdivision, bdc.city, bdc.locality].filter(Boolean).join(' ');
+                  var dist = matchKeralaDistrictFromText(combinedText) || 'Palakkad';
+                  var matchedArea = matchNearestLocalPlace(rawArea, dist);
+                  return { district: dist, area: matchedArea };
+                });
+            });
+        }
+
+        function detectLiveGpsLocation(onSuccess, onStatus) {
+          if (!gpsSignalEnabled) {
+            if (lastGpsCandidate) {
+              showManualSetSuggestion(lastGpsCandidate.district, lastGpsCandidate.area);
+            }
+            if (onStatus) onStatus(currentLang === 'ml' ? 'GPS സ്വിച്ച് ഓഫ് ആണ്. സ്വിച്ച് ഓൺ ചെയ്യുക അല്ലെങ്കിൽ മാനുവലായി സെറ്റ് ചെയ്യുക.' : 'GPS switch is OFF. Turn switch ON or set location manually.');
+            return;
+          }
+          if (!navigator.geolocation) {
+            if (onStatus) onStatus(currentLang === 'ml' ? 'ഈ ഫോണിൽ GPS ലഭ്യമല്ല. സ്ഥലം ടൈപ്പ് ചെയ്ത് തിരഞ്ഞെടുക്കുക.' : 'GPS is not supported on this device. Search or type your location.');
+            return;
+          }
+          if (onStatus) onStatus(currentLang === 'ml' ? 'ലൊക്കേഷൻ കണ്ടെത്തുന്നു...' : 'Detecting your location...');
+
+          function handleGeoError(err) {
+            if (err && err.code === 1) {
+              if (onStatus) onStatus(currentLang === 'ml' ? 'GPS അനുമതി നൽകിയിട്ടില്ല. ലൊക്കേഷൻ ഓണാക്കുക അല്ലെങ്കിൽ മാനുവലായി സെറ്റ് ചെയ്യുക.' : 'Location permission denied. Enable GPS or set manually.');
+            } else {
+              navigator.geolocation.getCurrentPosition(
+                function (posLow) {
+                  reverseGeocodeCoords(posLow.coords.latitude, posLow.coords.longitude)
+                    .then(function (loc) {
+                      showManualSetSuggestion(loc.district, loc.area);
+                      if (onSuccess) onSuccess(loc.district, loc.area);
+                    })
+                    .catch(function () {
+                      if (onStatus) onStatus(currentLang === 'ml' ? 'ലൊക്കേഷൻ ലഭിച്ചില്ല. മാനുവലായി തിരഞ്ഞെടുക്കുക.' : 'Could not fetch place name. Set or pick manually.');
+                    });
+                },
+                function () {
+                  if (onStatus) onStatus(currentLang === 'ml' ? 'GPS സിഗ്നൽ ലഭ്യമല്ല. മാനുവലായി തിരഞ്ഞെടുക്കുക.' : 'GPS signal unavailable. Pick or set manually.');
+                },
+                { enableHighAccuracy: false, timeout: 10000, maximumAge: 120000 }
+              );
+            }
+          }
+
+          navigator.geolocation.getCurrentPosition(
+            function (pos) {
+              reverseGeocodeCoords(pos.coords.latitude, pos.coords.longitude)
+                .then(function (loc) {
+                  showManualSetSuggestion(loc.district, loc.area);
+                  if (onSuccess) onSuccess(loc.district, loc.area);
+                })
+                .catch(function () {
+                  if (onStatus) onStatus(currentLang === 'ml' ? 'സ്ഥലപ്പേര് ലഭിച്ചില്ല. മാനുവലായി തിരഞ്ഞെടുക്കുക.' : 'Place lookup failed. Pick or set manually.');
+                });
+            },
+            handleGeoError,
+            { enableHighAccuracy: true, timeout: 9000, maximumAge: 30000 }
+          );
+        }
+
+        /* Wire inline dropdowns & GPS */
+        var regDistInput = document.getElementById('regDistrictInput');
+        var regAreaInput = document.getElementById('regAreaInput');
+        regDistInput.value = '';
+        regAreaInput.value = '';
+
+        function openDistrictPickerFresh() {
+          document.getElementById('regAreaList').classList.remove('open');
+          renderDistrictDropdown('');
+          document.getElementById('regDistrictList').classList.add('open');
+        }
+
+        function openAreaPickerFresh() {
+          document.getElementById('regDistrictList').classList.remove('open');
+          renderAreaDropdown('');
+          document.getElementById('regAreaList').classList.add('open');
+        }
+
+        regDistInput.addEventListener('focus', openDistrictPickerFresh);
+        regDistInput.addEventListener('click', openDistrictPickerFresh);
+        regDistInput.addEventListener('input', function () {
+          renderDistrictDropdown(regDistInput.value);
+          document.getElementById('regDistrictList').classList.add('open');
+        });
+        document.getElementById('btnToggleDistrictDd').addEventListener('click', function (e) {
+          e.stopPropagation();
+          var list = document.getElementById('regDistrictList');
+          var willOpen = !list.classList.contains('open');
+          closeInlineDropdowns();
+          if (willOpen) { renderDistrictDropdown(''); list.classList.add('open'); }
+        });
+
+        regAreaInput.addEventListener('focus', openAreaPickerFresh);
+        regAreaInput.addEventListener('click', openAreaPickerFresh);
+        regAreaInput.addEventListener('input', function () {
+          selectedArea = regAreaInput.value.trim();
+          renderAreaDropdown(regAreaInput.value);
+          document.getElementById('regAreaList').classList.add('open');
+        });
+        document.getElementById('btnToggleAreaDd').addEventListener('click', function (e) {
+          e.stopPropagation();
+          var list = document.getElementById('regAreaList');
+          var willOpen = !list.classList.contains('open');
+          closeInlineDropdowns();
+          if (willOpen) { renderAreaDropdown(''); list.classList.add('open'); }
+        });
+
+        ['btnRegGpsSwitch', 'btnDashGpsSwitch'].forEach(function (swId) {
+          var swBtn = document.getElementById(swId);
+          if (!swBtn) return;
+          swBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            gpsSignalEnabled = !gpsSignalEnabled;
+            syncGpsSwitchVisual();
+            if (gpsSignalEnabled) {
+              detectLiveGpsLocation(function (dist, area) {
+                selectedDistrict = dist;
+                selectedArea = area;
+                document.getElementById('regDistrictInput').value = dist;
+                document.getElementById('regAreaInput').value = area;
+                setDashboardLocationValue(area + ', ' + dist, area);
+              });
+            }
+          });
+        });
+
+        var btnRegManualSet = document.getElementById('btnRegManualSet');
+        if (btnRegManualSet) {
+          btnRegManualSet.addEventListener('click', function () {
+            var typedDist = (document.getElementById('regDistrictInput').value || '').trim();
+            var typedArea = (document.getElementById('regAreaInput').value || '').trim();
+            var dist = typedDist || (lastGpsCandidate && lastGpsCandidate.district) || selectedDistrict || 'Palakkad';
+            var area = typedArea || (lastGpsCandidate && lastGpsCandidate.area) || selectedArea || dist;
+            selectedDistrict = dist;
+            selectedArea = area;
+            document.getElementById('regDistrictInput').value = dist;
+            document.getElementById('regAreaInput').value = area;
+            setDashboardLocationValue(area + ', ' + dist, area);
+            showAuthBanner('custRegErrorBanner', '');
+          });
+        }
+
+        var btnDashManualSet = document.getElementById('btnDashManualSet');
+        if (btnDashManualSet) {
+          btnDashManualSet.addEventListener('click', function () {
+            var q = (document.getElementById('dashLocSearchInput').value || '').trim();
+            var dist = (lastGpsCandidate && lastGpsCandidate.district) || 'Palakkad';
+            var area = q || (lastGpsCandidate && lastGpsCandidate.area) || dist;
+            setDashboardLocationValue(area + ', ' + dist, area);
+            closeDashLocDropdown();
+          });
+        }
+
+        var btnDashDirectSet = document.getElementById('btnDashDirectSet');
+        if (btnDashDirectSet) {
+          btnDashDirectSet.addEventListener('click', function () {
+            var q = (document.getElementById('dashLocSearchInput').value || '').trim();
+            var currentVal = (document.getElementById('locationSelect') || {}).value || 'Palakkad, Kerala';
+            if (q) {
+              var matchedDist = matchKeralaDistrictFromText(q);
+              if (matchedDist) setDashboardLocationValue(q + ', ' + matchedDist, q);
+              else setDashboardLocationValue(q + ', Kerala', q);
+            } else {
+              setDashboardLocationValue(currentVal, currentVal.split(',')[0].trim());
+            }
+            closeDashLocDropdown();
+          });
+        }
+
+        var btnDashLocClear = document.getElementById('btnDashLocClear');
+        if (btnDashLocClear) {
+          btnDashLocClear.addEventListener('click', function () {
+            var inp = document.getElementById('dashLocSearchInput');
+            if (inp) { inp.value = ''; inp.focus(); }
+            renderDashLocList('');
+          });
+        }
+
+        document.addEventListener('click', function (e) {
+          if (!e.target.closest || (!e.target.closest('#regDistrictWrap') && !e.target.closest('#regAreaWrap'))) {
+            closeInlineDropdowns();
+          }
+          if (!e.target.closest || (!e.target.closest('#dashLocDropdownPanel') && !e.target.closest('#dashLocPill'))) {
+            closeDashLocDropdown();
+          }
+        });
+
+        var btnRegUseGps = document.getElementById('btnRegUseGps');
+        if (btnRegUseGps) {
+          btnRegUseGps.addEventListener('click', function () {
+            showAuthBanner('custRegErrorBanner', '');
+            detectLiveGpsLocation(
+              function (dist, area) {
+                selectedDistrict = dist;
+                selectedArea = area;
+                document.getElementById('regDistrictInput').value = dist;
+                document.getElementById('regAreaInput').value = area;
+                btnRegUseGps.textContent = '📡 GPS';
+              },
+              function (msg) {
+                if (msg && msg.indexOf('Detecting') === -1 && msg.indexOf('കണ്ടെത്തുന്നു') === -1) {
+                  showAuthBanner('custRegErrorBanner', msg);
+                  btnRegUseGps.textContent = '📡 GPS';
+                } else {
+                  btnRegUseGps.textContent = '...';
+                }
+              }
+            );
+          });
+        }
+
+        var dashLocPillBtn = document.getElementById('dashLocPill');
+        var dashLocSearchInput = document.getElementById('dashLocSearchInput');
+        var btnDashUseGps = document.getElementById('btnDashUseGps');
+
+        if (dashLocPillBtn) {
+          dashLocPillBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var dd = document.getElementById('dashLocDropdownPanel');
+            var willOpen = !dd.classList.contains('open');
+            if (willOpen) {
+              dd.classList.add('open');
+              dashLocPillBtn.setAttribute('aria-expanded', 'true');
+              if (dashLocSearchInput) {
+                dashLocSearchInput.value = '';
+                renderDashLocList('');
+                setTimeout(function () { dashLocSearchInput.focus(); }, 60);
+              }
+            } else {
+              closeDashLocDropdown();
+            }
+          });
+        }
+
+        if (dashLocSearchInput) {
+          dashLocSearchInput.addEventListener('input', function () {
+            renderDashLocList(dashLocSearchInput.value);
+          });
+        }
+
+        if (btnDashUseGps) {
+          btnDashUseGps.addEventListener('click', function () {
+            var lbl = document.getElementById('dashGpsBtnText');
+            detectLiveGpsLocation(
+              function (dist, area) {
+                setDashboardLocationValue(area + ', ' + dist, area);
+                if (lbl) lbl.textContent = UI_COPY[currentLang].dashGpsBtn;
+                closeDashLocDropdown();
+              },
+              function (msg) {
+                if (lbl) lbl.textContent = msg;
+                if (msg && msg.indexOf('Detecting') === -1 && msg.indexOf('കണ്ടെത്തുന്നു') === -1) {
+                  setTimeout(function () {
+                    if (lbl) lbl.textContent = UI_COPY[currentLang].dashGpsBtn;
+                  }, 2800);
+                }
+              }
+            );
+          });
+        }
+
+        enforceNumericOnly(document.getElementById('regMobile'), 10);
+        enforceNumericOnly(document.getElementById('regPin'), 6);
+        enforceNumericOnly(document.getElementById('regConfirmPin'), 6);
+        enforceNumericOnly(document.getElementById('loginMobile'), 10);
+        enforceNumericOnly(document.getElementById('loginPin'), 6);
+        enforceNumericOnly(document.getElementById('workerAuthPhone'), 10);
+
+        /* ===================================================================
+           AUTH CARD SWITCHING (Strict Customer vs Worker Separation)
+           =================================================================== */
+        function showAuthCard(which) {
+          document.getElementById('customerRegisterCard').style.display = which === 'cust-reg' ? 'block' : 'none';
+          document.getElementById('customerLoginCard').style.display = which === 'cust-login' ? 'block' : 'none';
+          document.getElementById('workerAuthCard').style.display = which === 'worker' ? 'block' : 'none';
+          showAuthBanner('custRegErrorBanner', '');
+          showAuthBanner('custLoginErrorBanner', '');
+          if (which !== 'cust-login') showAuthBanner('custLoginSuccessBanner', '');
+          closeInlineDropdowns();
+          var sc = document.querySelector('.auth-gate-scroll');
+          if (sc) sc.scrollTop = 0;
+        }
+
+        document.getElementById('btnSwitchToCustLogin').addEventListener('click', function () {
+          showAuthCard('cust-login');
+        });
+        document.getElementById('btnSwitchToCustReg').addEventListener('click', function () {
+          showAuthCard('cust-reg');
+        });
+
+        /* ===================================================================
+           VIEW & TAB NAVIGATION
+           =================================================================== */
+        function currentHistoryKey() {
+          return currentView === 'dashboard' ? 'dashboard:' + currentTab : currentView;
+        }
+        function recordHistoryStep() {
+          var key = currentHistoryKey();
+          if (navHistory[navHistory.length - 1] !== key) navHistory.push(key);
+        }
+        function switchView(v, skipRecord) {
+          currentView = v;
+          Object.keys(views).forEach(function (k) {
+            if (views[k]) views[k].classList.toggle('active-view', k === v);
+          });
+          closeDashLocDropdown();
+          if (!skipRecord) recordHistoryStep();
+        }
+        function setLandingCtaActive(target) {
+          var findActive = target !== 'join';
+          var btnFind = document.getElementById('btnFind');
+          var btnJoin = document.getElementById('btnJoin');
+          if (btnFind) { btnFind.classList.remove('is-active', 'is-outlined'); btnFind.classList.add(findActive ? 'is-active' : 'is-outlined'); }
+          if (btnJoin) { btnJoin.classList.remove('is-active', 'is-outlined'); btnJoin.classList.add(!findActive ? 'is-active' : 'is-outlined'); }
+        }
         function renderCustomerProfileDetails() {
           var t = UI_COPY[currentLang];
-          var nameVal = (customerSession && customerSession.name) ? customerSession.name : t.defaultCustomerName;
-          var areaVal = (customerSession && customerSession.district) ? customerSession.district : t.defaultCustomerArea;
-          setText('custProfileName', nameVal);
-          setText('custProfileArea', areaVal);
+          setText('custProfileName', (customerSession && customerSession.name) ? customerSession.name : t.defaultCustomerName);
+          setText('custProfileArea', (customerSession && customerSession.district) ? customerSession.district : t.defaultCustomerArea);
           setText('custVerifiedBadgeText', t.verifiedCustomerBadge);
-
           var box = document.getElementById('custAvatarBox');
           var img = document.getElementById('custAvatarImg');
           if (box && img) {
-            if (customerPhotoDataUrl) {
-              img.src = customerPhotoDataUrl;
-              box.classList.add('has-photo');
-            } else {
-              img.removeAttribute('src');
-              box.classList.remove('has-photo');
-            }
+            if (customerPhotoDataUrl) { img.src = customerPhotoDataUrl; box.classList.add('has-photo'); }
+            else { img.removeAttribute('src'); box.classList.remove('has-photo'); }
           }
         }
-
         function applyDashboardNavVisibility() {
           var shouldHidePortal = Boolean(hideWorkerPortalTab || isCustomerRegistration);
-          var portalBtn = document.getElementById('navBtnPortal') || document.querySelector('.dash-nav-btn[data-tab="portal"]');
+          var portalBtn = document.getElementById('navBtnPortal');
           var bottomNav = document.getElementById('dashBottomNav');
-          if (portalBtn) {
-            portalBtn.classList.toggle('hidden-for-customer', shouldHidePortal);
-          }
-          if (bottomNav) {
-            bottomNav.classList.toggle('customer-three-tabs', shouldHidePortal);
-          }
-          if (shouldHidePortal && currentTab === 'portal') {
-            selectDashboardTab('find', true);
-          }
+          if (portalBtn) portalBtn.classList.toggle('hidden-for-customer', shouldHidePortal);
+          if (bottomNav) bottomNav.classList.toggle('customer-three-tabs', shouldHidePortal);
+          if (shouldHidePortal && currentTab === 'portal') selectDashboardTab('find', true);
         }
-
-        function openAuthGate(mode) {
-          setAuthMode(mode);
-          if (mode !== 'worker' && customerSession) {
-            switchCustomerAuthCard('login', { prefillMobile: customerSession.phone || '' });
-          } else if (mode !== 'worker') {
-            switchCustomerAuthCard('register');
-          }
-          switchView('auth');
-        }
-
         function openDashboardTab(tab) {
           var shouldHidePortal = Boolean(hideWorkerPortalTab || isCustomerRegistration);
           var targetTab = (shouldHidePortal && tab === 'portal') ? 'find' : tab;
@@ -3581,206 +4345,123 @@
           recordHistoryStep();
         }
 
-        var btnFindEl = document.getElementById('btnFind');
-        var btnJoinEl = document.getElementById('btnJoin');
-
-        function handleLandingFindSelect() {
+        document.getElementById('btnFind').addEventListener('click', function () {
           setLandingCtaActive('find');
           isCustomerRegistration = true;
-          openAuthGate('customer');
-        }
-
-        function handleLandingJoinSelect() {
+          showAuthCard('cust-reg');
+          switchView('auth');
+        });
+        document.getElementById('btnJoin').addEventListener('click', function () {
           setLandingCtaActive('join');
           isCustomerRegistration = false;
-          openAuthGate('worker');
-        }
-
-        if (btnFindEl) {
-          btnFindEl.addEventListener('pointerdown', function () { setLandingCtaActive('find'); }, { passive: true });
-          btnFindEl.addEventListener('touchstart', function () { setLandingCtaActive('find'); }, { passive: true });
-          btnFindEl.addEventListener('mousedown', function () { setLandingCtaActive('find'); });
-          btnFindEl.addEventListener('click', handleLandingFindSelect);
-        }
-
-        if (btnJoinEl) {
-          btnJoinEl.addEventListener('pointerdown', function () { setLandingCtaActive('join'); }, { passive: true });
-          btnJoinEl.addEventListener('touchstart', function () { setLandingCtaActive('join'); }, { passive: true });
-          btnJoinEl.addEventListener('mousedown', function () { setLandingCtaActive('join'); });
-          btnJoinEl.addEventListener('click', handleLandingJoinSelect);
-        }
-
+          showAuthCard('worker');
+          switchView('auth');
+        });
         document.getElementById('btnAuthBackToLanding').addEventListener('click', function () {
-          closeInlineDropdowns();
           switchView('landing');
         });
 
-        ['regMobile', 'loginMobile', 'workerAuthPhone'].forEach(function (id) {
-          var el = document.getElementById(id);
-          if (el) el.addEventListener('input', function () { sanitizeDigits(el, 10); });
-        });
-        ['regPin', 'regConfirmPin', 'loginPin'].forEach(function (id) {
-          var el = document.getElementById(id);
-          if (el) el.addEventListener('input', function () { sanitizeDigits(el, 6); });
+        /* ===================================================================
+           SAHAARAMGO REGISTRATION MODAL -> CONTINUE TO LOGIN
+           =================================================================== */
+        var regSuccessBackdrop = document.getElementById('regSuccessModalBackdrop');
+        function openRegSuccessModal() {
+          if (regSuccessBackdrop) regSuccessBackdrop.classList.add('open');
+        }
+        function closeRegSuccessModal() {
+          if (regSuccessBackdrop) regSuccessBackdrop.classList.remove('open');
+        }
+
+        document.getElementById('btnContinueToLogin').addEventListener('click', function () {
+          closeRegSuccessModal();
+          showAuthCard('cust-login');
+          document.getElementById('loginMobile').value = pendingRegisteredMobile;
+          document.getElementById('loginPin').value = '';
+          showAuthBanner(
+            'custLoginSuccessBanner',
+            currentLang === 'ml'
+              ? 'രജിസ്ട്രേഷൻ പൂർത്തിയായി! നിങ്ങളുടെ മൊബൈൽ നമ്പറും പിന്നും നൽകി ലോഗിൻ ചെയ്യുക.'
+              : 'Account ready! Enter your PIN to sign in.'
+          );
+          setTimeout(function () {
+            document.getElementById('loginPin').focus();
+          }, 80);
         });
 
-        document.getElementById('btnSwitchToCustLogin').addEventListener('click', function () {
-          switchCustomerAuthCard('login');
-        });
-        document.getElementById('btnSwitchToCustReg').addEventListener('click', function () {
-          switchCustomerAuthCard('register');
-        });
-
-        var regDistInput = document.getElementById('regDistrictInput');
-        var regAreaInput = document.getElementById('regAreaInput');
-
-        regDistInput.addEventListener('focus', function () {
-          document.getElementById('regAreaList').classList.remove('open');
-          renderInlineDistrictList(regDistInput.value);
-          document.getElementById('regDistrictList').classList.add('open');
-        });
-        regDistInput.addEventListener('input', function () {
-          selectedDistrict = '';
-          renderInlineDistrictList(regDistInput.value);
-          document.getElementById('regDistrictList').classList.add('open');
-        });
-        document.getElementById('btnToggleDistrictDd').addEventListener('click', function () {
-          var dl = document.getElementById('regDistrictList');
-          if (dl.classList.contains('open')) {
-            dl.classList.remove('open');
-          } else {
-            document.getElementById('regAreaList').classList.remove('open');
-            renderInlineDistrictList(regDistInput.value);
-            dl.classList.add('open');
-          }
-        });
-
-        regAreaInput.addEventListener('focus', function () {
-          document.getElementById('regDistrictList').classList.remove('open');
-          renderInlineAreaList(regAreaInput.value);
-          document.getElementById('regAreaList').classList.add('open');
-        });
-        regAreaInput.addEventListener('input', function () {
-          selectedArea = regAreaInput.value.trim();
-          renderInlineAreaList(regAreaInput.value);
-          document.getElementById('regAreaList').classList.add('open');
-        });
-        document.getElementById('btnToggleAreaDd').addEventListener('click', function () {
-          var al = document.getElementById('regAreaList');
-          if (al.classList.contains('open')) {
-            al.classList.remove('open');
-          } else {
-            document.getElementById('regDistrictList').classList.remove('open');
-            renderInlineAreaList(regAreaInput.value);
-            al.classList.add('open');
-          }
-        });
-
-        document.addEventListener('click', function (e) {
-          if (!e.target.closest || (!e.target.closest('#regDistrictWrap') && !e.target.closest('#regAreaWrap'))) {
-            closeInlineDropdowns();
-          }
-        });
-
+        /* Customer Registration Submit -> Open SahaayamGo Registration Modal */
         document.getElementById('customerRegisterForm').addEventListener('submit', function (e) {
           e.preventDefault();
-          showAuthBanner('custRegErrorBanner', '');
-          var fullName = document.getElementById('regFullName').value.trim();
-          var mobile = document.getElementById('regMobile').value.replace(/\D/g, '');
-          var district = document.getElementById('regDistrictInput').value.trim();
-          var area = document.getElementById('regAreaInput').value.trim();
-          var pin = document.getElementById('regPin').value.replace(/\D/g, '');
-          var confirmPin = document.getElementById('regConfirmPin').value.replace(/\D/g, '');
+          var nameVal = document.getElementById('regFullName').value.trim();
+          var mobileVal = document.getElementById('regMobile').value.trim();
+          var distVal = document.getElementById('regDistrictInput').value.trim() || selectedDistrict;
+          var areaVal = document.getElementById('regAreaInput').value.trim() || selectedArea;
+          var pinVal = document.getElementById('regPin').value.trim();
+          var confirmVal = document.getElementById('regConfirmPin').value.trim();
 
-          if (!fullName || fullName.length < 2) {
-            return showAuthBanner('custRegErrorBanner', currentLang === 'ml' ? 'ദയവായി നിങ്ങളുടെ പൂർണ്ണ നാമം നൽകുക.' : 'Please enter your full name.');
-          }
-          if (mobile.length !== 10) {
-            return showAuthBanner('custRegErrorBanner', currentLang === 'ml' ? 'ദയവായി ശരിയായ 10 അക്ക മൊബൈൽ നമ്പർ നൽകുക.' : 'Please enter a valid 10-digit mobile number.');
-          }
-          if (!district || ALL_DISTRICTS.indexOf(district) === -1) {
-            return showAuthBanner('custRegErrorBanner', currentLang === 'ml' ? 'ദയവായി ലിസ്റ്റിൽ നിന്ന് ഒരു ജില്ല തിരഞ്ഞെടുക്കുക.' : 'Please select a valid district from the list.');
-          }
-          if (!area) {
-            return showAuthBanner('custRegErrorBanner', currentLang === 'ml' ? 'ദയവായി നിങ്ങളുടെ സ്ഥലം / ടൗൺ / വില്ലേജ് നൽകുക.' : 'Please select or enter your area / town / village.');
-          }
-          if (pin.length < 4 || pin.length > 6) {
-            return showAuthBanner('custRegErrorBanner', currentLang === 'ml' ? 'PIN 4 മുതൽ 6 അക്കങ്ങൾക്കിടയിലായിരിക്കണം.' : 'PIN must be 4 to 6 digits.');
-          }
-          if (pin !== confirmPin) {
-            return showAuthBanner('custRegErrorBanner', currentLang === 'ml' ? 'PIN-ഉം Confirm PIN-ഉം ഒരേപോലെയല്ല.' : 'PIN and Confirm PIN do not match.');
-          }
+          if (!nameVal) { showAuthBanner('custRegErrorBanner', currentLang === 'ml' ? 'ദയവായി നിങ്ങളുടെ പേര് നൽകുക.' : 'Please enter your full name.'); return; }
+          if (!/^\d{10}$/.test(mobileVal)) { showAuthBanner('custRegErrorBanner', currentLang === 'ml' ? 'കൃത്യമായ 10 അക്ക മൊബൈൽ നമ്പർ നൽകുക.' : 'Please enter a valid 10-digit mobile number.'); return; }
+          if (!distVal || !areaVal) { showAuthBanner('custRegErrorBanner', currentLang === 'ml' ? 'ജില്ലയും ഏരിയയും തിരഞ്ഞെടുക്കുക.' : 'Please select your District and Area / Town.'); return; }
+          if (!/^\d{4,6}$/.test(pinVal)) { showAuthBanner('custRegErrorBanner', currentLang === 'ml' ? '4 മുതൽ 6 അക്കങ്ങളുള്ള പിൻ നൽകുക.' : 'PIN must be 4 to 6 digits.'); return; }
+          if (pinVal !== confirmVal) { showAuthBanner('custRegErrorBanner', currentLang === 'ml' ? 'രണ്ട് പിന്നുകളും പൊരുത്തപ്പെടുന്നില്ല.' : 'PIN and Confirm PIN do not match.'); return; }
 
-          var db = loadCustomersDb();
-          if (db[mobile]) {
-            return showAuthBanner('custRegErrorBanner', currentLang === 'ml' ? 'ഈ മൊബൈൽ നമ്പർ ഇതിനകം രജിസ്റ്റർ ചെയ്തതാണ്. ദയവായി ലോഗിൻ ചെയ്യുക.' : 'This mobile number is already registered. Please login instead.');
-          }
-
-          hashPinBackground(pin).then(function (pinHash) {
-            db[mobile] = {
-              name: fullName,
-              phone: mobile,
-              district: area + ', ' + district,
-              districtOnly: district,
-              areaOnly: area,
-              pinHash: pinHash
-            };
-            saveCustomersDb(db);
-            document.getElementById('customerRegisterForm').reset();
-            selectedDistrict = '';
-            selectedArea = '';
-            pendingRegisteredMobile = mobile;
+          hashPin(pinVal).then(function (hashed) {
+            var users = loadRegisteredUsers();
+            users = users.filter(function (u) { return u.phone !== mobileVal; });
+            users.push({
+              name: nameVal,
+              phone: mobileVal,
+              district: areaVal + ', ' + distVal,
+              districtOnly: distVal,
+              areaOnly: areaVal,
+              pinHash: hashed
+            });
+            saveRegisteredUsers(users);
+            pendingRegisteredMobile = mobileVal;
+            showAuthBanner('custRegErrorBanner', '');
             openRegSuccessModal();
           });
         });
 
+        /* Customer Login Submit */
         document.getElementById('customerLoginForm').addEventListener('submit', function (e) {
           e.preventDefault();
-          showAuthBanner('custLoginErrorBanner', '');
-          var mobile = document.getElementById('loginMobile').value.replace(/\D/g, '');
-          var pin = document.getElementById('loginPin').value.replace(/\D/g, '');
+          var mobileVal = document.getElementById('loginMobile').value.trim();
+          var pinVal = document.getElementById('loginPin').value.trim();
 
-          if (mobile.length !== 10) {
-            return showAuthBanner('custLoginErrorBanner', currentLang === 'ml' ? 'ദയവായി 10 അക്ക മൊബൈൽ നമ്പർ നൽകുക.' : 'Please enter your 10-digit mobile number.');
-          }
-          if (pin.length < 4 || pin.length > 6) {
-            return showAuthBanner('custLoginErrorBanner', currentLang === 'ml' ? 'ദയവായി 4–6 അക്ക PIN നൽകുക.' : 'Please enter your 4–6 digit PIN.');
-          }
+          if (!/^\d{10}$/.test(mobileVal)) { showAuthBanner('custLoginErrorBanner', currentLang === 'ml' ? 'കൃത്യമായ 10 അക്ക മൊബൈൽ നമ്പർ നൽകുക.' : 'Please enter a valid 10-digit mobile number.'); return; }
+          if (!/^\d{4,6}$/.test(pinVal)) { showAuthBanner('custLoginErrorBanner', currentLang === 'ml' ? 'കൃത്യമായ 4–6 അക്ക പിൻ നൽകുക.' : 'Please enter your 4–6 digit PIN.'); return; }
 
-          var db = loadCustomersDb();
-          var user = db[mobile];
+          var users = loadRegisteredUsers();
+          var user = users.find(function (u) { return u.phone === mobileVal; });
           if (!user) {
-            return showAuthBanner('custLoginErrorBanner', currentLang === 'ml' ? 'ഈ നമ്പർ രജിസ്റ്റർ ചെയ്തിട്ടില്ല. ആദ്യം അക്കൗണ്ട് തുടങ്ങുക.' : 'Mobile number not found. Please create an account first.');
+            showAuthBanner('custLoginErrorBanner', currentLang === 'ml' ? 'ഈ നമ്പറിൽ അക്കൗണ്ട് കണ്ടെത്തിയില്ല. ദയവായി ആദ്യം രജിസ്റ്റർ ചെയ്യുക.' : 'No account found with this number. Please register first.');
+            return;
           }
 
-          hashPinBackground(pin).then(function (enteredHash) {
-            if (enteredHash !== user.pinHash) {
-              return showAuthBanner('custLoginErrorBanner', currentLang === 'ml' ? 'തെറ്റായ PIN. വീണ്ടും ശ്രമിക്കുക.' : 'Incorrect PIN. Please try again.');
+          hashPin(pinVal).then(function (hashed) {
+            if (hashed !== user.pinHash) {
+              showAuthBanner('custLoginErrorBanner', currentLang === 'ml' ? 'നൽകിയ പിൻ തെറ്റാണ്. വീണ്ടും ശ്രമിക്കുക.' : 'Incorrect PIN. Please try again.');
+              return;
             }
             isCustomerRegistration = true;
             hideWorkerPortalTab = true;
-            customerSession = {
-              name: user.name,
-              phone: user.phone,
-              district: user.district
-            };
+            customerSession = { name: user.name, phone: user.phone, district: user.district };
             saveStoredCustomer(customerSession);
-            var locSelect = document.getElementById('locationSelect');
-            if (locSelect && user.districtOnly) locSelect.value = user.districtOnly + ', Kerala';
+            setDashboardLocationValue(user.areaOnly ? (user.areaOnly + ', ' + user.districtOnly) : (user.districtOnly + ', Kerala'), user.areaOnly || user.districtOnly);
             renderCustomerProfileDetails();
             applyDashboardNavVisibility();
             openDashboardTab('find');
           });
         });
 
+        /* Worker Auth Submit */
         document.getElementById('workerAuthForm').addEventListener('submit', function (e) {
           e.preventDefault();
           var nameVal = document.getElementById('workerAuthName').value.trim();
           var distVal = document.getElementById('workerAuthDistrict').value;
           isCustomerRegistration = false;
           hideWorkerPortalTab = false;
-          var locSelect = document.getElementById('locationSelect');
-          if (locSelect && distVal) locSelect.value = distVal;
+          if (distVal) setDashboardLocationValue(distVal, distVal.split(',')[0].trim());
           if (nameVal) document.getElementById('portalNameInput').value = nameVal;
           applyDashboardNavVisibility();
           openDashboardTab('portal');
@@ -3788,9 +4469,7 @@
 
         function selectDashboardTab(tab, skipRecord) {
           var shouldHidePortal = Boolean(hideWorkerPortalTab || isCustomerRegistration);
-          if (shouldHidePortal && tab === 'portal') {
-            tab = 'find';
-          }
+          if (shouldHidePortal && tab === 'portal') tab = 'find';
           currentTab = tab;
           document.querySelectorAll('.dash-nav-btn').forEach(function (b) {
             b.classList.toggle('active', b.getAttribute('data-tab') === tab);
@@ -3800,45 +4479,69 @@
           });
           var scrollArea = document.getElementById('dashScrollArea');
           if (scrollArea) scrollArea.scrollTop = 0;
-          if (tab === 'profile') {
-            renderCustomerProfileDetails();
-          }
+          closeDashLocDropdown();
+          if (tab === 'profile') renderCustomerProfileDetails();
           if (!skipRecord) recordHistoryStep();
         }
 
         document.querySelectorAll('.dash-nav-btn').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            selectDashboardTab(btn.getAttribute('data-tab'));
-          });
+          btn.addEventListener('click', function () { selectDashboardTab(btn.getAttribute('data-tab')); });
         });
 
         /* ===================================================================
-           EXIT MODAL, REG SUCCESS MODAL & BOTTOM-SHEET FEEDBACK MODAL
+           EXIT MODAL & BOTTOM-SHEET FEEDBACK MODAL
            =================================================================== */
         var exitBackdrop = document.getElementById('exitModalBackdrop');
-        var regSuccessBackdrop = document.getElementById('regSuccessModalBackdrop');
         var sheetBackdrop = document.getElementById('sheetModalBackdrop');
         var sheetConfirmBtn = document.getElementById('btnSheetConfirmAction');
-        var pendingRegisteredMobile = '';
 
         function openExitModal() { exitBackdrop.classList.add('open'); }
         function closeExitModal() { exitBackdrop.classList.remove('open'); }
-        function openRegSuccessModal() {
-          if (regSuccessBackdrop) regSuccessBackdrop.classList.add('open');
-        }
-        function closeRegSuccessModal() {
-          if (regSuccessBackdrop) regSuccessBackdrop.classList.remove('open');
-        }
         function closeSheet() { pendingSheetCat = null; sheetBackdrop.classList.remove('open'); }
 
-        var btnContinueToLoginEl = document.getElementById('btnContinueToLogin');
-        if (btnContinueToLoginEl) {
-          btnContinueToLoginEl.addEventListener('click', function () {
-            closeRegSuccessModal();
-            switchCustomerAuthCard('login', {
-              prefillMobile: pendingRegisteredMobile,
-              focusPin: true
-            });
+        function openSheet(title, body, catObj) {
+          pendingSheetCat = catObj || null;
+          document.getElementById('sheetModalTitle').textContent = title;
+          document.getElementById('sheetModalBody').textContent = body;
+          sheetConfirmBtn.style.display = pendingSheetCat ? 'inline-block' : 'none';
+          sheetConfirmBtn.textContent = currentLang === 'ml' ? 'റിക്വസ്റ്റ് അയക്കുക' : 'Send Request';
+          sheetBackdrop.classList.add('open');
+        }
+
+        document.getElementById('btnExitNo').addEventListener('click', closeExitModal);
+        document.getElementById('btnExitYes').addEventListener('click', function () {
+          closeExitModal();
+          navHistory = ['landing'];
+          setLandingCtaActive('find');
+          switchView('landing', true);
+          try { window.close(); } catch (e) {}
+        });
+        exitBackdrop.addEventListener('click', function (e) { if (e.target === exitBackdrop) closeExitModal(); });
+
+        function applyHistoryEntry(entry) {
+          if (!entry) return;
+          if (entry.indexOf('dashboard:') === 0) {
+            var tName = entry.slice('dashboard:'.length);
+            switchView('dashboard', true);
+            selectDashboardTab(tName, true);
+            applyDashboardNavVisibility();
+          } else if (entry === 'auth') {
+            switchView('auth', true);
+          } else {
+            switchView('landing', true);
+          }
+        }
+
+        if (window.history && window.history.pushState) {
+          window.history.pushState({ sgExitGuard: true }, '', window.location.href);
+          window.addEventListener('popstate', function () {
+            window.history.pushState({ sgExitGuard: true }, '', window.location.href);
+            if (regSuccessBackdrop && regSuccessBackdrop.classList.contains('open')) { closeRegSuccessModal(); return; }
+            if (sheetBackdrop.classList.contains('open')) { closeSheet(); return; }
+            if (exitBackdrop.classList.contains('open')) { closeExitModal(); return; }
+            if (navHistory.length > 1) { navHistory.pop(); applyHistoryEntry(navHistory[navHistory.length - 1]); return; }
+            if (currentView === 'dashboard' && currentTab === 'find') { openExitModal(); return; }
+            if (currentView !== 'landing') { navHistory = ['landing']; switchView('landing', true); }
           });
         }
 
@@ -3851,13 +4554,15 @@
             var loc = document.getElementById('locationSelect').value;
             openSheet(
               currentLang === 'ml' ? 'റിക്വസ്റ്റ് അയച്ചു' : 'Request Sent',
-              (currentLang === 'ml' ? chosen.ml + ' — ' + loc + '-ലെ അടുത്തുള്ള വർക്കർമാർക്ക് റിക്വസ്റ്റ് അയച്ചു.' : chosen.en + ' — Direct request sent to nearby verified workers in ' + loc + '.')
+              currentLang === 'ml'
+                ? chosen.ml + ' — ' + loc + '-ലെ അടുത്തുള്ള വർക്കർമാർക്ക് റിക്വസ്റ്റ് അയച്ചു.'
+                : chosen.en + ' — Direct request sent to nearby verified workers in ' + loc + '.'
             );
           }
         });
 
         /* ===================================================================
-           4-SLIDE AUTO-SLIDING HERO BANNER CAROUSEL
+           HERO BANNER CAROUSEL & 24 CATEGORIES
            =================================================================== */
         var slidesTrack = document.getElementById('heroSlidesTrack');
         var carouselDots = Array.prototype.slice.call(document.querySelectorAll('.carousel-dot'));
@@ -3868,11 +4573,9 @@
           slidesTrack.scrollTo({ left: activeSlide * slidesTrack.clientWidth, behavior: 'smooth' });
           carouselDots.forEach(function (d, i) { d.classList.toggle('active', i === activeSlide); });
         }
-
         carouselDots.forEach(function (d) {
           d.addEventListener('click', function () { goToSlide(parseInt(d.getAttribute('data-slide'), 10)); });
         });
-
         slidesTrack.addEventListener('scroll', function () {
           var w = slidesTrack.clientWidth || 1;
           var idx = Math.round(slidesTrack.scrollLeft / w);
@@ -3881,16 +4584,12 @@
             carouselDots.forEach(function (d, i) { d.classList.toggle('active', i === activeSlide); });
           }
         });
-
         setInterval(function () {
           if (currentView === 'dashboard' && currentTab === 'find' && !sheetBackdrop.classList.contains('open')) {
             goToSlide(activeSlide + 1);
           }
         }, 4200);
 
-        /* ===================================================================
-           24 CATEGORIES RENDERER (2 PAGES x 12 [3x4]) & SEARCH / FILTER
-           =================================================================== */
         var categoriesGrid = document.getElementById('categoriesGrid');
         var catDotsWrap = document.getElementById('catCarouselDots');
 
@@ -3900,7 +4599,6 @@
             return !q || c.en.toLowerCase().indexOf(q) !== -1 || c.ml.indexOf(q) !== -1;
           });
         }
-
         function renderCatDots(totalPages) {
           catDotsWrap.innerHTML = '';
           if (totalPages <= 1) return;
@@ -3913,19 +4611,15 @@
               dot.addEventListener('click', function () {
                 currentCatPage = pageIdx;
                 categoriesGrid.scrollTo({ left: pageIdx * categoriesGrid.clientWidth, behavior: 'smooth' });
-                Array.prototype.slice.call(catDotsWrap.children).forEach(function (d, idx) {
-                  d.classList.toggle('active', idx === pageIdx);
-                });
+                Array.prototype.slice.call(catDotsWrap.children).forEach(function (d, idx) { d.classList.toggle('active', idx === pageIdx); });
               });
             })(p);
             catDotsWrap.appendChild(dot);
           }
         }
-
         function renderCategories() {
           var list = getFilteredCategories();
           categoriesGrid.innerHTML = '';
-
           if (!list.length) {
             catDotsWrap.innerHTML = '';
             var empty = document.createElement('div');
@@ -3934,29 +4628,21 @@
             categoriesGrid.appendChild(empty);
             return;
           }
-
           var totalPages = Math.ceil(list.length / CATS_PER_PAGE);
           if (currentCatPage >= totalPages) currentCatPage = 0;
-
           for (var p = 0; p < totalPages; p++) {
             var pageEl = document.createElement('div');
             pageEl.className = 'categories-page';
             var slice = list.slice(p * CATS_PER_PAGE, (p + 1) * CATS_PER_PAGE);
-
             slice.forEach(function (cat) {
               var card = document.createElement('button');
               card.type = 'button';
               card.className = 'category-grid-card' + (selectedCategoryId === cat.id ? ' selected' : '');
               var primaryTitle = currentLang === 'ml' ? cat.ml : cat.en;
-
-              card.innerHTML =
-                '<div class="cat-svg-box">' + cat.svg + '</div>' +
-                '<div class="cat-name-primary">' + primaryTitle + '</div>';
-
+              card.innerHTML = '<div class="cat-svg-box">' + cat.svg + '</div><div class="cat-name-primary">' + primaryTitle + '</div>';
               card.addEventListener('click', function () {
                 selectedCategoryId = cat.id;
                 renderCategories();
-                updateSelectedBanner();
                 var loc = document.getElementById('locationSelect').value;
                 openSheet(
                   primaryTitle + ' • ' + loc,
@@ -3966,44 +4652,20 @@
                   cat
                 );
               });
-
               pageEl.appendChild(card);
             });
-
             categoriesGrid.appendChild(pageEl);
           }
-
           renderCatDots(totalPages);
           categoriesGrid.scrollLeft = currentCatPage * (categoriesGrid.clientWidth || 0);
         }
-
-        function updateSelectedBanner() {
-          var banner = document.getElementById('selectedCatBanner');
-          if (banner) {
-            banner.classList.remove('show');
-          }
-        }
-
         categoriesGrid.addEventListener('scroll', function () {
           var w = categoriesGrid.clientWidth || 360;
           var active = Math.round(categoriesGrid.scrollLeft / w);
           currentCatPage = active;
-          Array.prototype.slice.call(catDotsWrap.children).forEach(function (d, idx) {
-            d.classList.toggle('active', idx === active);
-          });
+          Array.prototype.slice.call(catDotsWrap.children).forEach(function (d, idx) { d.classList.toggle('active', idx === active); });
         });
-
-        document.getElementById('btnClearCat').addEventListener('click', function () {
-          selectedCategoryId = null;
-          renderCategories();
-          updateSelectedBanner();
-        });
-
-        document.getElementById('workerSearchInput').addEventListener('input', function (e) {
-          searchQuery = e.target.value || '';
-          renderCategories();
-        });
-
+        document.getElementById('workerSearchInput').addEventListener('input', function (e) { searchQuery = e.target.value || ''; renderCategories(); });
         document.getElementById('btnVerifiedFilter').addEventListener('click', function () {
           verifiedOnlyFilter = !verifiedOnlyFilter;
           document.getElementById('btnVerifiedFilter').classList.toggle('active', verifiedOnlyFilter);
@@ -4016,104 +4678,47 @@
         });
 
         /* ===================================================================
-           ACTION BUTTONS (TRACK LIVE, URGENT HELP, POST JOB, LOGOUT, ETC.)
+           ACTION BUTTONS, PROFILE MENU & BILINGUAL TOGGLE
            =================================================================== */
-        document.getElementById('locationSelect').addEventListener('change', function (e) {
-          if (customerSession) {
-            customerSession.district = e.target.value;
-            saveStoredCustomer(customerSession);
-          }
-          renderCustomerProfileDetails();
-          openSheet(
-            currentLang === 'ml' ? 'ലൊക്കേഷൻ' : 'Location Updated',
-            (currentLang === 'ml' ? 'തിരഞ്ഞെടുത്ത സ്ഥലം: ' : 'Showing workers in ') + e.target.value
-          );
-        });
-
         document.getElementById('btnNotif').addEventListener('click', function () {
           var loc = document.getElementById('locationSelect').value;
-          openSheet(
-            currentLang === 'ml' ? 'അറിയിപ്പുകൾ' : 'Notifications',
-            currentLang === 'ml' ? loc + '-ൽ പുതിയ തൊഴിലാളികൾ ലഭ്യമാണ്.' : 'Live verified workers available now in ' + loc + '.'
-          );
+          openSheet(currentLang === 'ml' ? 'അറിയിപ്പുകൾ' : 'Notifications', currentLang === 'ml' ? loc + '-ൽ പുതിയ തൊഴിലാളികൾ ലഭ്യമാണ്.' : 'Live verified workers available now in ' + loc + '.');
         });
-
         document.getElementById('btnTrackLive').addEventListener('click', function () {
           var loc = document.getElementById('locationSelect').value;
-          openSheet(
-            currentLang === 'ml' ? 'ലൈവ് വർക്കർ ട്രാക്കിംഗ്' : 'Live Worker Tracking',
-            currentLang === 'ml'
-              ? 'ലൈവ് ജിപിഎസ്: വർക്കർ ' + loc + '-ൽ എത്തിക്കൊണ്ടിരിക്കുന്നു • ക്യൂ #1 • Start OTP: 4829'
-              : 'Live GPS: Worker en route in ' + loc + ' • Queue #1 • ETA 12 mins • Start OTP: 4829'
-          );
+          openSheet(currentLang === 'ml' ? 'ലൈവ് വർക്കർ ട്രാക്കിംഗ്' : 'Live Worker Tracking', currentLang === 'ml' ? 'ലൈവ് ജിപിഎസ്: വർക്കർ ' + loc + '-ൽ എത്തിക്കൊണ്ടിരിക്കുന്നു • ക്യൂ #1 • Start OTP: 4829' : 'Live GPS: Worker en route in ' + loc + ' • Queue #1 • ETA 12 mins • Start OTP: 4829');
         });
-
         document.getElementById('btnUrgentHelp').addEventListener('click', function () {
           var loc = document.getElementById('locationSelect').value;
-          openSheet(
-            currentLang === 'ml' ? 'അടിയന്തര സഹായം' : 'Urgent Help Dispatch',
-            currentLang === 'ml'
-              ? loc + '-ൽ അടിയന്തര ഇലക്ട്രീഷ്യൻ / പ്ലംബർ സഹായത്തിനായി അടുത്തുള്ള വെരിഫൈഡ് വർക്കർമാരെ അലേർട്ട് ചെയ്യും.'
-              : 'Alerting nearest verified emergency electricians & plumbers in ' + loc + ' for priority dispatch.'
-          );
+          openSheet(currentLang === 'ml' ? 'അടിയന്തര സഹായം' : 'Urgent Help Dispatch', currentLang === 'ml' ? loc + '-ൽ അടിയന്തര ഇലക്ട്രീഷ്യൻ / പ്ലംബർ സഹായത്തിനായി അടുത്തുള്ള വെരിഫൈഡ് വർക്കർമാരെ അലേർട്ട് ചെയ്യും.' : 'Alerting nearest verified emergency electricians & plumbers in ' + loc + ' for priority dispatch.');
         });
-
         document.getElementById('btnPostCustomJob').addEventListener('click', function () {
-          openSheet(
-            currentLang === 'ml' ? 'കസ്റ്റം ജോലി പോസ്റ്റ് ചെയ്യുക' : 'Post Custom Job',
-            currentLang === 'ml'
-              ? 'ലിസ്റ്റിൽ ഇല്ലാത്ത പണികൾക്കായി ജോലി വിവരം നൽകി അടുത്തുള്ള തൊഴിലാളികളിൽ നിന്ന് നേരിട്ട് പ്രതികരണം നേടാം.'
-              : 'Describe any job not listed in categories to notify verified local workers directly.'
-          );
+          openSheet(currentLang === 'ml' ? 'കസ്റ്റം ജോലി പോസ്റ്റ് ചെയ്യുക' : 'Post Custom Job', currentLang === 'ml' ? 'ലിസ്റ്റിൽ ഇല്ലാത്ത പണികൾക്കായി ജോലി വിവരം നൽകി അടുത്തുള്ള തൊഴിലാളികളിൽ നിന്ന് നേരിട്ട് പ്രതികരണം നേടാം.' : 'Describe any job not listed in categories to notify verified local workers directly.');
         });
-
         document.getElementById('btnSubmitWorkerPortal').addEventListener('click', function () {
           var n = document.getElementById('portalNameInput').value.trim() || 'Worker';
           var s = document.getElementById('portalSkillInput').value.trim() || 'Local Trade';
-          openSheet(
-            currentLang === 'ml' ? 'വർക്കർ പോർട്ടൽ' : 'Worker Portal',
-            n + ' (' + s + ') — ' + (currentLang === 'ml' ? '0% കമ്മീഷൻ പ്രൊഫൈൽ തയ്യാറായി.' : '0% commission worker profile ready.')
-          );
+          openSheet(currentLang === 'ml' ? 'വർക്കർ പോർട്ടൽ' : 'Worker Portal', n + ' (' + s + ') — ' + (currentLang === 'ml' ? '0% കമ്മീഷൻ പ്രൊഫൈൽ തയ്യാറായി.' : '0% commission worker profile ready.'));
         });
-
         document.getElementById('btnOpenLiveFromRequests').addEventListener('click', function () {
-          openSheet(
-            currentLang === 'ml' ? 'ലൈവ് ജിപിഎസ് ട്രാക്കർ' : 'Live GPS Tracker',
-            currentLang === 'ml' ? 'വർക്കർ എത്തിക്കൊണ്ടിരിക്കുന്നു • ക്യൂ #1 • Start OTP: 4829' : 'Worker en route • Queue #1 • ETA 12 mins • Start OTP: 4829'
-          );
+          openSheet(currentLang === 'ml' ? 'ലൈവ് ജിപിഎസ് ട്രാക്കർ' : 'Live GPS Tracker', currentLang === 'ml' ? 'വർക്കർ എത്തിക്കൊണ്ടിരിക്കുന്നു • ക്യൂ #1 • Start OTP: 4829' : 'Worker en route • Queue #1 • ETA 12 mins • Start OTP: 4829');
         });
-
         document.getElementById('btnLogoutAccount').addEventListener('click', function () {
           var t = UI_COPY[currentLang];
-          customerSession = null;
-          customerPhotoDataUrl = '';
-          isCustomerRegistration = false;
-          hideWorkerPortalTab = false;
+          customerSession = null; customerPhotoDataUrl = ''; isCustomerRegistration = false; hideWorkerPortalTab = false;
           clearStoredCustomer();
           currentTab = 'find';
-          document.querySelectorAll('.dash-nav-btn').forEach(function (b) {
-            b.classList.toggle('active', b.getAttribute('data-tab') === 'find');
-          });
-          Object.keys(tabPanes).forEach(function (k) {
-            tabPanes[k].classList.toggle('active-tab', k === 'find');
-          });
+          document.querySelectorAll('.dash-nav-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-tab') === 'find'); });
+          Object.keys(tabPanes).forEach(function (k) { tabPanes[k].classList.toggle('active-tab', k === 'find'); });
           applyDashboardNavVisibility();
-          navHistory = ['landing'];
-          setLandingCtaActive('find');
-          switchView('landing', true);
+          navHistory = ['landing']; setLandingCtaActive('find'); switchView('landing', true);
           openSheet(t.logoutSuccessTitle, t.logoutSuccessBody);
         });
 
-        /* ===================================================================
-           CUSTOMER PHOTO PICKER, LANGUAGE CHIPS & PROFILE ACTION MENU ROWS
-           =================================================================== */
         var photoInputEl = document.getElementById('customerPhotoInput');
-        function triggerPhotoPicker() {
-          if (photoInputEl) photoInputEl.click();
-        }
+        function triggerPhotoPicker() { if (photoInputEl) photoInputEl.click(); }
         document.getElementById('custAvatarBox').addEventListener('click', triggerPhotoPicker);
         document.getElementById('btnPickCustomerPhoto').addEventListener('click', triggerPhotoPicker);
-
         if (photoInputEl) {
           photoInputEl.addEventListener('change', function (e) {
             var file = e.target && e.target.files && e.target.files[0];
@@ -4132,82 +4737,34 @@
           var activeLang = lang === 'ml' ? 'ml' : 'en';
           var enBtn = document.getElementById('langChipEn');
           var mlBtn = document.getElementById('langChipMl');
-          if (enBtn) {
-            enBtn.classList.toggle('active', activeLang === 'en');
-            enBtn.textContent = (activeLang === 'en' ? '✓ ' : '') + UI_COPY.en.custLangEn;
-          }
-          if (mlBtn) {
-            mlBtn.classList.toggle('active', activeLang === 'ml');
-            mlBtn.textContent = (activeLang === 'ml' ? '✓ ' : '') + UI_COPY.ml.custLangMl;
-          }
+          if (enBtn) { enBtn.classList.toggle('active', activeLang === 'en'); enBtn.textContent = (activeLang === 'en' ? '✓ ' : '') + UI_COPY.en.custLangEn; }
+          if (mlBtn) { mlBtn.classList.toggle('active', activeLang === 'ml'); mlBtn.textContent = (activeLang === 'ml' ? '✓ ' : '') + UI_COPY.ml.custLangMl; }
         }
-
-        document.getElementById('langChipEn').addEventListener('click', function () {
-          applyLang('en');
-        });
-        document.getElementById('langChipMl').addEventListener('click', function () {
-          applyLang('ml');
-        });
+        document.getElementById('langChipEn').addEventListener('click', function () { applyLang('en'); });
+        document.getElementById('langChipMl').addEventListener('click', function () { applyLang('ml'); });
 
         document.getElementById('btnSavedAddresses').addEventListener('click', function () {
           var area = (customerSession && customerSession.district) || document.getElementById('locationSelect').value || 'Palakkad, Kerala';
-          openSheet(
-            currentLang === 'ml' ? 'സംരക്ഷിച്ച വിലാസങ്ങൾ' : 'Saved Addresses',
-            currentLang === 'ml'
-              ? 'പ്രധാന വിലാസം: ' + area + ' • വീട്, ഓഫീസ് വിലാസങ്ങൾ തയ്യാറാണ്.'
-              : 'Primary Address: ' + area + ' • Home & Work pins ready for direct worker dispatch.'
-          );
+          openSheet(currentLang === 'ml' ? 'സംരക്ഷിച്ച വിലാസങ്ങൾ' : 'Saved Addresses', currentLang === 'ml' ? 'പ്രധാന വിലാസം: ' + area + ' • വീട്, ഓഫീസ് വിലാസങ്ങൾ തയ്യാറാണ്.' : 'Primary Address: ' + area + ' • Home & Work pins ready for direct worker dispatch.');
         });
-
         document.getElementById('btnSavedWorkers').addEventListener('click', function () {
-          openSheet(
-            currentLang === 'ml' ? 'പ്രിയപ്പെട്ട വർക്കർമാർ (5)' : 'Saved Workers (5)',
-            currentLang === 'ml'
-              ? 'നിങ്ങൾ സേവ് ചെയ്ത 5 വെരിഫൈഡ് പ്രാദേശിക വർക്കർമാർ (ഇലക്ട്രീഷ്യൻ, പ്ലംബർ, എസി, കാർപെന്റർ, ഡ്രൈവർ).'
-              : 'You have 5 saved verified workers across Electrician, Plumber, AC, Carpenter & Driver categories.'
-          );
+          openSheet(currentLang === 'ml' ? 'പ്രിയപ്പെട്ട വർക്കർമാർ (5)' : 'Saved Workers (5)', currentLang === 'ml' ? 'നിങ്ങൾ സേവ് ചെയ്ത 5 വെരിഫൈഡ് പ്രാദേശിക വർക്കർമാർ.' : 'You have 5 saved verified workers across Electrician, Plumber, AC, Carpenter & Driver categories.');
         });
-
         document.getElementById('btnSafetyOtpGuide').addEventListener('click', function () {
-          openSheet(
-            currentLang === 'ml' ? 'സുരക്ഷാ മാർഗ്ഗനിർദ്ദേശം & OTP' : 'Safety, OTP & Help Guide',
-            currentLang === 'ml'
-              ? 'ജോലി തുടങ്ങുന്നതിന് മുൻപ് വർക്കറുടെ വെരിഫൈഡ് ഐഡിയും Start OTP (4829) പരിശോധിക്കുക. ഇടനിലക്കാർക്കോ അധിക കമ്മീഷനോ നൽകരുത്.'
-              : 'Always check the worker Verified ID badge and share your Start OTP (4829) only upon arrival. Zero middleman fees.'
-          );
+          openSheet(currentLang === 'ml' ? 'സുരക്ഷാ മാർഗ്ഗനിർദ്ദേശം & OTP' : 'Safety, OTP & Help Guide', currentLang === 'ml' ? 'ജോലി തുടങ്ങുന്നതിന് മുൻപ് വർക്കറുടെ വെരിഫൈഡ് ഐഡിയും Start OTP (4829) പരിശോധിക്കുക.' : 'Always check the worker Verified ID badge and share your Start OTP (4829) only upon arrival.');
         });
-
         document.getElementById('btnCustomerSupport').addEventListener('click', function () {
-          openSheet(
-            currentLang === 'ml' ? 'സഹായ കേന്ദ്രം (Toll-Free)' : 'Customer Support (Toll-Free)',
-            currentLang === 'ml'
-              ? 'കേരള കസ്റ്റമർ സപ്പോർട്ട്: 1800-123-4567 (സൗജന്യം) • support@sahaayamgo.in'
-              : 'Kerala Toll-Free Support: 1800-123-4567 • support@sahaayamgo.in • 100% Free Service Network.'
-          );
+          openSheet(currentLang === 'ml' ? 'സഹായ കേന്ദ്രം (Toll-Free)' : 'Customer Support (Toll-Free)', currentLang === 'ml' ? 'കേരള കസ്റ്റമർ സപ്പോർട്ട്: 1800-123-4567 • support@sahaayamgo.in' : 'Kerala Toll-Free Support: 1800-123-4567 • support@sahaayamgo.in • 100% Free Service Network.');
         });
-
-        /* ===================================================================
-           COMPLETE BILINGUAL TOGGLE SYNC (ENG / മല)
-           =================================================================== */
-        function setText(id, val) { var el = document.getElementById(id); if (el) el.textContent = val; }
-        function setHtml(id, val) { var el = document.getElementById(id); if (el) el.innerHTML = val; }
-        function setPlaceholder(id, val) { var el = document.getElementById(id); if (el) el.placeholder = val; }
 
         function applyLang(lang) {
           currentLang = lang === 'ml' ? 'ml' : 'en';
           document.documentElement.lang = currentLang;
           var isEn = currentLang === 'en';
-          ['btnEn', 'dashPillEn', 'authPillEn'].forEach(function (id) {
-            var btn = document.getElementById(id);
-            if (btn) btn.classList.toggle('active', isEn);
-          });
-          ['btnMl', 'dashPillMl', 'authPillMl'].forEach(function (id) {
-            var btn = document.getElementById(id);
-            if (btn) btn.classList.toggle('active', !isEn);
-          });
+          ['btnEn', 'dashPillEn', 'authPillEn'].forEach(function (id) { var btn = document.getElementById(id); if (btn) btn.classList.toggle('active', isEn); });
+          ['btnMl', 'dashPillMl', 'authPillMl'].forEach(function (id) { var btn = document.getElementById(id); if (btn) btn.classList.toggle('active', !isEn); });
           var t = UI_COPY[currentLang];
 
-          // Landing View
           setHtml('landingHeadline', t.landingHeadline);
           setText('landingSubtitle', t.landingSub);
           setText('badgeFreeText', t.badgeFree);
@@ -4216,134 +4773,89 @@
           setText('findText', t.findBtn);
           setText('joinText', t.joinBtn);
 
-          // Auth Gate View
           setText('authBackLbl', t.authBack);
+          setText('dashGpsBtnText', t.dashGpsBtn);
+          setPlaceholder('dashLocSearchInput', t.dashLocSearchPh);
           setText('custRegTitle', t.custRegTitle);
           setText('custRegSub', t.custRegSub);
-          setText('lblRegName', t.lblRegName);
-          setPlaceholder('regFullName', t.regNamePh);
-          setText('lblRegPhone', t.lblRegPhone);
-          setText('lblRegDistrict', t.lblRegDistrict);
-          setPlaceholder('regDistrictInput', t.regDistrictPh);
-          setText('lblRegArea', t.lblRegArea);
-          setPlaceholder('regAreaInput', t.regAreaPh);
-          setText('lblRegPin', t.lblRegPin);
-          setText('lblRegConfirmPin', t.lblRegConfirmPin);
-          setText('btnSubmitCustReg', t.btnSubmitCustReg);
+          setText('lblRegName', t.lblRegName); setPlaceholder('regFullName', t.phRegName);
+          setText('lblRegMobile', t.lblRegMobile); setPlaceholder('regMobile', t.phRegMobile);
+          setText('lblRegDistrict', t.lblRegDistrict); setPlaceholder('regDistrictInput', t.phRegDistrict);
+          setText('lblRegArea', t.lblRegArea); setPlaceholder('regAreaInput', t.phRegArea);
+          setText('lblRegPin', t.lblRegPin); setPlaceholder('regPin', t.phRegPin);
+          setText('lblRegConfirmPin', t.lblRegConfirmPin); setPlaceholder('regConfirmPin', t.phRegConfirmPin);
+          setText('btnCustRegisterSubmit', t.btnCustReg);
           setText('custRegFreeNote', t.custRegFreeNote);
-          setText('regSuccessTitle', t.regSuccessTitle);
-          setText('regSuccessDesc', t.regSuccessDesc);
-          setText('btnContinueToLogin', t.btnContinueToLogin);
-          setText('btnSwitchToCustLogin', t.btnSwitchToCustLogin);
+          setText('txtAlreadyRegistered', t.txtAlreadyReg);
+          setText('btnSwitchToCustLogin', t.btnGoLogin);
+
+          setText('regSuccessModalTitle', t.regSuccessTitle);
+          setText('regSuccessModalDesc', t.regSuccessDesc);
+          setText('btnContinueToLogin', t.btnContinueLogin);
+
           setText('custLoginTitle', t.custLoginTitle);
           setText('custLoginSub', t.custLoginSub);
-          setText('lblLoginPhone', t.lblLoginPhone);
-          setText('lblLoginPin', t.lblLoginPin);
-          setText('btnSubmitCustLogin', t.btnSubmitCustLogin);
-          setText('btnSwitchToCustReg', t.btnSwitchToCustReg);
+          setText('lblLoginMobile', t.lblLoginMobile); setPlaceholder('loginMobile', t.phLoginMobile);
+          setText('lblLoginPin', t.lblLoginPin); setPlaceholder('loginPin', t.phLoginPin);
+          setText('btnCustLoginSubmit', t.btnCustLogin);
+          setText('txtNewCustomer', t.txtNewCust);
+          setText('btnSwitchToCustReg', t.btnGoReg);
+
           setText('workerAuthTitle', t.workerAuthTitle);
           setText('workerAuthSub', t.workerAuthSub);
-          setText('lblWorkerAuthName', t.lblWorkerAuthName);
-          setText('lblWorkerAuthPhone', t.lblWorkerAuthPhone);
-          setText('lblWorkerAuthDistrict', t.lblWorkerAuthDistrict);
-          setText('btnSubmitWorkerAuth', t.btnSubmitWorkerAuth);
+          setText('lblWorkerName', t.lblWorkerName);
+          setText('lblWorkerPhone', t.lblWorkerPhone);
+          setText('lblWorkerDistrict', t.lblWorkerDistrict);
+          setText('btnWorkerAuthSubmit', t.btnWorkerSubmit);
 
-          // Dashboard Header & All 4 Hero Banner Slides
           setText('dashTagline', t.dashTagline);
-          setText('slide1Title', t.slide1Title);
-          setText('slide1Sub', t.slide1Sub);
-          setText('slide1Badge1', t.slide1Badge1);
-          setText('slide1Badge2', t.slide1Badge2);
-          setText('slide2Title', t.slide2Title);
-          setText('slide2Sub', t.slide2Sub);
-          setText('slide2Badge1', t.slide2Badge1);
-          setText('slide2Badge2', t.slide2Badge2);
-          setText('slide3Title', t.slide3Title);
-          setText('slide3Sub', t.slide3Sub);
-          setText('slide3Badge1', t.slide3Badge1);
-          setText('slide3Badge2', t.slide3Badge2);
-          setText('slide4Title', t.slide4Title);
-          setText('slide4Sub', t.slide4Sub);
-          setText('slide4Badge1', t.slide4Badge1);
-          setText('slide4Badge2', t.slide4Badge2);
+          setText('slide1Title', t.slide1Title); setText('slide1Sub', t.slide1Sub); setText('slide1Badge1', t.slide1Badge1); setText('slide1Badge2', t.slide1Badge2);
+          setText('slide2Title', t.slide2Title); setText('slide2Sub', t.slide2Sub); setText('slide2Badge1', t.slide2Badge1); setText('slide2Badge2', t.slide2Badge2);
+          setText('slide3Title', t.slide3Title); setText('slide3Sub', t.slide3Sub); setText('slide3Badge1', t.slide3Badge1); setText('slide3Badge2', t.slide3Badge2);
+          setText('slide4Title', t.slide4Title); setText('slide4Sub', t.slide4Sub); setText('slide4Badge1', t.slide4Badge1); setText('slide4Badge2', t.slide4Badge2);
 
-          // Search Bar & Verified Filter
           setPlaceholder('workerSearchInput', t.searchPlaceholder);
           var vfBtn = document.getElementById('btnVerifiedFilter');
-          if (vfBtn) {
-            vfBtn.title = t.verifiedFilterTitle;
-            vfBtn.setAttribute('aria-label', t.verifiedFilterTitle);
-          }
+          if (vfBtn) { vfBtn.title = t.verifiedFilterTitle; vfBtn.setAttribute('aria-label', t.verifiedFilterTitle); }
 
-          // Categories, Highlights, Track Card & Quick Job CTAs
           setText('selectCategoriesTitle', t.selectCategoriesTitle);
           setText('btnClearCat', t.resetBtn);
-          setText('trackCardTitle', t.trackTitle);
-          setText('trackCardSub', t.trackSub);
-          setText('btnTrackLive', t.trackBtn);
-          setText('urgentHelpTitle', t.urgentHelpTitle);
-          setText('urgentHelpSub', t.urgentHelpSub);
-          setText('postJobTitle', t.postJobTitle);
-          setText('postJobSub', t.postJobSub);
+          setText('trackCardTitle', t.trackTitle); setText('trackCardSub', t.trackSub); setText('btnTrackLive', t.trackBtn);
+          setText('urgentHelpTitle', t.urgentHelpTitle); setText('urgentHelpSub', t.urgentHelpSub);
+          setText('postJobTitle', t.postJobTitle); setText('postJobSub', t.postJobSub);
           setText('hl1Title', t.hl1Title); setText('hl1Sub', t.hl1Sub);
           setText('hl2Title', t.hl2Title); setText('hl2Sub', t.hl2Sub);
           setText('hl3Title', t.hl3Title); setText('hl3Sub', t.hl3Sub);
 
-          // Secondary Tabs
-          setText('portalCardTitle', t.portalCardTitle);
-          setText('portalCardDesc', t.portalCardDesc);
-          setPlaceholder('portalNameInput', t.portalNamePh);
-          setPlaceholder('portalSkillInput', t.portalSkillPh);
+          setText('portalCardTitle', t.portalCardTitle); setText('portalCardDesc', t.portalCardDesc);
+          setPlaceholder('portalNameInput', t.portalNamePh); setPlaceholder('portalSkillInput', t.portalSkillPh);
           setText('btnSubmitWorkerPortal', t.portalSubmitBtn);
-          setText('requestsCardTitle', t.requestsCardTitle);
-          setText('requestsCardDesc', t.requestsCardDesc);
-          setText('req1Title', t.req1Title);
-          setText('req1Meta', t.req1Meta);
-          setText('req1Badge', t.req1Badge);
-          setText('req2Title', t.req2Title);
-          setText('req2Meta', t.req2Meta);
-          setText('req2Badge', t.req2Badge);
+          setText('requestsCardTitle', t.requestsCardTitle); setText('requestsCardDesc', t.requestsCardDesc);
+          setText('req1Title', t.req1Title); setText('req1Meta', t.req1Meta); setText('req1Badge', t.req1Badge);
+          setText('req2Title', t.req2Title); setText('req2Meta', t.req2Meta); setText('req2Badge', t.req2Badge);
           setText('btnOpenLiveFromRequests', t.openLiveReqBtn);
 
-          // Customer Profile Tab
           setText('custLangHeading', t.custLangHeading);
-          setText('menuSavedAddrTitle', t.menuSavedAddrTitle);
-          setText('menuSavedAddrSub', t.menuSavedAddrSub);
-          setText('menuSavedWorkersTitle', t.menuSavedWorkersTitle);
-          setText('menuSavedWorkersSub', t.menuSavedWorkersSub);
-          setText('menuSafetyTitle', t.menuSafetyTitle);
-          setText('menuSafetySub', t.menuSafetySub);
-          setText('menuSupportTitle', t.menuSupportTitle);
-          setText('menuSupportSub', t.menuSupportSub);
-          setText('custFooterPill', t.custFooterPill);
-          setText('btnLogoutAccount', t.logoutBtn);
+          setText('menuSavedAddrTitle', t.menuSavedAddrTitle); setText('menuSavedAddrSub', t.menuSavedAddrSub);
+          setText('menuSavedWorkersTitle', t.menuSavedWorkersTitle); setText('menuSavedWorkersSub', t.menuSavedWorkersSub);
+          setText('menuSafetyTitle', t.menuSafetyTitle); setText('menuSafetySub', t.menuSafetySub);
+          setText('menuSupportTitle', t.menuSupportTitle); setText('menuSupportSub', t.menuSupportSub);
+          setText('custFooterPill', t.custFooterPill); setText('btnLogoutAccount', t.logoutBtn);
           syncLangChips(currentLang);
           renderCustomerProfileDetails();
 
-          // Bottom Navigation
           setText('navLblFind', t.navFind); setText('navSubFind', t.navSubFind);
           setText('navLblPortal', t.navPortal); setText('navSubPortal', t.navSubPortal);
           setText('navLblRequests', t.navRequests); setText('navSubRequests', t.navSubRequests);
           setText('navLblProfile', t.navProfile); setText('navSubProfile', t.navSubProfile);
 
-          // Exit Modal
-          setText('exitModalTitle', t.exitTitle);
-          setText('exitModalDesc', t.exitDesc);
-
+          setText('exitModalTitle', t.exitTitle); setText('exitModalDesc', t.exitDesc);
+          syncGpsSwitchVisual();
           renderCategories();
-          updateSelectedBanner();
         }
 
-        ['btnEn', 'dashPillEn', 'authPillEn'].forEach(function (id) {
-          document.getElementById(id).addEventListener('click', function () {
-            applyLang('en');
-          });
-        });
-        ['btnMl', 'dashPillMl', 'authPillMl'].forEach(function (id) {
-          document.getElementById(id).addEventListener('click', function () {
-            applyLang('ml');
-          });
-        });
+        ['btnEn', 'dashPillEn', 'authPillEn'].forEach(function (id) { document.getElementById(id).addEventListener('click', function () { applyLang('en'); }); });
+        ['btnMl', 'dashPillMl', 'authPillMl'].forEach(function (id) { document.getElementById(id).addEventListener('click', function () { applyLang('ml'); }); });
 
         customerPhotoDataUrl = loadStoredCustomerPhoto();
         var savedCustomer = loadStoredCustomer();
@@ -4351,13 +4863,12 @@
           customerSession = savedCustomer;
           isCustomerRegistration = true;
           hideWorkerPortalTab = true;
-          if (document.getElementById('locationSelect') && savedCustomer.district) {
-            document.getElementById('locationSelect').value = savedCustomer.district;
-          }
+          if (savedCustomer.district) setDashboardLocationValue(savedCustomer.district, savedCustomer.district.split(',')[0].trim());
           applyDashboardNavVisibility();
         }
 
         setLandingCtaActive('find');
+        syncGpsSwitchVisual();
         applyLang('en');
       } catch (runtimeErr) {
         dismissSplash();
