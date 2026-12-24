@@ -847,10 +847,13 @@
       pointer-events: none;
     }
 
-    /* Adjust second banner image slightly left so the full figure is visible */
+    /* Shift banner 2 rightward so all three figures remain visible beside the text panel */
     .hero-slide-banner-2 {
+      left: 30%;
+      right: 0;
       width: 70%;
-      object-position: left center;
+      object-fit: contain;
+      object-position: right center;
     }
 
     .hero-slide-bg-fallback {
@@ -867,9 +870,9 @@
       background: linear-gradient(
         90deg,
         rgba(11, 93, 59, 1) 0%,
-        rgba(7, 107, 68, 0.95) 40%,
-        rgba(7, 107, 68, 0.6) 58%,
-        rgba(7, 107, 68, 0.14) 76%,
+        rgba(7, 107, 68, 0.95) 36%,
+        rgba(7, 107, 68, 0.42) 54%,
+        rgba(7, 107, 68, 0.08) 72%,
         rgba(7, 107, 68, 0) 100%
       );
     }
@@ -877,7 +880,7 @@
     .hero-slide-copy {
       position: relative;
       z-index: 2;
-      max-width: 65%;
+      max-width: 62%;
     }
 
     .hero-slide-title {
@@ -1413,11 +1416,12 @@
       font-size: 0.66rem;
       font-weight: 800;
       letter-spacing: 0.08em;
+      text-transform: uppercase;
       margin-bottom: 10px;
     }
 
-    .exit-modal-title { font-size: 1.1rem; font-weight: 800; color: #0b2419; margin-bottom: 6px; }
-    .exit-modal-desc { font-size: 0.8rem; color: #4b5d53; margin-bottom: 18px; }
+    .exit-modal-title { font-size: 1.06rem; font-weight: 800; color: #0b2419; margin-bottom: 6px; }
+    .exit-modal-desc { font-size: 0.78rem; color: #4b5d53; line-height: 1.45; margin-bottom: 18px; }
     .exit-modal-actions, .sheet-modal-actions { display: flex; gap: 10px; }
 
     .exit-btn, .sheet-modal-secondary, .sheet-modal-close {
@@ -1873,15 +1877,15 @@
     </div>
   </div>
 
-  <!-- English-Only Exit Confirmation Modal -->
+  <!-- Exit Confirmation Modal -->
   <div class="exit-modal-backdrop" id="exitModalBackdrop" role="dialog" aria-modal="true">
     <div class="exit-modal-card">
       <div class="exit-brand-pill">SAHAAYAMGO</div>
-      <h2 class="exit-modal-title">Are you sure to exit?</h2>
-      <p class="exit-modal-desc" id="exitModalDesc">Closing the app will take you back to your home screen.</p>
+      <h2 class="exit-modal-title" id="exitModalTitle">Are you sure want to exit</h2>
+      <p class="exit-modal-desc" id="exitModalDesc">നിങ്ങൾ ഹോം സ്ക്രീനിലേക്ക് ആയിരിക്കും പോകുന്നത്. ഇത് ക്ലോസ് ചെയ്തു കഴിഞ്ഞാൽ</p>
       <div class="exit-modal-actions">
-        <button type="button" class="exit-btn exit-btn-no" id="btnExitNo">No</button>
-        <button type="button" class="exit-btn exit-btn-yes" id="btnExitYes">Yes, Close</button>
+        <button type="button" class="exit-btn exit-btn-yes" id="btnExitYes">YES</button>
+        <button type="button" class="exit-btn exit-btn-no" id="btnExitNo">NO</button>
       </div>
     </div>
   </div>
@@ -2043,7 +2047,9 @@
             profileCardDesc: '100% free service network with verified worker IDs across Kerala.',
             profileAreaLabel: 'Selected Area',
             profileStatusBadge: 'Active',
-            helpDeskBtn: 'Kerala Helpdesk & ID Info'
+            helpDeskBtn: 'Kerala Helpdesk & ID Info',
+            exitTitle: 'Are you sure want to exit',
+            exitDesc: 'നിങ്ങൾ ഹോം സ്ക്രീനിലേക്ക് ആയിരിക്കും പോകുന്നത്. ഇത് ക്ലോസ് ചെയ്തു കഴിഞ്ഞാൽ'
           },
           ml: {
             landingHeadline: 'കേരളത്തിലെ വിശ്വസ്തരായ<br />തൊഴിലാളികൾ, ഒരു ടാപ്പിൽ!',
@@ -2119,7 +2125,9 @@
             profileCardDesc: 'കേരളത്തിലുടനീളം വെരിഫൈഡ് ഐഡികളുള്ള 100% സൗജന്യ സേവന ശൃംഖല.',
             profileAreaLabel: 'തിരഞ്ഞെടുത്ത സ്ഥലം',
             profileStatusBadge: 'സജീവം',
-            helpDeskBtn: 'കേരള ഹെൽപ്പ്‌ഡെസ്ക് & ഐഡി വിവരം'
+            helpDeskBtn: 'കേരള ഹെൽപ്പ്‌ഡെസ്ക് & ഐഡി വിവരം',
+            exitTitle: 'Are you sure want to exit',
+            exitDesc: 'നിങ്ങൾ ഹോം സ്ക്രീനിലേക്ക് ആയിരിക്കും പോകുന്നത്. ഇത് ക്ലോസ് ചെയ്തു കഴിഞ്ഞാൽ'
           }
         };
 
@@ -2230,10 +2238,10 @@
           try {
             window.close();
           } catch (e) {}
-          document.getElementById('exitModalDesc').textContent = 'Exited SahaayamGo (Preview mode)';
+          document.getElementById('exitModalDesc').textContent = 'നിങ്ങൾ ഹോം സ്ക്രീനിലേക്ക് ആയിരിക്കും പോകുന്നത്. ഇത് ക്ലോസ് ചെയ്തു കഴിഞ്ഞാൽ (Preview)';
           setTimeout(function () {
             exitBackdrop.classList.remove('open');
-            document.getElementById('exitModalDesc').textContent = 'Closing the app will take you back to your home screen.';
+            document.getElementById('exitModalDesc').textContent = UI_COPY[currentLang].exitDesc;
           }, 1000);
         };
         document.getElementById('btnExitNo').addEventListener('click', function () { exitBackdrop.classList.remove('open'); });
@@ -2612,6 +2620,10 @@
           setText('navLblPortal', t.navPortal); setText('navSubPortal', t.navSubPortal);
           setText('navLblRequests', t.navRequests); setText('navSubRequests', t.navSubRequests);
           setText('navLblProfile', t.navProfile); setText('navSubProfile', t.navSubProfile);
+
+          // Exit Modal
+          setText('exitModalTitle', t.exitTitle);
+          setText('exitModalDesc', t.exitDesc);
 
           renderCategories();
           updateSelectedBanner();
