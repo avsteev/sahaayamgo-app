@@ -1261,6 +1261,7 @@
 
     .category-grid-card,
     html[lang="ml"] .category-grid-card {
+      position: relative;
       background: #ffffff;
       border: 1px solid #e0ede7;
       border-radius: 13px;
@@ -1279,10 +1280,30 @@
       overflow: hidden;
     }
 
-    .category-grid-card.selected {
-      border-color: #0b5d3b;
-      background: #f2fbf6;
-      box-shadow: 0 4px 12px rgba(11, 93, 59, 0.14);
+    .category-grid-card.selected,
+    html[lang="ml"] .category-grid-card.selected {
+      border: 2px solid #0b5d3b;
+      background: #eaf7f0;
+      box-shadow: 0 4px 12px rgba(11, 93, 59, 0.16);
+    }
+
+    .category-grid-card.selected::after,
+    html[lang="ml"] .category-grid-card.selected::after {
+      content: '✓';
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #0b5d3b;
+      color: #ffffff;
+      font-size: 0.6rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
     }
 
     .cat-svg-box {
@@ -1339,7 +1360,7 @@
 
     .selected-category-banner,
     html[lang="ml"] .selected-category-banner {
-      display: none;
+      display: none !important;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
@@ -1357,7 +1378,7 @@
     }
 
     .selected-category-banner.show {
-      display: flex;
+      display: none !important;
     }
 
     #selectedCatText {
@@ -3470,15 +3491,9 @@
 
         function updateSelectedBanner() {
           var banner = document.getElementById('selectedCatBanner');
-          if (!selectedCategoryId) { banner.classList.remove('show'); return; }
-          var found = null;
-          for (var i = 0; i < CATEGORIES.length; i++) {
-            if (CATEGORIES[i].id === selectedCategoryId) { found = CATEGORIES[i]; break; }
+          if (banner) {
+            banner.classList.remove('show');
           }
-          if (!found) { banner.classList.remove('show'); return; }
-          var lbl = currentLang === 'ml' ? found.ml : found.en;
-          document.getElementById('selectedCatText').textContent = (currentLang === 'ml' ? 'തിരഞ്ഞെടുത്തത്: ' : 'Selected: ') + lbl;
-          banner.classList.add('show');
         }
 
         categoriesGrid.addEventListener('scroll', function () {
