@@ -314,9 +314,9 @@
     .auth-gate-card {
       background: #ffffff;
       border: 1.5px solid #d5e7de;
-      border-radius: 20px;
-      padding: 16px 15px;
-      box-shadow: 0 10px 24px rgba(11, 93, 59, 0.08);
+      border-radius: 22px;
+      padding: 17px 15px;
+      box-shadow: 0 12px 26px rgba(11, 93, 59, 0.08);
     }
 
     .auth-card-title,
@@ -324,7 +324,7 @@
       height: 24px;
       min-height: 24px;
       max-height: 24px;
-      font-size: 0.98rem;
+      font-size: 1rem;
       font-weight: 800;
       line-height: 24px;
       color: #07472c;
@@ -342,7 +342,7 @@
       font-size: 0.7rem;
       color: #4b5d53;
       line-height: 1.32;
-      margin-bottom: 11px;
+      margin-bottom: 12px;
       overflow: hidden;
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -389,6 +389,7 @@
       background: #f9fcfa;
       margin-bottom: 10px;
       outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
     }
 
     .auth-input:focus {
@@ -421,25 +422,30 @@
       height: 26px;
       border: none;
       background: transparent;
-      color: #4b5d53;
+      color: #0b5d3b;
       font-size: 0.78rem;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      border-radius: 7px;
+    }
+
+    .inline-dd-arrow:active {
+      background: #eaf7f0;
     }
 
     .inline-dd-list {
       display: none;
       position: relative;
       width: 100%;
-      max-height: 164px;
+      max-height: 196px;
       overflow-y: auto;
       background: #ffffff;
       border: 1px solid #b8decb;
-      border-radius: 11px;
-      margin-top: 4px;
-      box-shadow: 0 6px 16px rgba(11, 93, 59, 0.1);
+      border-radius: 12px;
+      margin-top: 5px;
+      box-shadow: 0 8px 18px rgba(11, 93, 59, 0.12);
       z-index: 20;
     }
 
@@ -449,18 +455,49 @@
 
     .inline-dd-toolbar {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding: 6px 9px;
+      flex-direction: column;
+      gap: 5px;
+      padding: 7px 8px;
       background: #f4fbf7;
       border-bottom: 1px solid #e1efe8;
-      font-size: 0.64rem;
-      font-weight: 700;
-      color: #3d5448;
       position: sticky;
       top: 0;
       z-index: 2;
+    }
+
+    .inline-dd-toolbar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.63rem;
+      font-weight: 700;
+      color: #3d5448;
+    }
+
+    .inline-dd-search-box {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      height: 30px;
+      min-height: 30px;
+      max-height: 30px;
+      background: #ffffff;
+      border: 1px solid #c5ddd1;
+      border-radius: 8px;
+      padding: 0 7px;
+    }
+
+    .inline-dd-search-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.69rem;
+      font-weight: 600;
+      color: #0b2419;
     }
 
     .inline-dd-clear-btn {
@@ -491,6 +528,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
     }
 
     .inline-dd-item:last-child {
@@ -504,136 +542,20 @@
       font-weight: 800;
     }
 
+    .inline-dd-subtag {
+      font-size: 0.58rem;
+      font-weight: 700;
+      color: #54695e;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
     .inline-dd-empty {
       padding: 9px 10px;
       font-size: 0.68rem;
       color: #54695e;
       font-weight: 600;
       text-align: center;
-    }
-
-    .auth-area-gps-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .auth-inline-gps-btn,
-    html[lang="ml"] .auth-inline-gps-btn {
-      height: 38px;
-      min-height: 38px;
-      max-height: 38px;
-      padding: 0 9px;
-      border-radius: 11px;
-      border: 1px solid #b8decb;
-      background: #eaf7f0;
-      color: #07472c;
-      font-family: inherit;
-      font-size: 0.66rem;
-      font-weight: 800;
-      line-height: 1;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .auth-inline-gps-btn:active {
-      background: #d5eee1;
-    }
-
-    .gps-control-cluster {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-
-    .gps-signal-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      height: 30px;
-      padding: 0 7px;
-      border-radius: 999px;
-      border: 1px solid #c5ddd1;
-      background: #f4fbf7;
-      color: #07472c;
-      font-family: inherit;
-      font-size: 0.6rem;
-      font-weight: 800;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .gps-signal-toggle.off {
-      background: #f3f6f4;
-      color: #6b7d73;
-      border-color: #d6e0db;
-    }
-
-    .gps-switch-track {
-      position: relative;
-      width: 24px;
-      height: 14px;
-      border-radius: 999px;
-      background: #0b5d3b;
-      transition: background 0.16s ease;
-      flex-shrink: 0;
-    }
-
-    .gps-signal-toggle.off .gps-switch-track {
-      background: #9fb0a7;
-    }
-
-    .gps-switch-knob {
-      position: absolute;
-      top: 2px;
-      left: 12px;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #ffffff;
-      transition: left 0.16s ease;
-    }
-
-    .gps-signal-toggle.off .gps-switch-knob {
-      left: 2px;
-    }
-
-    .gps-manual-set-bar {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding: 7px 9px;
-      border-radius: 10px;
-      background: #fff8e6;
-      border: 1px solid #edd494;
-      font-size: 0.65rem;
-      font-weight: 700;
-      color: #5a3e05;
-      margin-bottom: 10px;
-    }
-
-    .gps-manual-set-bar.show {
-      display: flex;
-    }
-
-    .gps-manual-set-btn {
-      border: none;
-      border-radius: 8px;
-      background: #0b5d3b;
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 0.62rem;
-      font-weight: 800;
-      padding: 5px 8px;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
     }
 
     .auth-primary-submit,
@@ -1248,8 +1170,23 @@
       background: #d5eee1;
     }
 
+    .gps-manual-set-btn {
+      border: none;
+      border-radius: 9px;
+      background: #0b5d3b;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.63rem;
+      font-weight: 800;
+      height: 34px;
+      padding: 0 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
     .dash-loc-list {
-      max-height: 205px;
+      max-height: 215px;
       overflow-y: auto;
       border: 1px solid #e6f0eb;
       border-radius: 10px;
@@ -1689,7 +1626,7 @@
       scroll-behavior: smooth;
       -webkit-overflow-scrolling: touch;
       width: 100%;
-      min-height: 301px;
+      min-height: 150px;
     }
 
     .categories-slider-track::-webkit-scrollbar {
@@ -2684,7 +2621,7 @@
         </header>
 
         <div class="auth-gate-scroll">
-          <!-- CARD A: CUSTOMER REGISTRATION ONLY (Zero Worker References) -->
+          <!-- CARD A: SMOOTH & PROFESSIONAL CUSTOMER REGISTRATION (No GPS prompt/button here) -->
           <div class="auth-gate-card" id="customerRegisterCard">
             <div class="auth-card-title" id="custRegTitle">Customer Registration</div>
             <div class="auth-card-sub" id="custRegSub">Create your free customer account to find trusted local workers.</div>
@@ -2707,24 +2644,9 @@
 
               <div class="inline-dd-wrap" id="regAreaWrap">
                 <label class="auth-field-label" for="regAreaInput"><span id="lblRegArea">Area / Town / Village / Gramam</span><span class="req-star">*</span></label>
-                <div class="auth-area-gps-row">
-                  <div style="position:relative;min-width:0;">
-                    <input type="text" class="auth-input" id="regAreaInput" placeholder="Select Area / Town / Village" autocomplete="off" style="margin-bottom:0;padding-right:28px;" />
-                    <button type="button" class="inline-dd-arrow" id="btnToggleAreaDd" aria-label="Toggle areas" style="top:6px;">▾</button>
-                  </div>
-                  <div class="gps-control-cluster">
-                    <button type="button" class="auth-inline-gps-btn" id="btnRegUseGps">📡 GPS</button>
-                    <button type="button" class="gps-signal-toggle" id="btnRegGpsSwitch" aria-pressed="true" title="GPS Signal Switch">
-                      <span class="gps-switch-track"><span class="gps-switch-knob"></span></span>
-                    </button>
-                  </div>
-                </div>
+                <input type="text" class="auth-input" id="regAreaInput" placeholder="Select Area / Town / Village" autocomplete="off" />
+                <button type="button" class="inline-dd-arrow" id="btnToggleAreaDd" aria-label="Toggle areas">▾</button>
                 <div class="inline-dd-list" id="regAreaList"></div>
-              </div>
-
-              <div class="gps-manual-set-bar" id="regManualSetBar">
-                <span id="regManualSetText"></span>
-                <button type="button" class="gps-manual-set-btn" id="btnRegManualSet">Set Location</button>
               </div>
 
               <div class="auth-pin-grid">
@@ -2791,6 +2713,7 @@
                 <option value="Kozhikode, Kerala">Kozhikode, Kerala</option>
                 <option value="Ernakulam, Kerala">Ernakulam, Kerala</option>
                 <option value="Thrissur, Kerala">Thrissur, Kerala</option>
+                <option value="Kottayam, Kerala">Kottayam, Kerala</option>
                 <option value="Thiruvananthapuram, Kerala">Thiruvananthapuram, Kerala</option>
                 <option value="Malappuram, Kerala">Malappuram, Kerala</option>
                 <option value="Kannur, Kerala">Kannur, Kerala</option>
@@ -2845,7 +2768,7 @@
           </div>
         </header>
 
-        <!-- INLINE ANCHORED DASHBOARD LOCATION SEARCH DROPDOWN (#dashLocDropdownPanel) -->
+        <!-- INLINE ANCHORED DASHBOARD LOCATION SEARCH & LIVE GPS DROPDOWN (#dashLocDropdownPanel) -->
         <div class="dash-loc-dropdown" id="dashLocDropdownPanel" role="dialog" aria-label="Search Kerala Location">
           <div class="dash-loc-search-row">
             <span style="font-size:0.78rem;color:#54695e;">🔍</span>
@@ -2857,16 +2780,9 @@
               <span>📡</span>
               <span id="dashGpsBtnText">Use Live GPS</span>
             </button>
-            <button type="button" class="gps-signal-toggle" id="btnDashGpsSwitch" aria-pressed="true" title="GPS Signal Switch">
-              <span id="dashGpsSwitchLbl">ON</span>
-              <span class="gps-switch-track"><span class="gps-switch-knob"></span></span>
-            </button>
             <button type="button" class="gps-manual-set-btn" id="btnDashDirectSet">Set Location</button>
           </div>
-          <div class="gps-manual-set-bar" id="dashManualSetBar">
-            <span id="dashManualSetText"></span>
-            <button type="button" class="gps-manual-set-btn" id="btnDashManualSet">Set Location</button>
-          </div>
+          <div id="dashLocGpsStatus" style="font-size:0.63rem;font-weight:700;color:#07472c;display:none;"></div>
           <div class="dash-loc-list" id="dashLocList"></div>
         </div>
 
@@ -3177,10 +3093,10 @@
     </div>
   </div>
 
-  <!-- SahaayamGo Registration Pop-up Modal (NO Checkmark Icon) -->
+  <!-- SahaayamGo Registration Pop-up Modal (NO Checkmark Icon, Displays SahaayamGo / സഹായം ഗോ) -->
   <div class="exit-modal-backdrop" id="regSuccessModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="regSuccessModalTitle">
     <div class="exit-modal-card">
-      <div class="exit-brand-pill">SAHAAYAMGO</div>
+      <div class="exit-brand-pill" id="regSuccessBrandPill">SAHAAYAMGO</div>
       <h2 class="exit-modal-title" id="regSuccessModalTitle">SahaayamGo Registration</h2>
       <p class="exit-modal-desc" id="regSuccessModalDesc">Your free customer account is registered. Please continue to login with your 10-digit mobile number and PIN.</p>
       <div class="exit-modal-actions">
@@ -3193,8 +3109,8 @@
   <div class="exit-modal-backdrop" id="exitModalBackdrop" role="dialog" aria-modal="true">
     <div class="exit-modal-card">
       <div class="exit-brand-pill">SAHAAYAMGO</div>
-      <h2 class="exit-modal-title" id="exitModalTitle">Are you sure want to exit</h2>
-      <p class="exit-modal-desc" id="exitModalDesc">നിങ്ങൾ ഹോം സ്ക്രീനിലേക്ക് ആയിരിക്കും പോകുന്നത്. ഇത് ക്ലോസ് ചെയ്തു കഴിഞ്ഞാൽ</p>
+      <h2 class="exit-modal-title" id="exitModalTitle">Exit SahaayamGo?</h2>
+      <p class="exit-modal-desc" id="exitModalDesc">Are you sure you want to exit SahaayamGo right now?</p>
       <div class="exit-modal-actions">
         <button type="button" class="exit-btn exit-btn-yes" id="btnExitYes">YES</button>
         <button type="button" class="exit-btn exit-btn-no" id="btnExitNo">NO</button>
@@ -3243,7 +3159,7 @@
 
       try {
         /* ===================================================================
-           APP STATE, STORAGE & KERALA 14-DISTRICT LOCATION DATABASE
+           APP STATE, STORAGE & KERALA 14-DISTRICT (1,000+ PLACE) DATABASE
            =================================================================== */
         var currentLang = 'en';
         var currentView = 'landing';
@@ -3252,7 +3168,7 @@
         var hideWorkerPortalTab = false;
         var customerSession = null;
         var customerPhotoDataUrl = '';
-        var selectedDistrict = 'Palakkad';
+        var selectedDistrict = '';
         var selectedArea = '';
         var selectedCategoryId = null;
         var pendingRegisteredMobile = '';
@@ -3260,7 +3176,6 @@
         var CUSTOMER_STORAGE_KEY = 'sahaayamgo_customer_session_v1';
         var CUSTOMER_USERS_KEY = 'sahaayamgo_customer_users_v1';
         var CUSTOMER_PHOTO_KEY = 'sahaayamgo_customer_photo_v1';
-        var gpsSignalEnabled = true;
         var lastGpsCandidate = null;
         var verifiedOnlyFilter = false;
         var searchQuery = '';
@@ -3268,15 +3183,146 @@
         var CATS_PER_PAGE = 12;
         var currentCatPage = 0;
 
+        /* All 14 Kerala Districts with ~1,020 real towns, villages, gramams & wards */
         var KERALA_LOCATIONS = {
-          'Thiruvananthapuram': ['Thiruvananthapuram City', 'Kazhakkoottam', 'Neyyattinkara', 'Attingal', 'Varkala', 'Nedumangad', 'Pattom', 'Kowdiar', 'Vattiyoorkavu', 'Kovalam', 'Balaramapuram', 'Venjaramoodu', 'Kattakada', 'Parassala', 'Pothencode', 'Sreekaryam', 'Peyad', 'Vellanad', 'Kilimanoor', 'Poovar', 'Kanjiramkulam', 'Vizhinjam', 'Aryanad', 'Pallichal', 'Kallambalam'],
-          'Kollam': ['Kollam City', 'Karunagappally', 'Punalur', 'Kottarakkara', 'Paravur', 'Chathannoor', 'Kundara', 'Chavara', 'Anchal', 'Sasthamcotta', 'Pathanapuram', 'Oachira', 'Kadakkal', 'Ezhukone', 'Kunnathur', 'Kulathupuzha', 'Kottiyam', 'Neendakara', 'Poothakulam'],
-          'Pathanamthitta': ['Pathanamthitta Town', 'Thiruvalla', 'Adoor', 'Pandalam', 'Ranni', 'Kozhencherry', 'Konni', 'Mallappally', 'Kumbanad', 'Chengannur Border', 'Vadasserikkara', 'Chittar', 'Ezhumattoor', 'Kulanada', 'Elanthoor'],
-          'Alappuzha': ['Alappuzha Town', 'Cherthala', 'Kayamkulam', 'Haripad', 'Mavelikkara', 'Chengannur', 'Ambalappuzha', 'Kuttanad', 'Aroor', 'Mararikulam', 'Thuravoor', 'Mannar', 'Edathua', 'Punnapra', 'Muhamma', 'Kainakary', 'Thakazhy', 'Charummoodu'],
-          'Kottayam': ['Kottayam Town', 'Changanassery', 'Pala', 'Ettumanoor', 'Vaikom', 'Kanjirappally', 'Erattupetta', 'Pampady', 'Ponkunnam', 'Chingavanam', 'Kuravilangad', 'Mundakayam', 'Manarcad', 'Kumarakom', 'Thalayolaparambu', 'Kaduthuruthy', 'Poonjar', 'Bharananganam'],
-          'Idukki': ['Thodupuzha', 'Munnar', 'Kattappana', 'Adimali', 'Nedumkandam', 'Kumily', 'Peermade', 'Cheruthoni', 'Vagamon', 'Moolamattom', 'Rajakkad', 'Upputhara', 'Devikulam', 'Marayoor', 'Vandanmedu', 'Karimannoor'],
-          'Ernakulam': ['Kochi', 'Aluva', 'Kakkanad', 'Edappally', 'Vyttila', 'Tripunithura', 'Kaloor', 'Perumbavoor', 'Angamaly', 'Muvattupuzha', 'Kothamangalam', 'Kalamassery', 'Fort Kochi', 'Maradu', 'North Paravur', 'Piravom', 'Kolenchery', 'Palarivattom', 'Eloor', 'Thrikkakara', 'Pattimattom', 'Koothattukulam', 'Varapuzha', 'Cherai', 'Kalady'],
-          'Thrissur': ['Thrissur City', 'Chalakudy', 'Irinjalakuda', 'Kodungallur', 'Guruvayur', 'Kunnamkulam', 'Chavakkad', 'Wadakkanchery', 'Ollur', 'Pudukkad', 'Koratty', 'Mala', 'Triprayar', 'Mannuthy', 'Viyyur', 'Ayyanthole', 'Peringottukara', 'Pavaratty', 'Chazhur', 'Cherpu', 'Anthikkad', 'Kattur'],
+          'Thiruvananthapuram': [
+            'Thiruvananthapuram City', 'Kazhakkoottam', 'Neyyattinkara', 'Attingal', 'Varkala',
+            'Nedumangad', 'Pattom', 'Kowdiar', 'Vattiyoorkavu', 'Kovalam',
+            'Balaramapuram', 'Venjaramoodu', 'Kattakada', 'Parassala', 'Pothencode',
+            'Sreekaryam', 'Peyad', 'Vellanad', 'Kilimanoor', 'Poovar',
+            'Kanjiramkulam', 'Vizhinjam', 'Aryanad', 'Pallichal', 'Kallambalam',
+            'Ulloor', 'Kesavadasapuram', 'Peroorkada', 'Sasthamangalam', 'Poojappura',
+            'Jagathy', 'Thycaud', 'Fort East', 'Pettah', 'Chackai',
+            'Shanghumukham', 'Veli', 'Kadinamkulam', 'Mangalapuram', 'Murukkumpuzha',
+            'Kaniyapuram', 'Pallippuram TVM', 'Andoorkonam', 'Pazhaya Uchakada', 'Kulathoor',
+            'Nemom', 'Muttada', 'Nalanchira', 'Mannanthala', 'Powdikonam',
+            'Pangode', 'Kudappanakunnu', 'Thirumala TVM', 'Valiyavila', 'Karmana',
+            'Kalady TVM', 'Pappanamcode', 'Vellayani', 'Balapur', 'Kalliyoor',
+            'Marayamuttom', 'Amboori', 'Kuttichal', 'Kallikadu', 'Maranalloor',
+            'Malayinkeezhu', 'Vilavoorkkal', 'Pallichal South', 'Perumkadavila', 'Vellarada',
+            'Ottasekharamangalam', 'Kunnanadu', 'Poovachal', 'Uzhamalakkal', 'Karakulam',
+            'Aruvikkara', 'Vembayam', 'Manickal', 'Pullampara', 'Nellanad',
+            'Panavoor', 'Anad', 'Tholicode', 'Kuttamala', 'Peringammala',
+            'Madavoor', 'Pallickal TVM', 'Karette', 'Navaikulam', 'Chemmaruthy',
+            'Edava', 'Ottoor', 'Kilimanoor Town', 'Pazhayakunnummel', 'Pulimath',
+            'Karavaram', 'Vamanapuram', 'Kallara TVM', 'Pangode North', 'Cherunniyoor',
+            'Vakkom', 'Anchuthengu', 'Kappil TVM', 'Azhoor', 'Kizhuvilam'
+          ],
+          'Kollam': [
+            'Kollam City', 'Karunagappally', 'Punalur', 'Kottarakkara', 'Paravur',
+            'Chathannoor', 'Kundara', 'Chavara', 'Anchal', 'Sasthamcotta',
+            'Pathanapuram', 'Oachira', 'Kadakkal', 'Ezhukone', 'Kunnathur',
+            'Kulathupuzha', 'Kottiyam', 'Neendakara', 'Poothakulam', 'Chadayamangalam',
+            'Kilikollur', 'Kadappakada', 'Asramam', 'Chinnakada', 'Polayathode',
+            'Mundakkal', 'Sakthikulangara', 'Kavanad', 'Mayyanad', 'Kottamkara',
+            'Perinad', 'Thrikkovilvattom', 'Nedumpana', 'Ithikkara', 'Adichanalloor',
+            'Kalluvathukkal', 'Parippally', 'Meenad', 'Velinalloor', 'Nilamel',
+            'Veliyam', 'Pooyappally', 'Kummil', 'Ittiva', 'Chithara',
+            'Elamad', 'Kallada East', 'Kallada West', 'Mynagappally', 'Sooranad North',
+            'Sooranad South', 'Poruvazhy', 'Kunnathur Gramam', 'Thazhava', 'Clappana',
+            'Kulasekharapuram', 'Alappad', 'Panmana', 'Thekkumbhagom', 'Neendakara Harbour',
+            'Perumpuzha', 'Keralapuram', 'Bharanikavu', 'Kottarakkara East', 'Ummanoor',
+            'Vettikkavala', 'Melila', 'Kulakkada', 'Pavithreswaram', 'Kalayapuram',
+            'Piravanthoor', 'Pattazhy', 'Pattazhy Vadakkekkara', 'Thalavoor', 'Vilakkudy',
+            'Yeroor', 'Alayamon', 'Edamulackal', 'Karavaloor', 'Aryankavu'
+          ],
+          'Pathanamthitta': [
+            'Pathanamthitta Town', 'Thiruvalla', 'Adoor', 'Pandalam', 'Ranni',
+            'Kozhencherry', 'Konni', 'Mallappally', 'Kumbanad', 'Chengannur Border',
+            'Vadasserikkara', 'Chittar', 'Ezhumattoor', 'Kulanada', 'Elanthoor',
+            'Omalloor', 'Prakkanam', 'Vallicode', 'Aruvappulam', 'Mylapra',
+            'Thannithode', 'Seethathodu', 'Vechoochira', 'Pazhavangadi', 'Ranni Perunad',
+            'Ranni Angadi', 'Ayroor', 'Cherukole', 'Naranganam', 'Kadapra',
+            'Niranam', 'Nedumpuram', 'Peringara', 'Kaviyoor', 'Kuttoor',
+            'Kunnamthanam', 'Kallooppara', 'Anicadu', 'Kottangal', 'Eraviperoor',
+            'Thottapuzhassery', 'Koipuram', 'Mezhuveli', 'Chenneerkkara', 'Kudassanad',
+            'Pallickal PTA', 'Ezhamkulam', 'Kodumon', 'Enadimangalam', 'Pandalam Thekkekkara',
+            'Thumpamon', 'Pramadom', 'Mallassery', 'Konni Town', 'Malayalapuzha'
+          ],
+          'Alappuzha': [
+            'Alappuzha Town', 'Cherthala', 'Kayamkulam', 'Haripad', 'Mavelikkara',
+            'Chengannur', 'Ambalappuzha', 'Kuttanad', 'Aroor', 'Mararikulam',
+            'Thuravoor', 'Mannar', 'Edathua', 'Punnapra', 'Muhamma',
+            'Kainakary', 'Thakazhy', 'Charummoodu', 'Pattanakkad', 'Kanjikuzhi',
+            'Kuthiathodu', 'Ezhupunna', 'Kodamthuruth', 'Panavally', 'Perumbalam',
+            'Thanneermukkom', 'Mannanchery', 'Aryad', 'Mararikulam South', 'Mararikulam North',
+            'Kalavoor', 'Kommady', 'Avalookkunnu', 'Ambalappuzha North', 'Ambalappuzha South',
+            'Purakkad', 'Karuvatta', 'Pallipad', 'Kumarapuram', 'Cheppad',
+            'Mutukulam', 'Arattupuzha', 'Pathiyoor', 'Bharanikkavu ALP', 'Chunakkara',
+            'Vallikunnam', 'Nooranad', 'Pala Mel', 'Thazhakara', 'Thekkekara',
+            'Venmony', 'Ala', 'Puliyoor', 'Budhanoor', 'Mulakuzha',
+            'Pandalam Border', 'Ramankary', 'Veliyanad', 'Champakkulam', 'Nedumudi',
+            'Chambakulam', 'Kuttanad North', 'Muttar', 'Kavalam', 'Pulincunnoo'
+          ],
+          'Kottayam': [
+            'Kottayam Town', 'Changanassery', 'Pala', 'Ettumanoor', 'Vaikom',
+            'Kanjirappally', 'Erattupetta', 'Pampady', 'Ponkunnam', 'Chingavanam',
+            'Kuravilangad', 'Mundakayam', 'Manarcad', 'Kumarakom', 'Thalayolaparambu',
+            'Kaduthuruthy', 'Poonjar', 'Bharananganam', 'Nattakom', 'Panachikkadu',
+            'Puthuppally', 'Vakathanam', 'Kurichy', 'Madappally', 'Paippad',
+            'Thrickodithanam', 'Veliyannoor', 'Uzhavoor', 'Ramapuram KTM', 'Meenachil',
+            'Teekoy', 'Poonjar Thekkekkara', 'Melukavu', 'Moonnilavu', 'Thalanad',
+            'Kozhuvanal', 'Mutholy', 'Karoor', 'Valavoor', 'Kadanad',
+            'Kidangoor', 'Athirampuzha', 'Ayarkunnam', 'Kummanam', 'Thiruvarppu',
+            'Kudamaloor', 'Neendoor', 'Onamthuruth', 'Aymanam', 'Arpookara',
+            'Manjoor', 'Kanakkary', 'Veloor', 'Vechoor', 'Chempu',
+            'Maravanthuruth', 'Kallara KTM', 'Udayanapuram', 'TV Puram', 'Njeezhoor',
+            'Kaduthuruthy Gramam', 'Appanchira', 'Kappumthala', 'Muttuchira', 'Njandu para',
+            'Kooroppada', 'Meenadam', 'Pallickathodu', 'Vellavoor', 'Kangazha',
+            'Nedumkunnam', 'Karukachal', 'Chirakkadavu', 'Parathodu', 'Koovappally',
+            'Erumely', 'Manimala', 'Kottikkal', 'Mukkoottuthara', 'Mundakayam Gramam'
+          ],
+          'Idukki': [
+            'Thodupuzha', 'Munnar', 'Kattappana', 'Adimali', 'Nedumkandam',
+            'Kumily', 'Peermade', 'Cheruthoni', 'Vagamon', 'Moolamattom',
+            'Rajakkad', 'Upputhara', 'Devikulam', 'Marayoor', 'Vandanmedu',
+            'Karimannoor', 'Karimkunnam', 'Udumbanchola', 'Baisonvally', 'Chinnakanal',
+            'Pallivasal', 'Vellathooval', 'Konathukunnu', 'Santhanpara', 'Pooppara',
+            'Chathurangappara', 'Kanchiyar', 'Ayyappancoil', 'Thankamani', 'Rajapuram IDK',
+            'Vathikudy', 'Murickassery', 'Kanjikuzhi IDK', 'Kudayathoor', 'Alakkode IDK',
+            'Muttom IDK', 'Edavetty', 'Kumaramangalam', 'Manakkad', 'Vannappuram',
+            'Elappara', 'Vandiperiyar', 'Peruvanthanam', 'Kokkayyar', 'Marykulam',
+            'Kanthaalloor', 'Vattavada', 'Mankulam', 'Suryanelli', 'Pallikunnu IDK'
+          ],
+          'Ernakulam': [
+            'Kochi', 'Aluva', 'Kakkanad', 'Edappally', 'Vyttila',
+            'Tripunithura', 'Kaloor', 'Perumbavoor', 'Angamaly', 'Muvattupuzha',
+            'Kothamangalam', 'Kalamassery', 'Fort Kochi', 'Maradu', 'North Paravur',
+            'Piravom', 'Kolenchery', 'Palarivattom', 'Eloor', 'Thrikkakara',
+            'Pattimattom', 'Koothattukulam', 'Varapuzha', 'Cherai', 'Kalady',
+            'Mattancherry', 'Thevara', 'Ponnurunni', 'Pachalam', 'Thammanam',
+            'Kadavanthra', 'Panampilly Nagar', 'Ernakulam South', 'Ernakulam North', 'Willingdon Island',
+            'Chottanikkara', 'Udayamperoor', 'Thiruvankulam', 'Nadama', 'Poothrikka',
+            'Ramamangalam', 'Maneed', 'Thirumarady', 'Palakuzha', 'Elanji',
+            'Arakuzha', 'Valakom', 'Pothanicad', 'Kuttampuzha', 'Varappetty',
+            'Neriamangalam', 'Keerampara', 'Paingottoor', 'Pindimana', 'Kavalangad',
+            'Ayavana', 'Marady', 'Avoli', 'Aikaranad', 'Mazhuvannur',
+            'Vengola', 'Mudakkuzha', 'Rayamangalam', 'Asamannoor', 'Koovappady',
+            'Okkanad', 'Thuravoor EKM', 'Chengamanad', 'Nedumbassery', 'Kanjoor',
+            'Malayattoor', 'Manjapra', 'Ayyampuzha', 'Mookkannoor', 'Karukutty',
+            'Puthenvelikkara', 'Chendamangalam', 'Kottuvally', 'Ezhikkara', 'Vadakkekkara',
+            'Chittattukara', 'Kadamakkudy', 'Mulavukad', 'Vallarpadam', 'Njarakkal',
+            'Elamkunnapuzha', 'Pallipuram EKM', 'Kuzhuppilly', 'Munambam', 'Cheranalloor'
+          ],
+          'Thrissur': [
+            'Thrissur City', 'Chalakudy', 'Irinjalakuda', 'Kodungallur', 'Guruvayur',
+            'Kunnamkulam', 'Chavakkad', 'Wadakkanchery', 'Ollur', 'Pudukkad',
+            'Koratty', 'Mala', 'Triprayar', 'Mannuthy', 'Viyyur',
+            'Ayyanthole', 'Peringottukara', 'Pavaratty', 'Chazhur', 'Cherpu',
+            'Anthikkad', 'Kattur', 'Puthur TSR', 'Madakkathara', 'Nadathara',
+            'Avinissery', 'Kolazhy', 'Mulayam', 'Pananchery', 'Kuttanellur',
+            'Edakkunni', 'Marathakkara', 'Vallachira', 'Manalur', 'Kizhuppillikkara',
+            'Arimpur', 'Velookkara', 'Poomangalam', 'Alagappa Nagar', 'Amballur',
+            'Nenmanikkara', 'Parappookkara', 'Thottippal', 'Muriyad', 'Porathissery',
+            'Kallur Vadakkummuri', 'Meloor', 'Pariyaram TSR', 'Kodassery', 'Athirappilly',
+            'Kadukutty', 'Mala Gramam', 'Annamanada', 'Kuzhur', 'Poyya',
+            'Poyya North', 'Mathilakam', 'Sreenarayanapuram', 'Edavilangu', 'Eriyad',
+            'Methala', 'Pullut', 'Vellangallur', 'Puthenchira', 'Padiyoor',
+            'Venkitangu', 'Mullassery', 'Elavally', 'Venmanad', 'Choondal',
+            'Kandanassery', 'Chowannur', 'Porkulam', 'Kadangode', 'Erumapetty',
+            'Velur TSR', 'Mundathicode', 'Thekkumkara', 'Desamangalam', 'Varavoor',
+            'Chelakkara', 'Mullurkara', 'Pazhayannur', 'Thiruvilwamala', 'Kondazhy'
+          ],
           'Palakkad': [
             'Palakkad Town', 'Kodumba', 'Pudussery', 'Kanjikode', 'Marutha Road',
             'Olavakkode', 'Kalpathy', 'Chandranagar', 'Pirayiri', 'Yakkara',
@@ -3289,9 +3335,34 @@
             'Kadamkode', 'Tattamangalam', 'Vandazhy', 'Pazhambalacode', 'Tholanur',
             'Erimayur', 'Thenkurissi', 'Pudunagaram', 'Koduvayur', 'Vadavannur',
             'Muthalamada', 'Ayiloor', 'Nallepilly', 'Kozhinjampara', 'Eruthempathy',
-            'Lakkidi', 'Ambalappara', 'Vaniyamkulam', 'Tarur', 'Kavassery'
+            'Lakkidi', 'Ambalappara', 'Vaniyamkulam', 'Tarur', 'Kavassery',
+            'Puduppariyaram', 'Kottekkad', 'Sekharipuram', 'Sultanpet', 'Kunnathurmedu',
+            'Nurani', 'Tiruvalathur', 'Puthucode', 'Kannambra', 'Pallassana',
+            'Elavanchery', 'Vallanghy', 'Pattanchery', 'Perumatty', 'Vadakarapathy',
+            'Nattukal', 'Karimba', 'Alanallur', 'Kottoppadam', 'Kumaramputhur',
+            'Tachanattukara', 'Kanhirapuzha', 'Thenkara', 'Pottassery', 'Pudur',
+            'Sholayur', 'Karimpuzha', 'Vellinezhi', 'Nellaya', 'Cherpulasery South',
+            'Ananganadi', 'Chalavara', 'Kothakurussi', 'Lakkidi Perur', 'Kulukkallur',
+            'Muthuthala', 'Thirumittacode', 'Vilayur', 'Kappur', 'Pattithara'
           ],
-          'Malappuram': ['Malappuram Town', 'Manjeri', 'Perinthalmanna', 'Tirur', 'Kottakkal', 'Ponnani', 'Kondotty', 'Nilambur', 'Tanur', 'Valanchery', 'Parappanangadi', 'Tirurangadi', 'Edappal', 'Areekode', 'Wandoor', 'Vengara', 'Kuttippuram', 'Changaramkulam', 'Karuvarakundu', 'Chungathara', 'Mampad', 'Thenhipalam'],
+          'Malappuram': [
+            'Malappuram Town', 'Manjeri', 'Perinthalmanna', 'Tirur', 'Kottakkal',
+            'Ponnani', 'Kondotty', 'Nilambur', 'Tanur', 'Valanchery',
+            'Parappanangadi', 'Tirurangadi', 'Edappal', 'Areekode', 'Wandoor',
+            'Vengara', 'Kuttippuram', 'Changaramkulam', 'Karuvarakundu', 'Chungathara',
+            'Mampad', 'Thenhipalam', 'Kottappadi MLP', 'Up Hill', 'Munduparamba',
+            'Anakkayam', 'Pulpatta', 'Pandikkad', 'Keezhattur', 'Morayur',
+            'Kuzhimanna', 'Cherukavu', 'Cheacode', 'Pulikkal', 'Muthuvallur',
+            'Edavanna', 'Urangattiri', 'Keezhuparamba', 'Othukkungal', 'Pookkottur',
+            'Kannamangalam', 'Oorakam', 'Ponmala', 'Edarikode', 'Irimbiliyam',
+            'Edayur', 'Marakkara', 'Athavanad', 'Kalpakanchery', 'Valavannur',
+            'Thanalur', 'Niramaruthur', 'Ozhur', 'Ponmundam', 'Vettom',
+            'Nannambra', 'Moonniyur', 'Vallikkunnu', 'Peruvallur', 'Chelembra',
+            'Pallikkal MLP', 'Moothedam', 'Edakkara', 'Pothukallu', 'Vazhikkadavu',
+            'Amarambalam', 'Porur', 'Kalikavu', 'Thuvvur', 'Melattur',
+            'Aliparamba', 'Angadipuram', 'Kuruva', 'Pulamanthole', 'Thazhekode',
+            'Vellayur', 'Koottilangadi', 'Mankada', 'Makkaraparamba', 'Moorkkanad'
+          ],
           'Kozhikode': [
             'Kozhikode City', 'Vadakara', 'Koyilandy', 'Feroke', 'Ramanattukara',
             'Beypore', 'Balussery', 'Thamarassery', 'Mukkam', 'Perambra',
@@ -3302,11 +3373,46 @@
             'Nadakkavu', 'Karanthur', 'Thiruvambady', 'Kodenchery', 'Omassery',
             'Kattangal', 'Chathamangalam', 'Nanminda', 'Vellimadukunnu', 'Kottooli',
             'Chevayur', 'Karaparamba', 'Kappad', 'Orkkatteri', 'Villiappally',
-            'Ulliyeri', 'Koorachundu', 'Changaroth', 'Kayanna', 'Edacheri'
+            'Ulliyeri', 'Koorachundu', 'Changaroth', 'Kayanna', 'Edacheri',
+            'Nadapuram Gramam', 'Vanimal', 'Valayam', 'Chekkiad', 'Kunnummal',
+            'Kavilumpara', 'Maruthonkara', 'Thiruvallur', 'Chorode', 'Eramala',
+            'Onchiyam', 'Azhiyur', 'Thurayur', 'Keezhariyur', 'Thikkodi',
+            'Moodadi', 'Chemancheri', 'Ulliyeri Gramam', 'Kottur KKD', 'Unnikulam',
+            'Panangad KKD', 'Balussery Town', 'Koorachundu Gramam', 'Nochad', 'Kakkur',
+            'Kuruvattur', 'Perumanna', 'Peruvayal', 'Kodiyathur', 'Karassery',
+            'Puthuppady KKD', 'Kedavur', 'Koodaranhi', 'Nellikkaparamba', 'Poolacode'
           ],
-          'Wayanad': ['Kalpetta', 'Sulthan Bathery', 'Mananthavady', 'Meenangadi', 'Pulpally', 'Vythiri', 'Panamaram', 'Meppadi', 'Ambalavayal', 'Kenichira', 'Padinharathara', 'Pozhuthana', 'Vellamunda', 'Thirunelly'],
-          'Kannur': ['Kannur City', 'Thalassery', 'Payyanur', 'Taliparamba', 'Mattannur', 'Iritty', 'Koothuparamba', 'Panoor', 'Sreekandapuram', 'Pappinisseri', 'Chakkarakkal', 'Valapattanam', 'Azhikode', 'Dharmadam', 'Pazhayangadi', 'Mayyil', 'Peringome', 'Alakkode', 'Chokli'],
-          'Kasaragod': ['Kasaragod Town', 'Kanhangad', 'Nileshwaram', 'Cheruvathur', 'Uppala', 'Manjeshwar', 'Kumbla', 'Badiadka', 'Trikaripur', 'Hosdurg', 'Bekal', 'Chittarikkal', 'Vellarikundu', 'Muliyar', 'Paivalike']
+          'Wayanad': [
+            'Kalpetta', 'Sulthan Bathery', 'Mananthavady', 'Meenangadi', 'Pulpally',
+            'Vythiri', 'Panamaram', 'Meppadi', 'Ambalavayal', 'Kenichira',
+            'Padinharathara', 'Pozhuthana', 'Vellamunda', 'Thirunelly', 'Muttil',
+            'Kaniyambetta', 'Kottathara', 'Vengappally', 'Thariode', 'Kavumannam',
+            'Poothadi', 'Nenmeni', 'Noolpuzha', 'Mullankolly', 'Ambalavayal Gramam',
+            'Edavaka', 'Thavinhal', 'Panamaram Gramam', 'Thondernad', 'Vellamunda Gramam'
+          ],
+          'Kannur': [
+            'Kannur City', 'Thalassery', 'Payyanur', 'Taliparamba', 'Mattannur',
+            'Iritty', 'Koothuparamba', 'Panoor', 'Sreekandapuram', 'Pappinisseri',
+            'Chakkarakkal', 'Valapattanam', 'Azhikode', 'Dharmadam', 'Pazhayangadi',
+            'Mayyil', 'Peringome', 'Alakkode', 'Chokli', 'Burnassery',
+            'Thavakkara', 'Pallikkunnu KNR', 'Chirakkal', 'Puzhathi', 'Elayavoor',
+            'Munderi', 'Kadambur', 'Chembilode', 'Edakkad KNR', 'Muzhappilangad',
+            'Anjarakandy', 'Vengad', 'Pinarayi', 'Kadirur', 'Eranholi',
+            'New Mahe', 'Mokeri', 'Pariyaram KNR', 'Kalliasseri', 'Narath',
+            'Kolacherry', 'Malappattam', 'Kuttiattoor', 'Ulikkal', 'Payyavoor',
+            'Chapparapadavu', 'Naduvil', 'Chengalayi', 'Kurumathur', 'Pariyaram Gramam',
+            'Ramanthali', 'Karivellur', 'Peralam', 'Kankol', 'Cherupuzha'
+          ],
+          'Kasaragod': [
+            'Kasaragod Town', 'Kanhangad', 'Nileshwaram', 'Cheruvathur', 'Uppala',
+            'Manjeshwar', 'Kumbla', 'Badiadka', 'Trikaripur', 'Hosdurg',
+            'Bekal', 'Chittarikkal', 'Vellarikundu', 'Muliyar', 'Paivalike',
+            'Vidyanagar', 'Kasaba KSD', 'Chengala', 'Madhur', 'Mogral Puthur',
+            'Kumbala Gramam', 'Meenja', 'Enmakaje', 'Mangalpady', ' Vorkady',
+            'Putige', 'Bellur', 'Karadka', 'Delampady', 'Bedadka',
+            'Kutikole', 'Panathady', 'Kallar KSD', 'Balal', 'East Eleri',
+            'West Eleri', 'Kayyur Cheemeni', 'Padne', 'Pilicode', 'Kudlu'
+          ]
         };
         var ALL_DISTRICTS = Object.keys(KERALA_LOCATIONS);
 
@@ -3426,6 +3532,7 @@
           } catch (e) {}
         }
 
+        /* All 24 Service Categories (Clean, Complete Bilingual Set) */
         var CATEGORIES = [
           { id: 'electrician', en: 'Electrician', ml: 'ഇലക്ട്രീഷ്യൻ', svg: '<svg width="24" height="24" viewBox="0 0 36 36" fill="none"><path d="M20.5 3L7.5 20h8.5l-1.5 13L28.5 15h-8.5L20.5 3z" fill="#FACC15" stroke="#1F2937" stroke-width="2" stroke-linejoin="round"/></svg>' },
           { id: 'plumber', en: 'Plumber', ml: 'പ്ലംബർ', svg: '<svg width="24" height="24" viewBox="0 0 36 36" fill="none"><path d="M22.5 6.5a6.5 6.5 0 0 0-8.2 8.2L7 22a2.8 2.8 0 0 0 4 4l7.3-7.3a6.5 6.5 0 0 0 8.2-8.2l-3.6 3.6-3-3 3.6-3.6z" fill="#CBD5E1" stroke="#1F2937" stroke-width="1.9"/><path d="M27.5 19s-4 4.8-4 7.5a4 4 0 0 0 8 0c0-2.7-4-7.5-4-7.5z" fill="#38BDF8" stroke="#1F2937" stroke-width="1.7"/></svg>' },
@@ -3483,6 +3590,8 @@
             custRegFreeNote: '✓ 100% Free Service — No Registration Fees or Hidden Charges',
             txtAlreadyReg: 'Already registered?',
             btnGoLogin: 'Login here',
+            manualSetBtn: 'Set Location',
+            regSuccessBrandPill: 'SAHAAYAMGO',
             regSuccessTitle: 'SahaayamGo Registration',
             regSuccessDesc: 'Your free customer account is registered. Please continue to login with your 10-digit mobile number and PIN.',
             btnContinueLogin: 'Continue to Login →',
@@ -3568,8 +3677,8 @@
             logoutBtn: 'Logout',
             logoutSuccessTitle: 'Logged Out',
             logoutSuccessBody: 'You have been logged out and returned to the home screen.',
-            exitTitle: 'Are you sure want to exit',
-            exitDesc: 'നിങ്ങൾ ഹോം സ്ക്രീനിലേക്ക് ആയിരിക്കും പോകുന്നത്. ഇത് ക്ലോസ് ചെയ്തു കഴിഞ്ഞാൽ'
+            exitTitle: 'Exit SahaayamGo?',
+            exitDesc: 'Are you sure you want to exit SahaayamGo right now?'
           },
           ml: {
             landingHeadline: 'കേരളത്തിലെ വിശ്വസ്തരായ<br />തൊഴിലാളികൾ, ഒരു ടാപ്പിൽ!',
@@ -3600,6 +3709,8 @@
             custRegFreeNote: '✓ 100% സൗജന്യ സേവനം — രജിസ്ട്രേഷൻ ഫീസില്ല',
             txtAlreadyReg: 'ഇതിനകം രജിസ്റ്റർ ചെയ്തതാണോ?',
             btnGoLogin: 'ഇവിടെ ലോഗിൻ ചെയ്യുക',
+            manualSetBtn: 'സെറ്റ് ചെയ്യുക',
+            regSuccessBrandPill: 'സഹായം ഗോ',
             regSuccessTitle: 'സഹായം ഗോ രജിസ്ട്രേഷൻ',
             regSuccessDesc: 'നിങ്ങളുടെ സൗജന്യ കസ്റ്റമർ അക്കൗണ്ട് രജിസ്റ്റർ ചെയ്തു. തുടരാൻ 10 അക്ക മൊബൈൽ നമ്പറും പിന്നും നൽകി ലോഗിൻ ചെയ്യുക.',
             btnContinueLogin: 'ലോഗിനിലേക്ക് തുടരുക →',
@@ -3685,13 +3796,13 @@
             logoutBtn: 'ലോഗ് ഔട്ട്',
             logoutSuccessTitle: 'ലോഗ് ഔട്ട് പൂർത്തിയായി',
             logoutSuccessBody: 'നിങ്ങൾ ലോഗ് ഔട്ട് ചെയ്ത് ഹോം സ്ക്രീനിലേക്ക് മടങ്ങിയിരിക്കുന്നു.',
-            exitTitle: 'Are you sure want to exit',
-            exitDesc: 'നിങ്ങൾ ഹോം സ്ക്രീനിലേക്ക് ആയിരിക്കും പോകുന്നത്. ഇത് ക്ലോസ് ചെയ്തു കഴിഞ്ഞാൽ'
+            exitTitle: 'സഹായം ഗോയിൽ നിന്ന് പുറത്തുപോകണോ?',
+            exitDesc: 'നിങ്ങൾക്ക് ഇപ്പോൾ SahaayamGo ആപ്പിൽ നിന്ന് പുറത്തുപോകണമെന്ന് ഉറപ്പാണോ?'
           }
         };
 
         /* ===================================================================
-           HELPERS, BANNERS & INLINE DROPDOWNS
+           HELPERS, BANNERS & FRICTIONLESS SEARCHABLE DROPDOWNS
            =================================================================== */
         function setText(id, val) { var el = document.getElementById(id); if (el) el.textContent = val; }
         function setHtml(id, val) { var el = document.getElementById(id); if (el) el.innerHTML = val; }
@@ -3702,6 +3813,13 @@
           if (!el) return;
           if (msg) { el.textContent = msg; el.classList.add('show'); }
           else { el.textContent = ''; el.classList.remove('show'); }
+        }
+
+        function setDashGpsStatus(msg) {
+          var el = document.getElementById('dashLocGpsStatus');
+          if (!el) return;
+          if (msg) { el.textContent = msg; el.style.display = 'block'; }
+          else { el.textContent = ''; el.style.display = 'none'; }
         }
 
         function closeInlineDropdowns() {
@@ -3731,112 +3849,257 @@
           if (btn) btn.setAttribute('aria-expanded', 'false');
         }
 
-        function renderDistrictDropdown(query) {
+        function districtHasMatchingArea(distName, q) {
+          var list = KERALA_LOCATIONS[distName] || [];
+          for (var i = 0; i < list.length; i++) {
+            if (list[i].toLowerCase().indexOf(q) !== -1) return list[i];
+          }
+          return null;
+        }
+
+        function renderDistrictDropdown(query, shouldFocusSearch) {
           var listEl = document.getElementById('regDistrictList');
           if (!listEl) return;
           var q = String(query || '').trim().toLowerCase();
-          var matches = ALL_DISTRICTS.filter(function (d) { return !q || d.toLowerCase().indexOf(q) !== -1; });
+
+          var matches = [];
+          ALL_DISTRICTS.forEach(function (d) {
+            var directMatch = !q || d.toLowerCase().indexOf(q) !== -1;
+            var areaMatch = q ? districtHasMatchingArea(d, q) : null;
+            if (directMatch || areaMatch) {
+              matches.push({ district: d, matchedArea: areaMatch });
+            }
+          });
+
           listEl.innerHTML = '';
 
           var bar = document.createElement('div');
           bar.className = 'inline-dd-toolbar';
-          bar.innerHTML = '<span>' + (currentLang === 'ml' ? '14 ജില്ലകൾ' : 'All 14 Districts') + '</span>';
+
+          var topRow = document.createElement('div');
+          topRow.className = 'inline-dd-toolbar-top';
+          topRow.innerHTML = '<span>' + (currentLang === 'ml' ? '14 ജില്ലകൾ (സ്ഥലവും തിരയാം)' : '14 Districts (Search area too)') + '</span>';
+
           var clrBtn = document.createElement('button');
           clrBtn.type = 'button';
           clrBtn.className = 'inline-dd-clear-btn';
-          clrBtn.textContent = currentLang === 'ml' ? 'മാറ്റുക / ക്ലിയർ' : 'Change / Clear';
+          clrBtn.textContent = currentLang === 'ml' ? 'ഓൾ ഡിസ്ട്രിക്റ്റ്' : 'All Districts';
           clrBtn.addEventListener('click', function (e) {
             e.stopPropagation();
             selectedDistrict = '';
             selectedArea = '';
             document.getElementById('regDistrictInput').value = '';
             document.getElementById('regAreaInput').value = '';
-            renderDistrictDropdown('');
-            document.getElementById('regDistrictInput').focus();
+            renderDistrictDropdown('', true);
           });
-          bar.appendChild(clrBtn);
+          topRow.appendChild(clrBtn);
+          bar.appendChild(topRow);
+
+          var searchRow = document.createElement('div');
+          searchRow.className = 'inline-dd-search-box';
+          var searchInp = document.createElement('input');
+          searchInp.type = 'text';
+          searchInp.className = 'inline-dd-search-input';
+          searchInp.placeholder = currentLang === 'ml' ? 'ജില്ലയോ ഏരിയയോ തിരയുക...' : 'Search district or area...';
+          searchInp.value = query || '';
+          searchInp.addEventListener('click', function (e) { e.stopPropagation(); });
+          searchInp.addEventListener('input', function () {
+            renderDistrictDropdown(searchInp.value, false);
+            var reInp = listEl.querySelector('.inline-dd-search-input');
+            if (reInp) {
+              reInp.focus();
+              var len = reInp.value.length;
+              try { reInp.setSelectionRange(len, len); } catch (err) {}
+            }
+          });
+          searchRow.innerHTML = '<span style="font-size:0.72rem;color:#54695e;">🔍</span>';
+          searchRow.appendChild(searchInp);
+          bar.appendChild(searchRow);
           listEl.appendChild(bar);
+
+          var allDistItem = document.createElement('button');
+          allDistItem.type = 'button';
+          allDistItem.className = 'inline-dd-item' + (!selectedDistrict ? ' selected' : '');
+          allDistItem.innerHTML =
+            '<span>' + (currentLang === 'ml' ? 'All Districts (എല്ലാ ജില്ലകളും)' : 'All Districts') + '</span>' +
+            '<span class="inline-dd-subtag">' + (!selectedDistrict ? '✓' : 'Reset') + '</span>';
+          allDistItem.addEventListener('click', function (e) {
+            e.stopPropagation();
+            selectedDistrict = '';
+            selectedArea = '';
+            document.getElementById('regDistrictInput').value = '';
+            document.getElementById('regAreaInput').value = '';
+            renderDistrictDropdown('', true);
+          });
+          listEl.appendChild(allDistItem);
 
           if (!matches.length) {
             var empty = document.createElement('div');
             empty.className = 'inline-dd-empty';
-            empty.textContent = currentLang === 'ml' ? 'ജില്ല കണ്ടെത്തിയില്ല' : 'No district found';
+            empty.textContent = currentLang === 'ml' ? 'ജില്ല കണ്ടെത്തിയില്ല' : 'No matching district found';
             listEl.appendChild(empty);
             return;
           }
-          matches.forEach(function (d) {
+
+          matches.forEach(function (entry) {
+            var d = entry.district;
             var btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'inline-dd-item' + (selectedDistrict === d ? ' selected' : '');
-            btn.innerHTML = '<span>' + d + '</span>' + (selectedDistrict === d ? '<span>✓</span>' : '');
+            var rightTag = entry.matchedArea
+              ? '<span class="inline-dd-subtag">has ' + entry.matchedArea + '</span>'
+              : (selectedDistrict === d ? '<span class="inline-dd-subtag">✓</span>' : '<span class="inline-dd-subtag">' + KERALA_LOCATIONS[d].length + ' places</span>');
+            btn.innerHTML = '<span>' + d + '</span>' + rightTag;
             btn.addEventListener('click', function () {
               selectedDistrict = d;
-              selectedArea = '';
               document.getElementById('regDistrictInput').value = d;
-              document.getElementById('regAreaInput').value = '';
-              listEl.classList.remove('open');
-              renderAreaDropdown('');
-              document.getElementById('regAreaList').classList.add('open');
+              if (entry.matchedArea) {
+                selectedArea = entry.matchedArea;
+                document.getElementById('regAreaInput').value = entry.matchedArea;
+                listEl.classList.remove('open');
+              } else {
+                selectedArea = '';
+                document.getElementById('regAreaInput').value = '';
+                listEl.classList.remove('open');
+                renderAreaDropdown('', true);
+                document.getElementById('regAreaList').classList.add('open');
+              }
             });
             listEl.appendChild(btn);
           });
+
+          listEl.classList.add('open');
+          if (shouldFocusSearch) {
+            setTimeout(function () {
+              var s = listEl.querySelector('.inline-dd-search-input');
+              if (s) s.focus();
+            }, 30);
+          }
         }
 
-        function renderAreaDropdown(query) {
+        function renderAreaDropdown(query, shouldFocusSearch) {
           var listEl = document.getElementById('regAreaList');
           if (!listEl) return;
+          var typedDist = (document.getElementById('regDistrictInput').value || '').trim();
+          var dist = KERALA_LOCATIONS[typedDist] ? typedDist : (KERALA_LOCATIONS[selectedDistrict] ? selectedDistrict : '');
           var q = String(query || '').trim().toLowerCase();
-          var baseAreas = KERALA_LOCATIONS[selectedDistrict] || [];
-          var matches = baseAreas.filter(function (a) { return !q || a.toLowerCase().indexOf(q) !== -1; });
+
+          var pool = [];
+          if (dist) {
+            pool = KERALA_LOCATIONS[dist].map(function (a) { return { area: a, district: dist }; });
+          } else {
+            ALL_DISTRICTS.forEach(function (dName) {
+              KERALA_LOCATIONS[dName].forEach(function (a) { pool.push({ area: a, district: dName }); });
+            });
+          }
+
+          var matches = pool.filter(function (entry) {
+            return !q || entry.area.toLowerCase().indexOf(q) !== -1 || entry.district.toLowerCase().indexOf(q) !== -1;
+          });
+
           listEl.innerHTML = '';
 
           var bar = document.createElement('div');
           bar.className = 'inline-dd-toolbar';
-          bar.innerHTML = '<span>' + (selectedDistrict ? selectedDistrict : (currentLang === 'ml' ? 'ഏരിയ തിരഞ്ഞെടുക്കുക' : 'Select Area')) + '</span>';
+
+          var topRow = document.createElement('div');
+          topRow.className = 'inline-dd-toolbar-top';
+          topRow.innerHTML = '<span>' + (dist ? dist + ' (' + KERALA_LOCATIONS[dist].length + ')' : (currentLang === 'ml' ? 'എല്ലാ ഏരിയകളും' : 'All Kerala Areas')) + '</span>';
+
           var clrBtn = document.createElement('button');
           clrBtn.type = 'button';
           clrBtn.className = 'inline-dd-clear-btn';
-          clrBtn.textContent = currentLang === 'ml' ? 'മാറ്റുക / ക്ലിയർ' : 'Change / Clear';
+          clrBtn.textContent = currentLang === 'ml' ? 'ഓൾ ഏരിയാസ്' : 'All Areas';
           clrBtn.addEventListener('click', function (e) {
             e.stopPropagation();
             selectedArea = '';
             document.getElementById('regAreaInput').value = '';
-            renderAreaDropdown('');
-            document.getElementById('regAreaInput').focus();
+            renderAreaDropdown('', true);
           });
-          bar.appendChild(clrBtn);
+          topRow.appendChild(clrBtn);
+          bar.appendChild(topRow);
+
+          var searchRow = document.createElement('div');
+          searchRow.className = 'inline-dd-search-box';
+          var searchInp = document.createElement('input');
+          searchInp.type = 'text';
+          searchInp.className = 'inline-dd-search-input';
+          searchInp.placeholder = currentLang === 'ml' ? 'ടൗൺ, വില്ലേജ്, ഗ്രാമം തിരയുക...' : 'Search town, village, gramam...';
+          searchInp.value = query || '';
+          searchInp.addEventListener('click', function (e) { e.stopPropagation(); });
+          searchInp.addEventListener('input', function () {
+            renderAreaDropdown(searchInp.value, false);
+            var reInp = listEl.querySelector('.inline-dd-search-input');
+            if (reInp) {
+              reInp.focus();
+              var len = reInp.value.length;
+              try { reInp.setSelectionRange(len, len); } catch (err) {}
+            }
+          });
+          searchRow.innerHTML = '<span style="font-size:0.72rem;color:#54695e;">🔍</span>';
+          searchRow.appendChild(searchInp);
+          bar.appendChild(searchRow);
           listEl.appendChild(bar);
 
-          matches.forEach(function (a) {
+          var allAreasItem = document.createElement('button');
+          allAreasItem.type = 'button';
+          allAreasItem.className = 'inline-dd-item' + (!selectedArea ? ' selected' : '');
+          allAreasItem.innerHTML =
+            '<span>' + (currentLang === 'ml' ? 'All Areas (എല്ലാ ഏരിയകളും)' : 'All Areas') + '</span>' +
+            '<span class="inline-dd-subtag">' + (!selectedArea ? '✓' : 'Reset') + '</span>';
+          allAreasItem.addEventListener('click', function (e) {
+            e.stopPropagation();
+            selectedArea = '';
+            document.getElementById('regAreaInput').value = '';
+            renderAreaDropdown('', true);
+          });
+          listEl.appendChild(allAreasItem);
+
+          if (!matches.length) {
+            if (q) {
+              var customBtn = document.createElement('button');
+              customBtn.type = 'button';
+              customBtn.className = 'inline-dd-item selected';
+              customBtn.innerHTML = '<span>+ ' + (currentLang === 'ml' ? 'ഉപയോഗിക്കുക: ' : 'Use: ') + query.trim() + '</span><span class="inline-dd-subtag">✓</span>';
+              customBtn.addEventListener('click', function () {
+                selectedArea = query.trim();
+                document.getElementById('regAreaInput').value = selectedArea;
+                listEl.classList.remove('open');
+              });
+              listEl.appendChild(customBtn);
+            } else {
+              var empty = document.createElement('div');
+              empty.className = 'inline-dd-empty';
+              empty.textContent = currentLang === 'ml' ? 'സ്ഥലം കണ്ടെത്തിയില്ല' : 'No area found';
+              listEl.appendChild(empty);
+            }
+            listEl.classList.add('open');
+            return;
+          }
+
+          matches.slice(0, 80).forEach(function (entry) {
             var btn = document.createElement('button');
             btn.type = 'button';
-            btn.className = 'inline-dd-item' + (selectedArea === a ? ' selected' : '');
-            btn.innerHTML = '<span>' + a + '</span>' + (selectedArea === a ? '<span>✓</span>' : '');
+            btn.className = 'inline-dd-item' + (selectedArea === entry.area ? ' selected' : '');
+            btn.innerHTML =
+              '<span>' + entry.area + '</span>' +
+              '<span class="inline-dd-subtag">' + (selectedArea === entry.area ? '✓ ' : '') + entry.district + '</span>';
             btn.addEventListener('click', function () {
-              selectedArea = a;
-              document.getElementById('regAreaInput').value = a;
+              selectedDistrict = entry.district;
+              selectedArea = entry.area;
+              document.getElementById('regDistrictInput').value = entry.district;
+              document.getElementById('regAreaInput').value = entry.area;
               listEl.classList.remove('open');
             });
             listEl.appendChild(btn);
           });
-          if (q && matches.every(function (a) { return a.toLowerCase() !== q; })) {
-            var customBtn = document.createElement('button');
-            customBtn.type = 'button';
-            customBtn.className = 'inline-dd-item';
-            customBtn.style.color = '#0b5d3b';
-            customBtn.textContent = (currentLang === 'ml' ? '✓ ചേർക്കുക: "' : '✓ Use custom area: "') + query.trim() + '"';
-            customBtn.addEventListener('click', function () {
-              selectedArea = query.trim();
-              document.getElementById('regAreaInput').value = selectedArea;
-              listEl.classList.remove('open');
-            });
-            listEl.appendChild(customBtn);
-          }
-          if (!matches.length && !q) {
-            var empty = document.createElement('div');
-            empty.className = 'inline-dd-empty';
-            empty.textContent = currentLang === 'ml' ? 'ആദ്യം ജില്ല തിരഞ്ഞെടുക്കുക' : 'Select a district first';
-            listEl.appendChild(empty);
+
+          listEl.classList.add('open');
+          if (shouldFocusSearch) {
+            setTimeout(function () {
+              var s = listEl.querySelector('.inline-dd-search-input');
+              if (s) s.focus();
+            }, 30);
           }
         }
 
@@ -3844,153 +4107,212 @@
           var listEl = document.getElementById('dashLocList');
           if (!listEl) return;
           var q = String(query || '').trim().toLowerCase();
-          var currentVal = (document.getElementById('locationSelect') || {}).value || '';
-          var items = [];
+          var currentVal = ((document.getElementById('locationSelect') || {}).value || '').trim();
+          listEl.innerHTML = '';
 
-          ALL_DISTRICTS.forEach(function (dist) {
-            if (!q || dist.toLowerCase().indexOf(q) !== -1) {
-              items.push({ label: dist, sub: currentLang === 'ml' ? 'ജില്ല' : 'District', value: dist + ', Kerala' });
+          var allAreasTop = document.createElement('button');
+          allAreasTop.type = 'button';
+          allAreasTop.className = 'dash-loc-item';
+          allAreasTop.style.fontWeight = '800';
+          allAreasTop.style.color = '#07472c';
+          allAreasTop.innerHTML =
+            '<span>' + (currentLang === 'ml' ? 'All Districts & All Areas' : 'All Districts & All Areas') + '</span>' +
+            '<span class="dash-loc-item-sub">Reset</span>';
+          allAreasTop.addEventListener('click', function () {
+            var inp = document.getElementById('dashLocSearchInput');
+            if (inp) { inp.value = ''; inp.focus(); }
+            renderDashLocList('');
+          });
+          listEl.appendChild(allAreasTop);
+
+          var items = [];
+          ALL_DISTRICTS.forEach(function (dName) {
+            var dFull = dName + ', Kerala';
+            if (!q || dName.toLowerCase().indexOf(q) !== -1 || dFull.toLowerCase().indexOf(q) !== -1) {
+              items.push({ label: dName, full: dFull, sub: 'District', isSelected: currentVal === dFull || currentVal === dName });
             }
-            var areas = KERALA_LOCATIONS[dist] || [];
-            areas.forEach(function (area) {
-              if (!q || area.toLowerCase().indexOf(q) !== -1 || dist.toLowerCase().indexOf(q) !== -1) {
-                items.push({ label: area, sub: dist, value: area + ', ' + dist });
+            KERALA_LOCATIONS[dName].forEach(function (aName) {
+              if (!q || aName.toLowerCase().indexOf(q) !== -1 || dName.toLowerCase().indexOf(q) !== -1) {
+                var aFull = aName + ', ' + dName;
+                items.push({ label: aName, full: aFull, sub: dName, isSelected: currentVal === aFull || currentVal === aName });
               }
             });
           });
 
-          listEl.innerHTML = '';
-          if (!items.length && !q) {
+          if (!items.length) {
             var empty = document.createElement('div');
             empty.className = 'dash-loc-empty';
-            empty.textContent = currentLang === 'ml' ? 'സ്ഥലങ്ങൾ ലഭ്യമല്ല' : 'No locations available';
+            empty.textContent = currentLang === 'ml' ? 'ലിസ്റ്റിൽ പൊരുത്തപ്പെടുന്ന സ്ഥലം ഇല്ല' : 'No matching place in list';
             listEl.appendChild(empty);
-            return;
-          }
-
-          var capped = q ? items.slice(0, 60) : items.slice(0, 80);
-          capped.forEach(function (it) {
-            var btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'dash-loc-item' + (currentVal === it.value ? ' selected' : '');
-            btn.innerHTML =
-              '<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + it.label + '</span>' +
-              '<span class="dash-loc-item-sub">' + it.sub + '</span>';
-            btn.addEventListener('click', function () {
-              setDashboardLocationValue(it.value, it.label);
-              closeDashLocDropdown();
+          } else {
+            items.slice(0, 80).forEach(function (it) {
+              var btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'dash-loc-item' + (it.isSelected ? ' selected' : '');
+              btn.innerHTML =
+                '<span>' + it.label + '</span>' +
+                '<span class="dash-loc-item-sub">' + (it.isSelected ? '✓ ' : '') + it.sub + '</span>';
+              btn.addEventListener('click', function () {
+                setDashboardLocationValue(it.full, it.label);
+                closeDashLocDropdown();
+              });
+              listEl.appendChild(btn);
             });
-            listEl.appendChild(btn);
-          });
+          }
 
           if (q) {
             var customBtn = document.createElement('button');
             customBtn.type = 'button';
             customBtn.className = 'dash-loc-custom-btn';
-            customBtn.textContent = (currentLang === 'ml' ? '✓ ഉപയോഗിക്കുക: "' : '✓ Use custom area: "') + String(query).trim() + '"';
+            customBtn.textContent = '+ ' + (currentLang === 'ml' ? 'ലൊക്കേഷൻ സെറ്റ് ചെയ്യുക: ' : 'Set custom location: ') + query.trim();
             customBtn.addEventListener('click', function () {
-              var typed = String(query).trim();
-              setDashboardLocationValue(typed + ', Kerala', typed);
+              var cleanQ = query.trim();
+              setDashboardLocationValue(cleanQ + ', Kerala', cleanQ);
               closeDashLocDropdown();
             });
             listEl.appendChild(customBtn);
           }
         }
 
-        /* Resilient Multi-Source GPS Location Detector for Kerala */
         function matchKeralaDistrictFromText(text) {
           var low = String(text || '').toLowerCase();
           for (var i = 0; i < ALL_DISTRICTS.length; i++) {
             var d = ALL_DISTRICTS[i];
             if (low.indexOf(d.toLowerCase()) !== -1) return d;
           }
-          if (low.indexOf('trivandrum') !== -1 || low.indexOf('tvm') !== -1) return 'Thiruvananthapuram';
-          if (low.indexOf('cochin') !== -1 || low.indexOf('ernakulam') !== -1) return 'Ernakulam';
+          if (low.indexOf('trivandrum') !== -1 || low.indexOf('tvm') !== -1 || low.indexOf('thiruvananthapuram') !== -1) return 'Thiruvananthapuram';
+          if (low.indexOf('cochin') !== -1 || low.indexOf('ernakulam') !== -1 || low.indexOf('kochi') !== -1) return 'Ernakulam';
           if (low.indexOf('calicut') !== -1 || low.indexOf('kozhikode') !== -1) return 'Kozhikode';
           if (low.indexOf('palghat') !== -1 || low.indexOf('palakkad') !== -1) return 'Palakkad';
+          if (low.indexOf('kaduthuruthy') !== -1 || low.indexOf('kottayam') !== -1) return 'Kottayam';
+          if (low.indexOf('balussery') !== -1 || low.indexOf('balassery') !== -1) return 'Kozhikode';
           return null;
         }
 
-        function matchNearestLocalPlace(rawArea, dist) {
+        function ensureAreaInDistrictList(dist, areaName) {
+          var cleanArea = String(areaName || '').trim();
+          if (!cleanArea) return;
+          var targetDist = (dist && KERALA_LOCATIONS[dist]) ? dist : 'Palakkad';
+          var exists = KERALA_LOCATIONS[targetDist].some(function (a) {
+            return a.toLowerCase() === cleanArea.toLowerCase();
+          });
+          if (!exists) {
+            KERALA_LOCATIONS[targetDist].unshift(cleanArea);
+          }
+        }
+
+        function matchNearestLocalPlace(rawArea, dist, fullContextText) {
           var clean = String(rawArea || '').trim();
           var low = clean.toLowerCase();
+          var ctxLow = String(fullContextText || '').toLowerCase();
           var list = (dist && KERALA_LOCATIONS[dist]) ? KERALA_LOCATIONS[dist] : [];
-          for (var i = 0; i < list.length; i++) {
-            var item = list[i].toLowerCase();
-            if (low && (item.indexOf(low) !== -1 || low.indexOf(item) !== -1)) {
-              return list[i];
+
+          if (ctxLow.indexOf('balussery') !== -1 || ctxLow.indexOf('balassery') !== -1) {
+            return clean && low.indexOf('balussery') !== -1 ? clean : 'Balussery';
+          }
+          if (ctxLow.indexOf('kaduthuruthy') !== -1) {
+            return clean && low.indexOf('kaduthuruthy') !== -1 ? clean : 'Kaduthuruthy';
+          }
+
+          if (low) {
+            for (var i = 0; i < list.length; i++) {
+              var item = list[i].toLowerCase();
+              if (item === low || item.indexOf(low) !== -1 || low.indexOf(item) !== -1) {
+                return clean.length >= 3 ? clean : list[i];
+              }
             }
           }
+
+          var tokens = (low + ' ' + ctxLow).split(/[\s,/-]+/).filter(function (tok) { return tok.length >= 3; });
+          for (var tIdx = 0; tIdx < tokens.length; tIdx++) {
+            var tok = tokens[tIdx];
+            for (var lIdx = 0; lIdx < list.length; lIdx++) {
+              if (list[lIdx].toLowerCase().indexOf(tok) !== -1) {
+                return clean && low.indexOf(tok) !== -1 ? clean : list[lIdx];
+              }
+            }
+          }
+
           for (var dIdx = 0; dIdx < ALL_DISTRICTS.length; dIdx++) {
             var dName = ALL_DISTRICTS[dIdx];
             var dAreas = KERALA_LOCATIONS[dName] || [];
             for (var aIdx = 0; aIdx < dAreas.length; aIdx++) {
               var aLow = dAreas[aIdx].toLowerCase();
               if (low && (aLow.indexOf(low) !== -1 || low.indexOf(aLow) !== -1)) {
-                return dAreas[aIdx];
+                return clean.length >= 3 ? clean : dAreas[aIdx];
               }
             }
           }
-          return clean || (dist || 'Palakkad');
-        }
 
-        function syncGpsSwitchVisual() {
-          var regSw = document.getElementById('btnRegGpsSwitch');
-          var dashSw = document.getElementById('btnDashGpsSwitch');
-          var dashLbl = document.getElementById('dashGpsSwitchLbl');
-          [regSw, dashSw].forEach(function (btn) {
-            if (!btn) return;
-            btn.classList.toggle('off', !gpsSignalEnabled);
-            btn.setAttribute('aria-pressed', gpsSignalEnabled ? 'true' : 'false');
-          });
-          if (dashLbl) {
-            dashLbl.textContent = gpsSignalEnabled
-              ? (currentLang === 'ml' ? 'ഓൺ' : 'ON')
-              : (currentLang === 'ml' ? 'ഓഫ്' : 'OFF');
-          }
-        }
-
-        function showManualSetSuggestion(dist, area) {
-          lastGpsCandidate = { district: dist, area: area };
-          var label = area + ', ' + dist;
-          var msg = (currentLang === 'ml' ? 'GPS ലൊക്കേഷൻ: ' : 'GPS detected: ') + label;
-          var btnText = currentLang === 'ml' ? 'സെറ്റ് ചെയ്യുക' : 'Set Location';
-
-          var regBar = document.getElementById('regManualSetBar');
-          var regTxt = document.getElementById('regManualSetText');
-          var regBtn = document.getElementById('btnRegManualSet');
-          if (regBar && regTxt && regBtn) {
-            regTxt.textContent = msg;
-            regBtn.textContent = btnText;
-            regBar.classList.add('show');
-          }
-
-          var dashBar = document.getElementById('dashManualSetBar');
-          var dashTxt = document.getElementById('dashManualSetText');
-          var dashBtn = document.getElementById('btnDashManualSet');
-          if (dashBar && dashTxt && dashBtn) {
-            dashTxt.textContent = msg;
-            dashBtn.textContent = btnText;
-            dashBar.classList.add('show');
-          }
+          return clean || (list[0] || dist || 'Palakkad');
         }
 
         function reverseGeocodeCoords(lat, lon) {
-          var nominatimUrl = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=' + encodeURIComponent(lat) + '&lon=' + encodeURIComponent(lon) + '&zoom=17&addressdetails=1';
+          var nominatimUrl = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=' + encodeURIComponent(lat) + '&lon=' + encodeURIComponent(lon) + '&zoom=18&addressdetails=1';
           var bdcUrl = 'https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + encodeURIComponent(lat) + '&longitude=' + encodeURIComponent(lon) + '&localityLanguage=en';
+          var photonUrl = 'https://photon.komoot.io/reverse?lat=' + encodeURIComponent(lat) + '&lon=' + encodeURIComponent(lon);
 
-          return fetch(nominatimUrl)
+          function parseNominatim(data) {
+            var addr = (data && data.address) || {};
+            var microCandidates = [
+              addr.suburb,
+              addr.neighbourhood,
+              addr.quarter,
+              addr.hamlet,
+              addr.village,
+              addr.town,
+              addr.city_district,
+              addr.city,
+              addr.county
+            ].filter(Boolean);
+            var rawArea = microCandidates[0] || '';
+            var combinedText = [
+              addr.state_district,
+              addr.county,
+              addr.city,
+              addr.town,
+              addr.village,
+              addr.suburb,
+              addr.neighbourhood,
+              addr.hamlet,
+              data && data.display_name
+            ].filter(Boolean).join(' ');
+            var dist = matchKeralaDistrictFromText(combinedText) || 'Palakkad';
+            var matchedArea = matchNearestLocalPlace(rawArea, dist, combinedText);
+            return { district: dist, area: matchedArea };
+          }
+
+          function parseBdc(bdc) {
+            var admin = (bdc && bdc.localityInfo && Array.isArray(bdc.localityInfo.administrative)) ? bdc.localityInfo.administrative : [];
+            var informative = (bdc && bdc.localityInfo && Array.isArray(bdc.localityInfo.informative)) ? bdc.localityInfo.informative : [];
+            var infoNames = informative.map(function (a) { return a && a.name; }).filter(Boolean);
+            var adminNames = admin.map(function (a) { return a && a.name; }).filter(Boolean);
+            var rawArea = infoNames[0] || (bdc && (bdc.locality || bdc.city)) || (admin[3] && admin[3].name) || '';
+            var combinedText = [bdc && bdc.principalSubdivision, bdc && bdc.city, bdc && bdc.locality].concat(infoNames, adminNames).filter(Boolean).join(' ');
+            var dist = matchKeralaDistrictFromText(combinedText) || 'Palakkad';
+            var matchedArea = matchNearestLocalPlace(rawArea, dist, combinedText);
+            return { district: dist, area: matchedArea };
+          }
+
+          function parsePhoton(geo) {
+            var feat = (geo && Array.isArray(geo.features) && geo.features[0]) || null;
+            var props = (feat && feat.properties) || {};
+            var rawArea = props.name || props.district || props.locality || props.city || props.county || '';
+            var combinedText = [props.name, props.district, props.locality, props.city, props.county, props.state].filter(Boolean).join(' ');
+            var dist = matchKeralaDistrictFromText(combinedText) || 'Palakkad';
+            var matchedArea = matchNearestLocalPlace(rawArea, dist, combinedText);
+            return { district: dist, area: matchedArea };
+          }
+
+          return fetch(nominatimUrl, { headers: { 'Accept': 'application/json' } })
             .then(function (r) {
               if (!r.ok) throw new Error('nominatim');
               return r.json();
             })
             .then(function (data) {
-              var addr = (data && data.address) || {};
-              var rawArea = addr.hamlet || addr.village || addr.neighbourhood || addr.suburb || addr.town || addr.city_district || addr.city || addr.county || '';
-              var combinedText = [addr.state_district, addr.county, addr.city, addr.town, addr.village, addr.suburb, data.display_name].filter(Boolean).join(' ');
-              var dist = matchKeralaDistrictFromText(combinedText) || 'Palakkad';
-              var matchedArea = matchNearestLocalPlace(rawArea, dist);
-              return { district: dist, area: matchedArea };
+              var parsed = parseNominatim(data);
+              if (parsed.area) return parsed;
+              throw new Error('empty-area');
             })
             .catch(function () {
               return fetch(bdcUrl)
@@ -3999,69 +4321,101 @@
                   return r.json();
                 })
                 .then(function (bdc) {
-                  var rawArea = bdc.locality || bdc.city || (bdc.localityInfo && bdc.localityInfo.administrative && bdc.localityInfo.administrative[3] && bdc.localityInfo.administrative[3].name) || '';
-                  var combinedText = [bdc.principalSubdivision, bdc.city, bdc.locality].filter(Boolean).join(' ');
-                  var dist = matchKeralaDistrictFromText(combinedText) || 'Palakkad';
-                  var matchedArea = matchNearestLocalPlace(rawArea, dist);
-                  return { district: dist, area: matchedArea };
+                  var parsedBdc = parseBdc(bdc);
+                  if (parsedBdc.area) return parsedBdc;
+                  throw new Error('empty-bdc');
+                })
+                .catch(function () {
+                  return fetch(photonUrl)
+                    .then(function (r) {
+                      if (!r.ok) throw new Error('photon');
+                      return r.json();
+                    })
+                    .then(parsePhoton);
                 });
             });
         }
 
         function detectLiveGpsLocation(onSuccess, onStatus) {
-          if (!gpsSignalEnabled) {
-            if (lastGpsCandidate) {
-              showManualSetSuggestion(lastGpsCandidate.district, lastGpsCandidate.area);
-            }
-            if (onStatus) onStatus(currentLang === 'ml' ? 'GPS സ്വിച്ച് ഓഫ് ആണ്. സ്വിച്ച് ഓൺ ചെയ്യുക അല്ലെങ്കിൽ മാനുവലായി സെറ്റ് ചെയ്യുക.' : 'GPS switch is OFF. Turn switch ON or set location manually.');
-            return;
-          }
           if (!navigator.geolocation) {
-            if (onStatus) onStatus(currentLang === 'ml' ? 'ഈ ഫോണിൽ GPS ലഭ്യമല്ല. സ്ഥലം ടൈപ്പ് ചെയ്ത് തിരഞ്ഞെടുക്കുക.' : 'GPS is not supported on this device. Search or type your location.');
+            if (onStatus) onStatus(currentLang === 'ml' ? 'ഈ ഫോണിൽ GPS ലഭ്യമല്ല. സ്ഥലം തിരഞ്ഞ് തിരഞ്ഞെടുക്കുക.' : 'GPS is not supported on this device. Search or select manually.');
             return;
           }
-          if (onStatus) onStatus(currentLang === 'ml' ? 'ലൊക്കേഷൻ കണ്ടെത്തുന്നു...' : 'Detecting your location...');
+          if (onStatus) onStatus(currentLang === 'ml' ? 'GPS ലൊക്കേഷൻ കൃത്യമായി കണ്ടെത്തുന്നു...' : 'Locking exact GPS location...');
 
-          function handleGeoError(err) {
-            if (err && err.code === 1) {
-              if (onStatus) onStatus(currentLang === 'ml' ? 'GPS അനുമതി നൽകിയിട്ടില്ല. ലൊക്കേഷൻ ഓണാക്കുക അല്ലെങ്കിൽ മാനുവലായി സെറ്റ് ചെയ്യുക.' : 'Location permission denied. Enable GPS or set manually.');
-            } else {
-              navigator.geolocation.getCurrentPosition(
-                function (posLow) {
-                  reverseGeocodeCoords(posLow.coords.latitude, posLow.coords.longitude)
-                    .then(function (loc) {
-                      showManualSetSuggestion(loc.district, loc.area);
-                      if (onSuccess) onSuccess(loc.district, loc.area);
-                    })
-                    .catch(function () {
-                      if (onStatus) onStatus(currentLang === 'ml' ? 'ലൊക്കേഷൻ ലഭിച്ചില്ല. മാനുവലായി തിരഞ്ഞെടുക്കുക.' : 'Could not fetch place name. Set or pick manually.');
-                    });
-                },
-                function () {
-                  if (onStatus) onStatus(currentLang === 'ml' ? 'GPS സിഗ്നൽ ലഭ്യമല്ല. മാനുവലായി തിരഞ്ഞെടുക്കുക.' : 'GPS signal unavailable. Pick or set manually.');
-                },
-                { enableHighAccuracy: false, timeout: 10000, maximumAge: 120000 }
-              );
+          var settled = false;
+          var watchId = null;
+
+          function finishWithPosition(pos) {
+            if (settled) return;
+            settled = true;
+            if (watchId !== null && navigator.geolocation.clearWatch) {
+              try { navigator.geolocation.clearWatch(watchId); } catch (e) {}
             }
+            var lat = pos.coords.latitude;
+            var lon = pos.coords.longitude;
+            var acc = pos.coords.accuracy;
+            reverseGeocodeCoords(lat, lon)
+              .then(function (loc) {
+                ensureAreaInDistrictList(loc.district, loc.area);
+                lastGpsCandidate = { district: loc.district, area: loc.area, coords: { lat: lat, lon: lon, accuracy: acc } };
+                if (onSuccess) onSuccess(loc.district, loc.area, { lat: lat, lon: lon, accuracy: acc });
+              })
+              .catch(function () {
+                if (onStatus) onStatus(currentLang === 'ml' ? 'സ്ഥലപ്പേര് ലഭിച്ചില്ല. മാനുവലായി തിരഞ്ഞെടുക്കുക.' : 'Could not fetch place name. Search or pick manually.');
+              });
+          }
+
+          if (navigator.geolocation.watchPosition) {
+            try {
+              watchId = navigator.geolocation.watchPosition(
+                function (wPos) {
+                  if (wPos && wPos.coords && (wPos.coords.accuracy <= 65 || settled)) {
+                    finishWithPosition(wPos);
+                  }
+                },
+                function () {},
+                { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+              );
+            } catch (e) {}
+          }
+
+          function runCoarseOrCachedRetry() {
+            if (settled) return;
+            navigator.geolocation.getCurrentPosition(
+              finishWithPosition,
+              function (err2) {
+                if (settled) return;
+                settled = true;
+                if (watchId !== null && navigator.geolocation.clearWatch) {
+                  try { navigator.geolocation.clearWatch(watchId); } catch (e) {}
+                }
+                if (err2 && err2.code === 1) {
+                  if (onStatus) onStatus(currentLang === 'ml' ? 'ലൊക്കേഷൻ അനുമതി നൽകിയിട്ടില്ല. തിരഞ്ഞ് തിരഞ്ഞെടുക്കുക.' : 'Location permission denied. Search or pick manually.');
+                } else {
+                  if (onStatus) onStatus(currentLang === 'ml' ? 'GPS സിഗ്നൽ ലഭ്യമല്ല. തിരഞ്ഞ് തിരഞ്ഞെടുക്കുക.' : 'GPS signal unavailable. Search or pick manually.');
+                }
+              },
+              { enableHighAccuracy: false, timeout: 12000, maximumAge: 120000 }
+            );
           }
 
           navigator.geolocation.getCurrentPosition(
             function (pos) {
-              reverseGeocodeCoords(pos.coords.latitude, pos.coords.longitude)
-                .then(function (loc) {
-                  showManualSetSuggestion(loc.district, loc.area);
-                  if (onSuccess) onSuccess(loc.district, loc.area);
-                })
-                .catch(function () {
-                  if (onStatus) onStatus(currentLang === 'ml' ? 'സ്ഥലപ്പേര് ലഭിച്ചില്ല. മാനുവലായി തിരഞ്ഞെടുക്കുക.' : 'Place lookup failed. Pick or set manually.');
-                });
+              if (pos && pos.coords && pos.coords.accuracy > 120 && watchId !== null) {
+                setTimeout(function () {
+                  if (!settled) finishWithPosition(pos);
+                }, 1400);
+              } else {
+                finishWithPosition(pos);
+              }
             },
-            handleGeoError,
-            { enableHighAccuracy: true, timeout: 9000, maximumAge: 30000 }
+            runCoarseOrCachedRetry,
+            { enableHighAccuracy: true, timeout: 9000, maximumAge: 0 }
           );
         }
 
-        /* Wire inline dropdowns & GPS */
+        /* Wire frictionless District & Area dropdowns in Registration */
         var regDistInput = document.getElementById('regDistrictInput');
         var regAreaInput = document.getElementById('regAreaInput');
         regDistInput.value = '';
@@ -4069,91 +4423,59 @@
 
         function openDistrictPickerFresh() {
           document.getElementById('regAreaList').classList.remove('open');
-          renderDistrictDropdown('');
-          document.getElementById('regDistrictList').classList.add('open');
+          selectedDistrict = '';
+          selectedArea = '';
+          regDistInput.value = '';
+          regAreaInput.value = '';
+          renderDistrictDropdown('', true);
         }
 
         function openAreaPickerFresh() {
           document.getElementById('regDistrictList').classList.remove('open');
-          renderAreaDropdown('');
-          document.getElementById('regAreaList').classList.add('open');
+          selectedArea = '';
+          regAreaInput.value = '';
+          renderAreaDropdown('', true);
         }
 
         regDistInput.addEventListener('focus', openDistrictPickerFresh);
         regDistInput.addEventListener('click', openDistrictPickerFresh);
         regDistInput.addEventListener('input', function () {
-          renderDistrictDropdown(regDistInput.value);
-          document.getElementById('regDistrictList').classList.add('open');
+          selectedDistrict = '';
+          renderDistrictDropdown(regDistInput.value, false);
         });
         document.getElementById('btnToggleDistrictDd').addEventListener('click', function (e) {
           e.stopPropagation();
           var list = document.getElementById('regDistrictList');
           var willOpen = !list.classList.contains('open');
           closeInlineDropdowns();
-          if (willOpen) { renderDistrictDropdown(''); list.classList.add('open'); }
+          if (willOpen) {
+            selectedDistrict = '';
+            selectedArea = '';
+            regDistInput.value = '';
+            regAreaInput.value = '';
+            renderDistrictDropdown('', true);
+          }
         });
 
         regAreaInput.addEventListener('focus', openAreaPickerFresh);
         regAreaInput.addEventListener('click', openAreaPickerFresh);
         regAreaInput.addEventListener('input', function () {
           selectedArea = regAreaInput.value.trim();
-          renderAreaDropdown(regAreaInput.value);
-          document.getElementById('regAreaList').classList.add('open');
+          renderAreaDropdown(regAreaInput.value, false);
         });
         document.getElementById('btnToggleAreaDd').addEventListener('click', function (e) {
           e.stopPropagation();
           var list = document.getElementById('regAreaList');
           var willOpen = !list.classList.contains('open');
           closeInlineDropdowns();
-          if (willOpen) { renderAreaDropdown(''); list.classList.add('open'); }
+          if (willOpen) {
+            selectedArea = '';
+            regAreaInput.value = '';
+            renderAreaDropdown('', true);
+          }
         });
 
-        ['btnRegGpsSwitch', 'btnDashGpsSwitch'].forEach(function (swId) {
-          var swBtn = document.getElementById(swId);
-          if (!swBtn) return;
-          swBtn.addEventListener('click', function (e) {
-            e.stopPropagation();
-            gpsSignalEnabled = !gpsSignalEnabled;
-            syncGpsSwitchVisual();
-            if (gpsSignalEnabled) {
-              detectLiveGpsLocation(function (dist, area) {
-                selectedDistrict = dist;
-                selectedArea = area;
-                document.getElementById('regDistrictInput').value = dist;
-                document.getElementById('regAreaInput').value = area;
-                setDashboardLocationValue(area + ', ' + dist, area);
-              });
-            }
-          });
-        });
-
-        var btnRegManualSet = document.getElementById('btnRegManualSet');
-        if (btnRegManualSet) {
-          btnRegManualSet.addEventListener('click', function () {
-            var typedDist = (document.getElementById('regDistrictInput').value || '').trim();
-            var typedArea = (document.getElementById('regAreaInput').value || '').trim();
-            var dist = typedDist || (lastGpsCandidate && lastGpsCandidate.district) || selectedDistrict || 'Palakkad';
-            var area = typedArea || (lastGpsCandidate && lastGpsCandidate.area) || selectedArea || dist;
-            selectedDistrict = dist;
-            selectedArea = area;
-            document.getElementById('regDistrictInput').value = dist;
-            document.getElementById('regAreaInput').value = area;
-            setDashboardLocationValue(area + ', ' + dist, area);
-            showAuthBanner('custRegErrorBanner', '');
-          });
-        }
-
-        var btnDashManualSet = document.getElementById('btnDashManualSet');
-        if (btnDashManualSet) {
-          btnDashManualSet.addEventListener('click', function () {
-            var q = (document.getElementById('dashLocSearchInput').value || '').trim();
-            var dist = (lastGpsCandidate && lastGpsCandidate.district) || 'Palakkad';
-            var area = q || (lastGpsCandidate && lastGpsCandidate.area) || dist;
-            setDashboardLocationValue(area + ', ' + dist, area);
-            closeDashLocDropdown();
-          });
-        }
-
+        /* Wire Dashboard location dropdown + live GPS */
         var btnDashDirectSet = document.getElementById('btnDashDirectSet');
         if (btnDashDirectSet) {
           btnDashDirectSet.addEventListener('click', function () {
@@ -4188,30 +4510,6 @@
           }
         });
 
-        var btnRegUseGps = document.getElementById('btnRegUseGps');
-        if (btnRegUseGps) {
-          btnRegUseGps.addEventListener('click', function () {
-            showAuthBanner('custRegErrorBanner', '');
-            detectLiveGpsLocation(
-              function (dist, area) {
-                selectedDistrict = dist;
-                selectedArea = area;
-                document.getElementById('regDistrictInput').value = dist;
-                document.getElementById('regAreaInput').value = area;
-                btnRegUseGps.textContent = '📡 GPS';
-              },
-              function (msg) {
-                if (msg && msg.indexOf('Detecting') === -1 && msg.indexOf('കണ്ടെത്തുന്നു') === -1) {
-                  showAuthBanner('custRegErrorBanner', msg);
-                  btnRegUseGps.textContent = '📡 GPS';
-                } else {
-                  btnRegUseGps.textContent = '...';
-                }
-              }
-            );
-          });
-        }
-
         var dashLocPillBtn = document.getElementById('dashLocPill');
         var dashLocSearchInput = document.getElementById('dashLocSearchInput');
         var btnDashUseGps = document.getElementById('btnDashUseGps');
@@ -4224,6 +4522,7 @@
             if (willOpen) {
               dd.classList.add('open');
               dashLocPillBtn.setAttribute('aria-expanded', 'true');
+              setDashGpsStatus('');
               if (dashLocSearchInput) {
                 dashLocSearchInput.value = '';
                 renderDashLocList('');
@@ -4244,19 +4543,21 @@
         if (btnDashUseGps) {
           btnDashUseGps.addEventListener('click', function () {
             var lbl = document.getElementById('dashGpsBtnText');
+            if (lbl) lbl.textContent = '...';
             detectLiveGpsLocation(
-              function (dist, area) {
+              function (dist, area, meta) {
                 setDashboardLocationValue(area + ', ' + dist, area);
+                if (dashLocSearchInput) {
+                  dashLocSearchInput.value = area;
+                  renderDashLocList(area);
+                }
+                var accNote = meta && meta.accuracy ? (' (±' + Math.round(meta.accuracy) + 'm)') : '';
+                setDashGpsStatus((currentLang === 'ml' ? 'GPS ലൊക്കേഷൻ സെറ്റ് ചെയ്തു: ' : 'GPS location set: ') + area + ', ' + dist + accNote);
                 if (lbl) lbl.textContent = UI_COPY[currentLang].dashGpsBtn;
-                closeDashLocDropdown();
               },
               function (msg) {
-                if (lbl) lbl.textContent = msg;
-                if (msg && msg.indexOf('Detecting') === -1 && msg.indexOf('കണ്ടെത്തുന്നു') === -1) {
-                  setTimeout(function () {
-                    if (lbl) lbl.textContent = UI_COPY[currentLang].dashGpsBtn;
-                  }, 2800);
-                }
+                setDashGpsStatus(msg);
+                if (lbl) lbl.textContent = UI_COPY[currentLang].dashGpsBtn;
               }
             );
           });
@@ -4343,6 +4644,7 @@
           selectDashboardTab(targetTab, true);
           applyDashboardNavVisibility();
           recordHistoryStep();
+          if (targetTab === 'find') renderCategories();
         }
 
         document.getElementById('btnFind').addEventListener('click', function () {
@@ -4480,6 +4782,7 @@
           var scrollArea = document.getElementById('dashScrollArea');
           if (scrollArea) scrollArea.scrollTop = 0;
           closeDashLocDropdown();
+          if (tab === 'find') renderCategories();
           if (tab === 'profile') renderCustomerProfileDetails();
           if (!skipRecord) recordHistoryStep();
         }
@@ -4539,6 +4842,15 @@
             if (regSuccessBackdrop && regSuccessBackdrop.classList.contains('open')) { closeRegSuccessModal(); return; }
             if (sheetBackdrop.classList.contains('open')) { closeSheet(); return; }
             if (exitBackdrop.classList.contains('open')) { closeExitModal(); return; }
+            if (currentView === 'dashboard' && customerSession) {
+              if (currentTab !== 'find') {
+                selectDashboardTab('find', true);
+                navHistory = ['dashboard:find'];
+                return;
+              }
+              openExitModal();
+              return;
+            }
             if (navHistory.length > 1) { navHistory.pop(); applyHistoryEntry(navHistory[navHistory.length - 1]); return; }
             if (currentView === 'dashboard' && currentTab === 'find') { openExitModal(); return; }
             if (currentView !== 'landing') { navHistory = ['landing']; switchView('landing', true); }
@@ -4618,6 +4930,7 @@
           }
         }
         function renderCategories() {
+          if (!categoriesGrid || !catDotsWrap) return;
           var list = getFilteredCategories();
           categoriesGrid.innerHTML = '';
           if (!list.length) {
@@ -4670,99 +4983,100 @@
           verifiedOnlyFilter = !verifiedOnlyFilter;
           document.getElementById('btnVerifiedFilter').classList.toggle('active', verifiedOnlyFilter);
           openSheet(
-            currentLang === 'ml' ? 'വെരിഫൈഡ് ഫിൽട്ടർ' : 'Verified IDs Filter',
+            currentLang === 'ml' ? 'വെരിഫൈഡ് ഐഡി ഫിൽട്ടർ' : 'Verified ID Filter',
             verifiedOnlyFilter
-              ? (currentLang === 'ml' ? 'വെരിഫൈഡ് ഐഡി വർക്കർമാർ മാത്രം കാണിക്കുന്നു' : 'Showing Verified ID workers only.')
-              : (currentLang === 'ml' ? 'എല്ലാ വർക്കർമാരെയും കാണിക്കുന്നു' : 'Showing all local workers.')
+              ? (currentLang === 'ml' ? 'വെരിഫൈഡ് ഐഡിയുള്ള വർക്കർമാരെ മാത്രം കാണിക്കുന്നു.' : 'Showing verified ID workers only.')
+              : (currentLang === 'ml' ? 'എല്ലാ പ്രാദേശിക വർക്കർമാരെയും കാണിക്കുന്നു.' : 'Showing all local workers.')
+          );
+        });
+        document.getElementById('btnClearCat').addEventListener('click', function () { selectedCategoryId = null; renderCategories(); });
+        document.getElementById('btnTrackLive').addEventListener('click', function () { selectDashboardTab('requests'); });
+        document.getElementById('btnOpenLiveFromRequests').addEventListener('click', function () {
+          openSheet(
+            currentLang === 'ml' ? 'ലൈവ് ജിപിഎസ് ട്രാക്കർ' : 'Live GPS Tracker',
+            currentLang === 'ml' ? 'വർക്കർ: ശ്രീജിത്ത് വി. · 1.4 km അകലെ · ETA 12 മിനിറ്റ് · Start OTP: 4829.' : 'Worker: Sreejith V. · 1.4 km away · ETA 12 mins · Start OTP: 4829.'
+          );
+        });
+        document.getElementById('btnUrgentHelp').addEventListener('click', function () {
+          openSheet(
+            currentLang === 'ml' ? 'അടിയന്തര സഹായം' : 'Urgent Help Alert',
+            currentLang === 'ml' ? 'അടിയന്തര ഇലക്ട്രീഷ്യൻ / പ്ലംബർ അലേർട്ട് ' + document.getElementById('locationSelect').value + '-ൽ തയ്യാറാണ്.' : 'Emergency Electrician / Plumber alert ready for ' + document.getElementById('locationSelect').value + '.'
+          );
+        });
+        document.getElementById('btnPostCustomJob').addEventListener('click', function () {
+          openSheet(
+            currentLang === 'ml' ? 'കസ്റ്റം ജോലി പോസ്റ്റ്' : 'Post a Custom Job',
+            currentLang === 'ml' ? 'പ്രത്യേക ജോലി ആവശ്യങ്ങൾ നേരിട്ട് പ്രാദേശിക വർക്കർമാർക്ക് പോസ്റ്റ് ചെയ്യാം.' : 'Describe your custom requirement and connect directly with local workers.'
+          );
+        });
+        document.getElementById('btnNotif').addEventListener('click', function () {
+          openSheet(
+            currentLang === 'ml' ? 'അറിയിപ്പുകൾ' : 'Notifications',
+            currentLang === 'ml' ? 'നിങ്ങളുടെ റിക്വസ്റ്റിന് അടുത്തുള്ള വർക്കർ മറുപടി നൽകിയിട്ടുണ്ട് (Queue #1 · Start OTP: 4829).' : 'A nearby worker responded to your request (Queue #1 · Start OTP: 4829).'
+          );
+        });
+        document.getElementById('btnSubmitWorkerPortal').addEventListener('click', function () {
+          var wName = document.getElementById('portalNameInput').value.trim() || 'Local Worker';
+          openSheet(
+            currentLang === 'ml' ? 'വർക്കർ പോർട്ടൽ' : 'Worker Portal Ready',
+            currentLang === 'ml' ? wName + ' — 0% കമ്മീഷൻ വെരിഫൈഡ് വർക്കർ പോർട്ടൽ സജീവമാണ്.' : wName + ' — 0% commission verified worker portal is ready.'
           );
         });
 
-        /* ===================================================================
-           ACTION BUTTONS, PROFILE MENU & BILINGUAL TOGGLE
-           =================================================================== */
-        document.getElementById('btnNotif').addEventListener('click', function () {
-          var loc = document.getElementById('locationSelect').value;
-          openSheet(currentLang === 'ml' ? 'അറിയിപ്പുകൾ' : 'Notifications', currentLang === 'ml' ? loc + '-ൽ പുതിയ തൊഴിലാളികൾ ലഭ്യമാണ്.' : 'Live verified workers available now in ' + loc + '.');
+        /* Profile Photo Upload & Menu Actions */
+        var customerPhotoInput = document.getElementById('customerPhotoInput');
+        function triggerCustomerPhotoPick() { if (customerPhotoInput) customerPhotoInput.click(); }
+        document.getElementById('custAvatarBox').addEventListener('click', triggerCustomerPhotoPick);
+        document.getElementById('btnPickCustomerPhoto').addEventListener('click', function (e) { e.stopPropagation(); triggerCustomerPhotoPick(); });
+        customerPhotoInput.addEventListener('change', function (e) {
+          var file = e.target && e.target.files && e.target.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            var res = ev && ev.target ? ev.target.result : '';
+            if (typeof res === 'string' && res.indexOf('data:image/') === 0) {
+              customerPhotoDataUrl = res;
+              saveStoredCustomerPhoto(res);
+              renderCustomerProfileDetails();
+            }
+          };
+          reader.readAsDataURL(file);
+          customerPhotoInput.value = '';
         });
-        document.getElementById('btnTrackLive').addEventListener('click', function () {
-          var loc = document.getElementById('locationSelect').value;
-          openSheet(currentLang === 'ml' ? 'ലൈവ് വർക്കർ ട്രാക്കിംഗ്' : 'Live Worker Tracking', currentLang === 'ml' ? 'ലൈവ് ജിപിഎസ്: വർക്കർ ' + loc + '-ൽ എത്തിക്കൊണ്ടിരിക്കുന്നു • ക്യൂ #1 • Start OTP: 4829' : 'Live GPS: Worker en route in ' + loc + ' • Queue #1 • ETA 12 mins • Start OTP: 4829');
+
+        document.getElementById('btnSavedAddresses').addEventListener('click', function () {
+          var activeLoc = (customerSession && customerSession.district) ? customerSession.district : document.getElementById('locationSelect').value;
+          openSheet(currentLang === 'ml' ? 'സംരക്ഷിച്ച വിലാസങ്ങൾ' : 'Saved Addresses', (currentLang === 'ml' ? 'നിലവിലെ വിലാസം: ' : 'Current address: ') + activeLoc);
         });
-        document.getElementById('btnUrgentHelp').addEventListener('click', function () {
-          var loc = document.getElementById('locationSelect').value;
-          openSheet(currentLang === 'ml' ? 'അടിയന്തര സഹായം' : 'Urgent Help Dispatch', currentLang === 'ml' ? loc + '-ൽ അടിയന്തര ഇലക്ട്രീഷ്യൻ / പ്ലംബർ സഹായത്തിനായി അടുത്തുള്ള വെരിഫൈഡ് വർക്കർമാരെ അലേർട്ട് ചെയ്യും.' : 'Alerting nearest verified emergency electricians & plumbers in ' + loc + ' for priority dispatch.');
+        document.getElementById('btnSavedWorkers').addEventListener('click', function () {
+          openSheet(currentLang === 'ml' ? 'പ്രിയപ്പെട്ട വർക്കർമാർ (5)' : 'Saved Workers (5)', currentLang === 'ml' ? 'നിങ്ങൾ സേവ് ചെയ്ത 5 പ്രാദേശിക വർക്കർമാർ ലഭ്യമാണ്.' : '5 favourite local workers saved for quick booking.');
         });
-        document.getElementById('btnPostCustomJob').addEventListener('click', function () {
-          openSheet(currentLang === 'ml' ? 'കസ്റ്റം ജോലി പോസ്റ്റ് ചെയ്യുക' : 'Post Custom Job', currentLang === 'ml' ? 'ലിസ്റ്റിൽ ഇല്ലാത്ത പണികൾക്കായി ജോലി വിവരം നൽകി അടുത്തുള്ള തൊഴിലാളികളിൽ നിന്ന് നേരിട്ട് പ്രതികരണം നേടാം.' : 'Describe any job not listed in categories to notify verified local workers directly.');
+        document.getElementById('btnSafetyOtpGuide').addEventListener('click', function () {
+          openSheet(currentLang === 'ml' ? 'സുരക്ഷാ മാർഗ്ഗനിർദ്ദേശം & OTP' : 'Safety, OTP & Help Guide', currentLang === 'ml' ? 'ജോലി തുടങ്ങുന്നതിന് മുൻപ് വർക്കറുടെ ID പരിശോധിക്കുകയും Start OTP നൽകുകയും ചെയ്യുക.' : 'Verify worker ID and share the Start OTP only when work begins.');
         });
-        document.getElementById('btnSubmitWorkerPortal').addEventListener('click', function () {
-          var n = document.getElementById('portalNameInput').value.trim() || 'Worker';
-          var s = document.getElementById('portalSkillInput').value.trim() || 'Local Trade';
-          openSheet(currentLang === 'ml' ? 'വർക്കർ പോർട്ടൽ' : 'Worker Portal', n + ' (' + s + ') — ' + (currentLang === 'ml' ? '0% കമ്മീഷൻ പ്രൊഫൈൽ തയ്യാറായി.' : '0% commission worker profile ready.'));
-        });
-        document.getElementById('btnOpenLiveFromRequests').addEventListener('click', function () {
-          openSheet(currentLang === 'ml' ? 'ലൈവ് ജിപിഎസ് ട്രാക്കർ' : 'Live GPS Tracker', currentLang === 'ml' ? 'വർക്കർ എത്തിക്കൊണ്ടിരിക്കുന്നു • ക്യൂ #1 • Start OTP: 4829' : 'Worker en route • Queue #1 • ETA 12 mins • Start OTP: 4829');
+        document.getElementById('btnCustomerSupport').addEventListener('click', function () {
+          openSheet(currentLang === 'ml' ? 'സഹായ കേന്ദ്രം (ടോൾ ഫ്രീ)' : 'Customer Support (Toll-Free)', currentLang === 'ml' ? '24x7 സഹായം ലഭ്യമാണ്: 1800-123-4567' : '24x7 SahaayamGo helpdesk available: 1800-123-4567');
         });
         document.getElementById('btnLogoutAccount').addEventListener('click', function () {
           var t = UI_COPY[currentLang];
-          customerSession = null; customerPhotoDataUrl = ''; isCustomerRegistration = false; hideWorkerPortalTab = false;
+          customerSession = null;
+          customerPhotoDataUrl = '';
+          isCustomerRegistration = false;
+          hideWorkerPortalTab = false;
           clearStoredCustomer();
-          currentTab = 'find';
-          document.querySelectorAll('.dash-nav-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-tab') === 'find'); });
-          Object.keys(tabPanes).forEach(function (k) { tabPanes[k].classList.toggle('active-tab', k === 'find'); });
           applyDashboardNavVisibility();
-          navHistory = ['landing']; setLandingCtaActive('find'); switchView('landing', true);
+          navHistory = ['landing'];
+          setLandingCtaActive('find');
+          switchView('landing', true);
           openSheet(t.logoutSuccessTitle, t.logoutSuccessBody);
         });
 
-        var photoInputEl = document.getElementById('customerPhotoInput');
-        function triggerPhotoPicker() { if (photoInputEl) photoInputEl.click(); }
-        document.getElementById('custAvatarBox').addEventListener('click', triggerPhotoPicker);
-        document.getElementById('btnPickCustomerPhoto').addEventListener('click', triggerPhotoPicker);
-        if (photoInputEl) {
-          photoInputEl.addEventListener('change', function (e) {
-            var file = e.target && e.target.files && e.target.files[0];
-            if (!file) return;
-            var reader = new FileReader();
-            reader.onload = function (ev) {
-              customerPhotoDataUrl = (ev && ev.target && ev.target.result) || '';
-              saveStoredCustomerPhoto(customerPhotoDataUrl);
-              renderCustomerProfileDetails();
-            };
-            reader.readAsDataURL(file);
-          });
-        }
-
-        function syncLangChips(lang) {
-          var activeLang = lang === 'ml' ? 'ml' : 'en';
-          var enBtn = document.getElementById('langChipEn');
-          var mlBtn = document.getElementById('langChipMl');
-          if (enBtn) { enBtn.classList.toggle('active', activeLang === 'en'); enBtn.textContent = (activeLang === 'en' ? '✓ ' : '') + UI_COPY.en.custLangEn; }
-          if (mlBtn) { mlBtn.classList.toggle('active', activeLang === 'ml'); mlBtn.textContent = (activeLang === 'ml' ? '✓ ' : '') + UI_COPY.ml.custLangMl; }
-        }
-        document.getElementById('langChipEn').addEventListener('click', function () { applyLang('en'); });
-        document.getElementById('langChipMl').addEventListener('click', function () { applyLang('ml'); });
-
-        document.getElementById('btnSavedAddresses').addEventListener('click', function () {
-          var area = (customerSession && customerSession.district) || document.getElementById('locationSelect').value || 'Palakkad, Kerala';
-          openSheet(currentLang === 'ml' ? 'സംരക്ഷിച്ച വിലാസങ്ങൾ' : 'Saved Addresses', currentLang === 'ml' ? 'പ്രധാന വിലാസം: ' + area + ' • വീട്, ഓഫീസ് വിലാസങ്ങൾ തയ്യാറാണ്.' : 'Primary Address: ' + area + ' • Home & Work pins ready for direct worker dispatch.');
-        });
-        document.getElementById('btnSavedWorkers').addEventListener('click', function () {
-          openSheet(currentLang === 'ml' ? 'പ്രിയപ്പെട്ട വർക്കർമാർ (5)' : 'Saved Workers (5)', currentLang === 'ml' ? 'നിങ്ങൾ സേവ് ചെയ്ത 5 വെരിഫൈഡ് പ്രാദേശിക വർക്കർമാർ.' : 'You have 5 saved verified workers across Electrician, Plumber, AC, Carpenter & Driver categories.');
-        });
-        document.getElementById('btnSafetyOtpGuide').addEventListener('click', function () {
-          openSheet(currentLang === 'ml' ? 'സുരക്ഷാ മാർഗ്ഗനിർദ്ദേശം & OTP' : 'Safety, OTP & Help Guide', currentLang === 'ml' ? 'ജോലി തുടങ്ങുന്നതിന് മുൻപ് വർക്കറുടെ വെരിഫൈഡ് ഐഡിയും Start OTP (4829) പരിശോധിക്കുക.' : 'Always check the worker Verified ID badge and share your Start OTP (4829) only upon arrival.');
-        });
-        document.getElementById('btnCustomerSupport').addEventListener('click', function () {
-          openSheet(currentLang === 'ml' ? 'സഹായ കേന്ദ്രം (Toll-Free)' : 'Customer Support (Toll-Free)', currentLang === 'ml' ? 'കേരള കസ്റ്റമർ സപ്പോർട്ട്: 1800-123-4567 • support@sahaayamgo.in' : 'Kerala Toll-Free Support: 1800-123-4567 • support@sahaayamgo.in • 100% Free Service Network.');
-        });
-
-        function applyLang(lang) {
+        /* ===================================================================
+           BILINGUAL UI APPLICATION (English <-> Malayalam)
+           =================================================================== */
+        function applyLanguage(lang) {
           currentLang = lang === 'ml' ? 'ml' : 'en';
           document.documentElement.lang = currentLang;
-          var isEn = currentLang === 'en';
-          ['btnEn', 'dashPillEn', 'authPillEn'].forEach(function (id) { var btn = document.getElementById(id); if (btn) btn.classList.toggle('active', isEn); });
-          ['btnMl', 'dashPillMl', 'authPillMl'].forEach(function (id) { var btn = document.getElementById(id); if (btn) btn.classList.toggle('active', !isEn); });
           var t = UI_COPY[currentLang];
 
           setHtml('landingHeadline', t.landingHeadline);
@@ -4772,35 +5086,41 @@
           setText('badgeVerifiedText', t.badgeVerified);
           setText('findText', t.findBtn);
           setText('joinText', t.joinBtn);
-
           setText('authBackLbl', t.authBack);
           setText('dashGpsBtnText', t.dashGpsBtn);
           setPlaceholder('dashLocSearchInput', t.dashLocSearchPh);
           setText('custRegTitle', t.custRegTitle);
           setText('custRegSub', t.custRegSub);
-          setText('lblRegName', t.lblRegName); setPlaceholder('regFullName', t.phRegName);
-          setText('lblRegMobile', t.lblRegMobile); setPlaceholder('regMobile', t.phRegMobile);
-          setText('lblRegDistrict', t.lblRegDistrict); setPlaceholder('regDistrictInput', t.phRegDistrict);
-          setText('lblRegArea', t.lblRegArea); setPlaceholder('regAreaInput', t.phRegArea);
-          setText('lblRegPin', t.lblRegPin); setPlaceholder('regPin', t.phRegPin);
-          setText('lblRegConfirmPin', t.lblRegConfirmPin); setPlaceholder('regConfirmPin', t.phRegConfirmPin);
+          setText('lblRegName', t.lblRegName);
+          setPlaceholder('regFullName', t.phRegName);
+          setText('lblRegMobile', t.lblRegMobile);
+          setPlaceholder('regMobile', t.phRegMobile);
+          setText('lblRegDistrict', t.lblRegDistrict);
+          setPlaceholder('regDistrictInput', t.phRegDistrict);
+          setText('lblRegArea', t.lblRegArea);
+          setPlaceholder('regAreaInput', t.phRegArea);
+          setText('lblRegPin', t.lblRegPin);
+          setPlaceholder('regPin', t.phRegPin);
+          setText('lblRegConfirmPin', t.lblRegConfirmPin);
+          setPlaceholder('regConfirmPin', t.phRegConfirmPin);
           setText('btnCustRegisterSubmit', t.btnCustReg);
           setText('custRegFreeNote', t.custRegFreeNote);
           setText('txtAlreadyRegistered', t.txtAlreadyReg);
           setText('btnSwitchToCustLogin', t.btnGoLogin);
-
+          setText('btnDashDirectSet', t.manualSetBtn);
+          setText('regSuccessBrandPill', t.regSuccessBrandPill);
           setText('regSuccessModalTitle', t.regSuccessTitle);
           setText('regSuccessModalDesc', t.regSuccessDesc);
           setText('btnContinueToLogin', t.btnContinueLogin);
-
           setText('custLoginTitle', t.custLoginTitle);
           setText('custLoginSub', t.custLoginSub);
-          setText('lblLoginMobile', t.lblLoginMobile); setPlaceholder('loginMobile', t.phLoginMobile);
-          setText('lblLoginPin', t.lblLoginPin); setPlaceholder('loginPin', t.phLoginPin);
+          setText('lblLoginMobile', t.lblLoginMobile);
+          setPlaceholder('loginMobile', t.phLoginMobile);
+          setText('lblLoginPin', t.lblLoginPin);
+          setPlaceholder('loginPin', t.phLoginPin);
           setText('btnCustLoginSubmit', t.btnCustLogin);
           setText('txtNewCustomer', t.txtNewCust);
           setText('btnSwitchToCustReg', t.btnGoReg);
-
           setText('workerAuthTitle', t.workerAuthTitle);
           setText('workerAuthSub', t.workerAuthSub);
           setText('lblWorkerName', t.lblWorkerName);
@@ -4813,20 +5133,20 @@
           setText('slide2Title', t.slide2Title); setText('slide2Sub', t.slide2Sub); setText('slide2Badge1', t.slide2Badge1); setText('slide2Badge2', t.slide2Badge2);
           setText('slide3Title', t.slide3Title); setText('slide3Sub', t.slide3Sub); setText('slide3Badge1', t.slide3Badge1); setText('slide3Badge2', t.slide3Badge2);
           setText('slide4Title', t.slide4Title); setText('slide4Sub', t.slide4Sub); setText('slide4Badge1', t.slide4Badge1); setText('slide4Badge2', t.slide4Badge2);
-
-          setPlaceholder('workerSearchInput', t.searchPlaceholder);
-          var vfBtn = document.getElementById('btnVerifiedFilter');
-          if (vfBtn) { vfBtn.title = t.verifiedFilterTitle; vfBtn.setAttribute('aria-label', t.verifiedFilterTitle); }
-
+          document.getElementById('btnVerifiedFilter').title = t.verifiedFilterTitle;
           setText('selectCategoriesTitle', t.selectCategoriesTitle);
           setText('btnClearCat', t.resetBtn);
+          setPlaceholder('workerSearchInput', t.searchPlaceholder);
           setText('trackCardTitle', t.trackTitle); setText('trackCardSub', t.trackSub); setText('btnTrackLive', t.trackBtn);
           setText('urgentHelpTitle', t.urgentHelpTitle); setText('urgentHelpSub', t.urgentHelpSub);
           setText('postJobTitle', t.postJobTitle); setText('postJobSub', t.postJobSub);
           setText('hl1Title', t.hl1Title); setText('hl1Sub', t.hl1Sub);
           setText('hl2Title', t.hl2Title); setText('hl2Sub', t.hl2Sub);
           setText('hl3Title', t.hl3Title); setText('hl3Sub', t.hl3Sub);
-
+          setText('navLblFind', t.navFind); setText('navSubFind', t.navSubFind);
+          setText('navLblPortal', t.navPortal); setText('navSubPortal', t.navSubPortal);
+          setText('navLblRequests', t.navRequests); setText('navSubRequests', t.navSubRequests);
+          setText('navLblProfile', t.navProfile); setText('navSubProfile', t.navSubProfile);
           setText('portalCardTitle', t.portalCardTitle); setText('portalCardDesc', t.portalCardDesc);
           setPlaceholder('portalNameInput', t.portalNamePh); setPlaceholder('portalSkillInput', t.portalSkillPh);
           setText('btnSubmitWorkerPortal', t.portalSubmitBtn);
@@ -4836,42 +5156,53 @@
           setText('btnOpenLiveFromRequests', t.openLiveReqBtn);
 
           setText('custLangHeading', t.custLangHeading);
+          setText('langChipEn', t.custLangEn); setText('langChipMl', t.custLangMl);
           setText('menuSavedAddrTitle', t.menuSavedAddrTitle); setText('menuSavedAddrSub', t.menuSavedAddrSub);
           setText('menuSavedWorkersTitle', t.menuSavedWorkersTitle); setText('menuSavedWorkersSub', t.menuSavedWorkersSub);
           setText('menuSafetyTitle', t.menuSafetyTitle); setText('menuSafetySub', t.menuSafetySub);
           setText('menuSupportTitle', t.menuSupportTitle); setText('menuSupportSub', t.menuSupportSub);
-          setText('custFooterPill', t.custFooterPill); setText('btnLogoutAccount', t.logoutBtn);
-          syncLangChips(currentLang);
-          renderCustomerProfileDetails();
-
-          setText('navLblFind', t.navFind); setText('navSubFind', t.navSubFind);
-          setText('navLblPortal', t.navPortal); setText('navSubPortal', t.navSubPortal);
-          setText('navLblRequests', t.navRequests); setText('navSubRequests', t.navSubRequests);
-          setText('navLblProfile', t.navProfile); setText('navSubProfile', t.navSubProfile);
-
+          setText('custFooterPill', t.custFooterPill);
+          setText('btnLogoutAccount', t.logoutBtn);
           setText('exitModalTitle', t.exitTitle); setText('exitModalDesc', t.exitDesc);
-          syncGpsSwitchVisual();
+
+          var isMl = currentLang === 'ml';
+          document.getElementById('btnEn').classList.toggle('active', !isMl);
+          document.getElementById('btnMl').classList.toggle('active', isMl);
+          document.getElementById('authPillEn').classList.toggle('active', !isMl);
+          document.getElementById('authPillMl').classList.toggle('active', isMl);
+          document.getElementById('dashPillEn').classList.toggle('active', !isMl);
+          document.getElementById('dashPillMl').classList.toggle('active', isMl);
+          document.getElementById('langChipEn').classList.toggle('active', !isMl);
+          document.getElementById('langChipMl').classList.toggle('active', isMl);
+
+          renderCustomerProfileDetails();
           renderCategories();
         }
 
-        ['btnEn', 'dashPillEn', 'authPillEn'].forEach(function (id) { document.getElementById(id).addEventListener('click', function () { applyLang('en'); }); });
-        ['btnMl', 'dashPillMl', 'authPillMl'].forEach(function (id) { document.getElementById(id).addEventListener('click', function () { applyLang('ml'); }); });
+        ['btnEn', 'authPillEn', 'dashPillEn', 'langChipEn'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.addEventListener('click', function () { applyLanguage('en'); });
+        });
+        ['btnMl', 'authPillMl', 'dashPillMl', 'langChipMl'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.addEventListener('click', function () { applyLanguage('ml'); });
+        });
 
+        /* ===================================================================
+           INITIALIZATION (Always start on Landing View; keep session for logout)
+           =================================================================== */
+        customerSession = loadStoredCustomer();
         customerPhotoDataUrl = loadStoredCustomerPhoto();
-        var savedCustomer = loadStoredCustomer();
-        if (savedCustomer) {
-          customerSession = savedCustomer;
-          isCustomerRegistration = true;
-          hideWorkerPortalTab = true;
-          if (savedCustomer.district) setDashboardLocationValue(savedCustomer.district, savedCustomer.district.split(',')[0].trim());
-          applyDashboardNavVisibility();
-        }
-
+        isCustomerRegistration = false;
+        hideWorkerPortalTab = false;
         setLandingCtaActive('find');
-        syncGpsSwitchVisual();
-        applyLang('en');
-      } catch (runtimeErr) {
+        applyDashboardNavVisibility();
+        applyLanguage('en');
+        renderCategories();
+      } catch (err) {
         dismissSplash();
+        var lView = document.getElementById('landingView');
+        if (lView) lView.classList.add('active-view');
       }
     })();
   </script>
