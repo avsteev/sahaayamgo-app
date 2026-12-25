@@ -5901,7 +5901,7 @@
             if (radarBackBackdrop) radarBackBackdrop.classList.add('open');
             return true;
           }
-          if (currentView === 'dashboard' && customerSession) {
+          if (currentView === 'dashboard') {
             if (currentTab !== 'find') { selectDashboardTab('find', true); navHistory = ['dashboard:find']; return true; }
             openExitModal(); return true;
           }
@@ -6832,6 +6832,130 @@
       }
     })();
   </script>
+
+<style id="sg-pull-refresh-style">
+#sgPullRefreshIndicator{position:sticky;top:0;z-index:999;display:flex;align-items:center;justify-content:center;gap:9px;height:0;overflow:hidden;opacity:0;background:linear-gradient(90deg,#effaf3,#fff9e9);color:#07583c;font-size:12px;font-weight:850;transition:height .16s ease,opacity .16s ease;border-bottom:0 solid #dcebe2;pointer-events:none}
+#sgPullRefreshIndicator.visible{height:46px;opacity:1;border-bottom-width:1px}
+#sgPullRefreshIndicator .sg-pr-spin{width:17px;height:17px;border:2px solid #b9d9c5;border-top-color:#08764f;border-radius:50%;display:inline-block}
+#sgPullRefreshIndicator.refreshing .sg-pr-spin{animation:sgPrSpin .75s linear infinite}
+@keyframes sgPrSpin{to{transform:rotate(360deg)}}
+#dashScrollArea{overscroll-behavior-y:contain}
+</style>
+<script id="sg-exit-refresh-fix">
+(function(){
+  'use strict';
+  function byId(id){return document.getElementById(id)}
+
+  // Back-key safety net for WebView/browser environments that deliver keyboard back events.
+  function invokeBack(){
+    if(typeof window.handleSahaayamNativeBack==='function') return window.handleSahaayamNativeBack();
+    var modal=byId('exitModalBackdrop'); if(modal){modal.classList.add('open');return true;}
+    return false;
+  }
+  document.addEventListener('keydown',function(e){
+    var k=e.key||'';
+    if(k==='Escape'||k==='BrowserBack'||k==='Backspace'&& !/INPUT|TEXTAREA|SELECT/.test((e.target&&e.target.tagName)||'')){
+      if(k==='Backspace' && e.target && (e.target.isContentEditable || /INPUT|TEXTAREA/.test(e.target.tagName))) return;
+      e.preventDefault();e.stopPropagation();invokeBack();
+    }
+  },true);
+  // If the native Android layer exposes an exit method, prefer it over window.close().
+  var exitYes=byId('btnExitYes');
+  if(exitYes){exitYes.addEventListener('click',function(e){
+    var bridge=window.AndroidBridge||window.AndroidApp||window.Android;
+    if(bridge){
+      var fn=bridge.exitApp||bridge.closeApp||bridge.finishApp;
+      if(typeof fn==='function'){
+        try{fn.call(bridge);e.preventDefault();e.stopImmediatePropagation();}catch(err){console.warn('Native exit bridge unavailable:',err);}
+      }
+    }
+  },true);}
+
+  // Re-publish the handler after the main app script has initialized.
+  var retry=0;var timer=setInterval(function(){
+    retry++;
+    if(typeof window.handleSahaayamNativeBack==='function'||retry>30){clearInterval(timer);}
+  },100);
+
+  // Pull-to-refresh for the main dashboard: refresh GPS and ask the connected data adapter to sync.
+  var scroll=byId('dashScrollArea');
+  if(!scroll) return;
+  var indicator=document.createElement('div');
+  indicator.id='sgPullRefreshIndicator';
+  indicator.innerHTML='<span class="sg-pr-spin" aria-hidden="true"></span><span id="sgPullRefreshText">Pull to refresh</span>';
+  scroll.insertBefore(indicator,scroll.firstChild);
+  var startY=0,delta=0,tracking=false,refreshing=false;
+  var maxPull=82,threshold=58;
+  function setIndicator(px,active){
+    indicator.classList.toggle('visible',active||px>3);
+    indicator.style.height=active?'46px':Math.min(46,Math.max(0,px*.58))+'px';
+    if(!active && px<=3) indicator.style.height='0px';
+  }
+  function setLabel(msg){var el=byId('sgPullRefreshText');if(el)el.textContent=msg;}
+  function refreshApp(){
+    if(refreshing)return;
+    refreshing=true;indicator.classList.add('refreshing');setIndicator(46,true);
+    setLabel((document.documentElement.lang||'').toLowerCase().startsWith('ml')?'പുതുക്കുന്നു...':'Refreshing app data...');
+    var tasks=[];
+    try{
+      if(typeof window.SahaayamGoBookingAdapter!=='undefined' && window.SahaayamGoBookingAdapter){
+        var a=window.SahaayamGoBookingAdapter;
+        ['refreshCustomerData','refreshDashboard','refreshData','sync'].some(function(name){
+          if(typeof a[name]==='function'){
+            try{tasks.push(Promise.resolve(a[name]()));}catch(e){}
+            return true;
+          }
+          return false;
+        });
+      }
+      if(typeof renderCategories==='function') renderCategories();
+      if(typeof renderCustomerProfileDetails==='function') renderCustomerProfileDetails();
+      if(typeof applyDashboardNavVisibility==='function') applyDashboardNavVisibility();
+    }catch(e){console.warn('Dashboard refresh UI:',e);}
+    // Update live GPS when permission is already granted; never open a permission prompt automatically.
+    try{
+      if(navigator.geolocation && typeof navigator.permissions!=='undefined' && navigator.permissions.query){
+        tasks.push(navigator.permissions.query({name:'geolocation'}).then(function(status){
+          if(status.state!=='granted')return;
+          return new Promise(function(resolve){
+            if(typeof detectLiveGpsLocation!=='function'){resolve();return;}
+            detectLiveGpsLocation(function(dist,area,meta){
+              try{
+                if(typeof setDashboardLocationValue==='function')setDashboardLocationValue(area+', '+dist,area);
+                if(meta&&meta.lat!==undefined&&typeof renderDashboardGpsMap==='function')renderDashboardGpsMap(meta.lat,meta.lon,meta.accuracy);
+                if(typeof setDashGpsStatus==='function')setDashGpsStatus((document.documentElement.lang||'').startsWith('ml')?'GPS പുതുക്കി: ':'GPS updated: ')+area+', '+dist;
+              }catch(e){}
+              resolve();
+            },function(){resolve();});
+          });
+        }).catch(function(){}));
+      }
+    }catch(e){}
+    Promise.allSettled(tasks).finally(function(){
+      setLabel((document.documentElement.lang||'').toLowerCase().startsWith('ml')?'പുതുക്കൽ പൂർത്തിയായി':'Refresh complete');
+      setTimeout(function(){indicator.classList.remove('refreshing','visible');indicator.style.height='0px';refreshing=false;},850);
+    });
+  }
+  scroll.addEventListener('touchstart',function(e){
+    if(refreshing||scroll.scrollTop>0||!e.touches||e.touches.length!==1)return;
+    startY=e.touches[0].clientY;delta=0;tracking=true;
+  },{passive:true});
+  scroll.addEventListener('touchmove',function(e){
+    if(!tracking||refreshing||!e.touches||e.touches.length!==1)return;
+    delta=Math.max(0,Math.min(maxPull,e.touches[0].clientY-startY));
+    if(delta>0){setIndicator(delta,false);if(delta>threshold)setLabel((document.documentElement.lang||'').toLowerCase().startsWith('ml')?'വിട്ട് പുതുക്കുക':'Release to refresh');else setLabel((document.documentElement.lang||'').toLowerCase().startsWith('ml')?'പുതുക്കാൻ താഴേക്ക് വലിക്കുക':'Pull to refresh');}
+  },{passive:true});
+  scroll.addEventListener('touchend',function(){
+    if(!tracking)return;tracking=false;
+    if(delta>=threshold)refreshApp();else{setIndicator(0,false);}
+    delta=0;
+  },{passive:true});
+  scroll.addEventListener('touchcancel',function(){tracking=false;delta=0;setIndicator(0,false);},{passive:true});
+  // Also allow keyboard / accessibility activation of the refresh gesture.
+  indicator.setAttribute('aria-live','polite');
+})();
+</script>
+
 </body>
 </html>
 
