@@ -3769,6 +3769,17 @@
                 </div>
               </div>
 
+              <button type="button" class="cust-menu-row" id="btnFloatingAlerts">
+                <span class="cust-menu-left">
+                  <span class="cust-menu-icon-box" aria-hidden="true">🔔</span>
+                  <span class="cust-menu-texts">
+                    <span class="cust-menu-title">Floating Alerts</span>
+                    <span class="cust-menu-sub">Show worker acceptance alerts over other apps (Android permission)</span>
+                  </span>
+                </span>
+                <span class="cust-menu-right"><span class="cust-menu-chevron">›</span></span>
+              </button>
+
               <button type="button" class="cust-menu-row" id="btnSavedAddresses">
                 <span class="cust-menu-left">
                   <span class="cust-menu-icon-box" aria-hidden="true">📍</span>
@@ -4005,6 +4016,19 @@
       <p class="exit-modal-desc" id="regSuccessModalDesc">Your free customer account is registered. Please continue to login with your 10-digit mobile number and PIN.</p>
       <div class="exit-modal-actions">
         <button type="button" class="exit-btn exit-btn-yes" id="btnContinueToLogin">Continue to Login →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Active Radar Back Confirmation -->
+  <div class="exit-modal-backdrop" id="radarBackModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="radarBackTitle" style="z-index:10020;">
+    <div class="exit-modal-card">
+      <div class="exit-brand-pill">SAHAAYAMGO · RADAR</div>
+      <h2 class="exit-modal-title" id="radarBackTitle">Search is still running</h2>
+      <p class="exit-modal-desc" id="radarBackDesc">Would you like to continue searching for a worker, or cancel this request?</p>
+      <div class="exit-modal-actions" style="flex-wrap:wrap;">
+        <button type="button" class="exit-btn exit-btn-yes" id="btnRadarContinue">CONTINUE SEARCH</button>
+        <button type="button" class="exit-btn exit-btn-no" id="btnRadarCancel">CANCEL SEARCH</button>
       </div>
     </div>
   </div>
@@ -4332,6 +4356,7 @@
         var radarSearchStage = 0;
         var radarSearchStopped = false;
         var activeCustomerBooking = null;
+        var customerRequestSubmitting = false;
         var acceptedAlertRequestId = '';
         var acceptedAlertTimer = null;
         var acceptedVibrationTimer = null;
@@ -5862,6 +5887,53 @@
 
         function openExitModal() { exitBackdrop.classList.add('open'); }
         function closeExitModal() { exitBackdrop.classList.remove('open'); }
+        var radarBackBackdrop = document.getElementById('radarBackModalBackdrop');
+        function isCustomerRadarSearchActive() {
+          return !!(activeCustomerBooking && activeCustomerBooking.status === 'searching' && !radarSearchStopped);
+        }
+        function closeRadarBackModal() { if (radarBackBackdrop) radarBackBackdrop.classList.remove('open'); }
+        function handleAppBack() {
+          if (regSuccessBackdrop && regSuccessBackdrop.classList.contains('open')) { closeRegSuccessModal(); return true; }
+          if (sheetBackdrop.classList.contains('open')) { closeSheet(); return true; }
+          if (exitBackdrop.classList.contains('open')) { closeExitModal(); return true; }
+          if (radarBackBackdrop && radarBackBackdrop.classList.contains('open')) { closeRadarBackModal(); return true; }
+          if (isCustomerRadarSearchActive()) {
+            if (radarBackBackdrop) radarBackBackdrop.classList.add('open');
+            return true;
+          }
+          if (currentView === 'dashboard' && customerSession) {
+            if (currentTab !== 'find') { selectDashboardTab('find', true); navHistory = ['dashboard:find']; return true; }
+            openExitModal(); return true;
+          }
+          if (navHistory.length > 1) { navHistory.pop(); applyHistoryEntry(navHistory[navHistory.length - 1]); return true; }
+          if (currentView !== 'landing') { navHistory = ['landing']; switchView('landing', true); return true; }
+          openExitModal();
+          return true;
+        }
+        window.handleSahaayamNativeBack = handleAppBack;
+        function cancelRadarSearchFromBack() {
+          if (customerRequestSubmitting) {
+            window.alert(currentLang === 'ml' ? 'റിക്വസ്റ്റ് അയയ്ക്കുകയാണ്. ദയവായി ഒരു നിമിഷം കാത്തിരിക്കുക.' : 'Your request is still being submitted. Please wait.');
+            return;
+          }
+          if (!activeCustomerBooking || !activeCustomerBooking.requestId) { closeRadarBackModal(); return; }
+          var adapter = window.SahaayamGoBookingAdapter;
+          if (!adapter || typeof adapter.cancelRequest !== 'function') {
+            window.alert(currentLang === 'ml' ? 'റദ്ദാക്കൽ സേവനം ഇപ്പോൾ ബന്ധിപ്പിച്ചിട്ടില്ല. തിരച്ചിൽ തുടരും.' : 'Cancellation is not connected yet. Your search will continue.');
+            return;
+          }
+          var cancelBtn = document.getElementById('btnRadarCancel');
+          if (cancelBtn) cancelBtn.disabled = true;
+          Promise.resolve(adapter.cancelRequest(activeCustomerBooking.requestId)).then(function (result) {
+            var confirmed = result === true || !!(result && (result.cancelled === true || result.canceled === true || ['cancelled','canceled','success'].includes(String(result.status || '').toLowerCase()) || result.success === true));
+            if (!confirmed) throw new Error(currentLang === 'ml' ? 'സെർവർ റദ്ദാക്കൽ സ്ഥിരീകരിച്ചിട്ടില്ല.' : 'Server did not confirm cancellation.');
+            stopRadarExpansion();
+            handleCustomerBookingUpdate({ requestId: activeCustomerBooking.requestId, status: 'cancelled' });
+            closeRadarBackModal();
+          }).catch(function (err) {
+            window.alert((err && err.message) || (currentLang === 'ml' ? 'റദ്ദാക്കൽ സ്ഥിരീകരിക്കാനായില്ല. തിരച്ചിൽ തുടരും.' : 'Cancellation was not confirmed. Search will continue.'));
+          }).finally(function () { if (cancelBtn) cancelBtn.disabled = false; });
+        }
         function closeSheet() { pendingSheetCat = null; sheetBackdrop.classList.remove('open'); }
 
         function openSheet(title, body, catObj) {
@@ -5924,21 +5996,7 @@
           window.history.pushState({ sgExitGuard: true }, '', window.location.href);
           window.addEventListener('popstate', function () {
             window.history.pushState({ sgExitGuard: true }, '', window.location.href);
-            if (regSuccessBackdrop && regSuccessBackdrop.classList.contains('open')) { closeRegSuccessModal(); return; }
-            if (sheetBackdrop.classList.contains('open')) { closeSheet(); return; }
-            if (exitBackdrop.classList.contains('open')) { closeExitModal(); return; }
-            if (currentView === 'dashboard' && customerSession) {
-              if (currentTab !== 'find') {
-                selectDashboardTab('find', true);
-                navHistory = ['dashboard:find'];
-                return;
-              }
-              openExitModal();
-              return;
-            }
-            if (navHistory.length > 1) { navHistory.pop(); applyHistoryEntry(navHistory[navHistory.length - 1]); return; }
-            if (currentView === 'dashboard' && currentTab === 'find') { openExitModal(); return; }
-            if (currentView !== 'landing') { navHistory = ['landing']; switchView('landing', true); }
+            handleAppBack();
           });
         }
 
@@ -6173,7 +6231,9 @@
             return;
           }
           setText('radarStatusText', isMl ? 'റിക്വസ്റ്റ് സുരക്ഷിതമായി അയയ്ക്കുന്നു…' : 'Submitting your request securely…');
+          customerRequestSubmitting = true;
           Promise.resolve(adapter.createRequest(request)).then(function (result) {
+            customerRequestSubmitting = false;
             if (!result || !result.requestId) throw new Error('The booking service did not return a request ID.');
             activeCustomerBooking = Object.assign({ requestId: result.requestId, status: 'searching', searchRadiusKm: 5, searchStage: 1 }, result.booking || {});
             setText('radarStatusText', isMl ? '5 km പരിധിയിൽ വർക്കർമാർക്ക് റിക്വസ്റ്റ് അയച്ചു' : 'Request sent to workers within 5 km');
@@ -6185,6 +6245,7 @@
             if (activeCustomerBooking.status === 'searching') beginCustomerRadarExpansion(result.requestId, adapter);
             openCustomerBookingPanel(activeCustomerBooking);
           }).catch(function (err) {
+            customerRequestSubmitting = false;
             setText('radarStatusText', isMl ? 'റിക്വസ്റ്റ് അയയ്ക്കാൻ കഴിഞ്ഞില്ല' : 'We could not submit your request');
             setText('radarSubText', (err && err.message) ? err.message : (isMl ? 'ദയവായി വീണ്ടും ശ്രമിക്കുക.' : 'Please check your connection and try again.'));
           });
@@ -6591,6 +6652,22 @@
           };
           reader.readAsDataURL(file);
           customerPhotoInput.value = '';
+        });
+
+        document.getElementById('btnRadarContinue').addEventListener('click', closeRadarBackModal);
+        document.getElementById('btnRadarCancel').addEventListener('click', cancelRadarSearchFromBack);
+        radarBackBackdrop.addEventListener('click', function (e) { if (e.target === radarBackBackdrop) closeRadarBackModal(); });
+        document.getElementById('btnFloatingAlerts').addEventListener('click', function () {
+          var bridge = window.AndroidApp || window.AndroidBridge || window.Android;
+          if (bridge && typeof bridge.requestOverlayPermission === 'function') {
+            bridge.requestOverlayPermission();
+          } else if (bridge && typeof bridge.openOverlaySettings === 'function') {
+            bridge.openOverlaySettings();
+          } else {
+            window.alert(currentLang === 'ml'
+              ? 'Floating Alerts പ്രവർത്തിക്കാൻ Android APK-യിൽ Overlay Permission പിന്തുണ ചേർക്കണം. ഇപ്പോൾ സാധാരണ Notification മാത്രമേ ലഭ്യമാകൂ.'
+              : 'Floating Alerts requires native Android overlay-permission support in the APK. Standard notifications remain available.');
+          }
         });
 
         document.getElementById('btnSavedAddresses').addEventListener('click', function () {
