@@ -5873,6 +5873,7 @@ try{window.localStorage.getItem('x')}catch(e){var m={};Object.defineProperty(win
         }
         function closeRadarBackModal() { if (radarBackBackdrop) radarBackBackdrop.classList.remove('open'); }
         function handleAppBack() {
+            var ask = document.getElementById('sgCancelAsk'); if (ask) { ask.remove(); return true; }
           if (requestPicker && requestPicker.isOpen()) { requestPicker.close(); return true; }
           if (regSuccessBackdrop && regSuccessBackdrop.classList.contains('open')) { closeRegSuccessModal(); return true; }
           if (sheetBackdrop.classList.contains('open')) { closeSheet(); return true; }
@@ -6429,7 +6430,7 @@ try{window.localStorage.getItem('x')}catch(e){var m={};Object.defineProperty(win
           if (update.status && update.status !== 'accepted') stopCustomerAcceptanceAlert();
           if (update.status === 'accepted' && previousStatus !== 'accepted') startCustomerAcceptanceAlert(activeCustomerBooking);
           sgRecord(activeCustomerBooking);
-          if ((update.status && update.status !== previousStatus && update.status !== 'on_the_way') || document.getElementById('sgBookingBackdrop').classList.contains('open')) openCustomerBookingPanel(activeCustomerBooking);
+          if ((update.status && update.status !== previousStatus && update.status !== 'on_the_way' && !(update.status === 'cancelled' && activeCustomerBooking.byMe)) || document.getElementById('sgBookingBackdrop').classList.contains('open')) openCustomerBookingPanel(activeCustomerBooking);
           if (update.status === 'accepted') {
             setText('radarStatusText', currentLang === 'ml' ? 'വർക്കർ നിങ്ങളുടെ റിക്വസ്റ്റ് സ്വീകരിച്ചു' : 'A professional has accepted your request');
             setText('radarSubText', currentLang === 'ml' ? 'വർക്കറുടെ സ്ഥിരീകരിച്ച വിവരങ്ങൾ താഴെ കാണാം.' : 'Your confirmed professional is ready.');
@@ -6460,12 +6461,13 @@ try{window.localStorage.getItem('x')}catch(e){var m={};Object.defineProperty(win
           var back = document.getElementById('sgBookingBack'); if(back) back.onclick=function(){backdrop.classList.remove('open');};
           var cancelRequest = document.getElementById('sgCancelBooking'); if(cancelRequest) cancelRequest.onclick=function(){
             if (!booking.requestId) return;
-            if (!window.confirm(currentLang==='ml'?'ഈ റിക്വസ്റ്റ് റദ്ദാക്കണോ?':'Cancel this service request?')) return;
+            sgAskCancel(function(){
             var adapter = window.SahaayamGoBookingAdapter;
             if (!adapter || typeof adapter.cancelRequest !== 'function') { window.alert(currentLang==='ml'?'റദ്ദാക്കൽ സേവനം ബന്ധിപ്പിച്ചിട്ടില്ല.':'Cancellation service is not connected yet.'); return; }
             cancelRequest.disabled=true;
-            Promise.resolve(adapter.cancelRequest(booking.requestId)).then(function(){ stopRadarExpansion(); handleCustomerBookingUpdate({requestId:booking.requestId,status:'cancelled'}); }).catch(function(err){cancelRequest.disabled=false;window.alert(err.message||'Could not cancel request.');});
-          };
+            Promise.resolve(adapter.cancelRequest(booking.requestId)).then(function(){ stopRadarExpansion(); booking.byMe=true; if(activeCustomerBooking&&activeCustomerBooking.requestId===booking.requestId) activeCustomerBooking.byMe=true; handleCustomerBookingUpdate({requestId:booking.requestId,status:'cancelled'}); backdrop.classList.remove('open'); openDashboardTab('requests'); navHistory=['dashboard:requests']; }).catch(function(err){cancelRequest.disabled=false;window.alert(err.message||'Could not cancel request.');});
+          });
+        };
           var call = document.getElementById('sgCallWorker'); if(call) call.onclick=function(){if(worker.phone) location.href='tel:'+String(worker.phone).replace(/[^0-9+]/g,'');};
           var track = document.getElementById('sgTrackWorker'); if(track) track.onclick=function(){var map=document.getElementById('sgTrackingMap');if(map)map.scrollIntoView({behavior:'smooth',block:'center'}); if(booking.workerLocation && window.L && map){try{map.innerHTML='';var m=L.map(map,{zoomControl:false}).setView([booking.workerLocation.latitude,booking.workerLocation.longitude],15);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(m);L.marker([booking.workerLocation.latitude,booking.workerLocation.longitude]).addTo(m).bindPopup(safe(worker.name||'Worker')).openPopup();}catch(e){}}};
           var stars=document.getElementById('sgReviewStars'), rating=0, criterionRatings={quality:0,punctuality:0,behaviour:0};
@@ -6528,6 +6530,15 @@ try{window.localStorage.getItem('x')}catch(e){var m={};Object.defineProperty(win
           [['sgProfReq', sgT('My Requests & History', 'എന്റെ റിക്വസ്റ്റുകളും ഹിസ്റ്ററിയും'), n + ' ' + sgT('active', 'സജീവം')], ['sgProfNotif', sgT('Notifications', 'അറിയിപ്പുകൾ'), unread + ' ' + sgT('unread', 'വായിക്കാത്തവ')]].forEach(function (r) {
             var el = document.getElementById(r[0]); el.querySelector('.cust-menu-title').textContent = r[1]; el.querySelector('.cust-menu-sub').textContent = r[2];
           });
+        }
+        function sgAskCancel(onYes) {
+          var w = document.createElement('div');
+          w.className = 'exit-modal-backdrop open'; w.id = 'sgCancelAsk'; w.style.zIndex = '100000';
+          w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true');
+          w.innerHTML = '<div class="exit-modal-card"><div class="exit-brand-pill">SAHAAYAMGO</div><h2 class="exit-modal-title">' + sgT('Cancel booking?', 'ബുക്കിംഗ് ക്യാൻസൽ ചെയ്യണോ?') + '</h2><p class="exit-modal-desc">' + sgT('Do you want to cancel this service request?', 'ഈ സർവീസ് റിക്വസ്റ്റ് റദ്ദാക്കണോ?') + '</p><div class="exit-modal-actions"><button type="button" class="exit-btn exit-btn-yes">' + sgT('Yes, cancel', 'അതെ') + '</button><button type="button" class="exit-btn exit-btn-no">' + sgT('No, keep it', 'വേണ്ട') + '</button></div></div>';
+          document.body.appendChild(w);
+          w.querySelector('.exit-btn-yes').onclick = function () { w.remove(); onYes(); };
+          w.querySelector('.exit-btn-no').onclick = function () { w.remove(); };
         }
         function sgShowNotes() {
           var d = sgStore();
