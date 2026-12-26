@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><script>/* preview sandbox: keep data in memory if storage is blocked */
+try{window.localStorage.getItem('x')}catch(e){var m={};Object.defineProperty(window,'localStorage',{value:{getItem:function(k){return k in m?m[k]:null},setItem:function(k,v){m[k]=String(v)},removeItem:function(k){delete m[k]}}})}
+</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>SahaayamGo — Kerala's Trusted Local Workers</title>
@@ -3261,6 +3263,35 @@
 }
 
 </style>
+<style id="sg-gold-green-finish">
+#customerRegisterForm .auth-primary-submit,#customerLoginForm .auth-primary-submit{background:linear-gradient(105deg,#064e3b 0%,#08764f 48%,#b88624 100%);border:1px solid rgba(183,137,43,.62);color:#fffdf5;box-shadow:0 9px 19px rgba(6,78,59,.20),inset 0 1px 0 rgba(255,255,255,.18);}
+#customerRegisterForm .auth-primary-submit:focus-visible,#customerLoginForm .auth-primary-submit:focus-visible{outline:3px solid rgba(184,134,36,.28);outline-offset:3px;}
+#requestFormView .request-form-intro{position:relative;overflow:hidden;padding:17px 15px 15px 18px;border-radius:17px;border:1px solid #d8e7d9;background:linear-gradient(112deg,#f1f8f2 0%,#fff 62%,#fff8e9 100%);box-shadow:0 7px 18px rgba(6,78,59,.06);}
+#requestFormView .request-form-intro::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#064e3b 0%,#10a66c 55%,#d6a43a 100%);}
+#requestFormView .request-step-kicker{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid #dce9d8;border-radius:999px;background:#fffdf7;color:#86631c;font-size:.57rem;font-weight:900;letter-spacing:.09em;}
+#requestFormView .request-step-kicker::before{content:"";width:6px;height:6px;border-radius:50%;background:#0a8658;box-shadow:0 0 0 3px rgba(16,185,129,.12);}
+#radarSummaryBox.radar-summary-box{display:block;width:100%;max-width:430px;margin:16px auto 10px;padding:15px;border:1px solid #d9e8dc;border-radius:18px;background:linear-gradient(145deg,#fff 0%,#f7fbf8 78%,#fffaf0 100%);box-shadow:0 9px 22px rgba(6,78,59,.07);white-space:normal;font-size:inherit;line-height:1.4;color:#173d2c;}
+.radar-summary-heading{display:flex;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:9px;border-bottom:1px solid #e4eee7;color:#07583c;font-size:.68rem;font-weight:950;letter-spacing:.09em;}
+.radar-summary-heading::before{content:"✓";display:grid;place-items:center;width:25px;height:25px;border-radius:9px;background:linear-gradient(145deg,#e4f4e9,#fff5dd);border:1px solid #d8e8d7;color:#08764e;font-size:.78rem;}
+.radar-summary-item{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:8px 1px;border-bottom:1px solid #edf2ee;}
+.radar-summary-item:last-of-type{border-bottom:0;}
+.radar-summary-label{flex:0 0 34%;color:#718277;font-size:.64rem;font-weight:750;}
+.radar-summary-value{flex:1;text-align:right;color:#193e2d;font-size:.69rem;font-weight:850;overflow-wrap:anywhere;}
+.radar-summary-note{margin-top:9px;padding:8px 9px;border-radius:10px;background:#f1f7f1;color:#718075;font-size:.59rem;line-height:1.45;}
+@media(max-width:360px){.radar-summary-item{gap:7px}.radar-summary-label{flex-basis:32%;font-size:.6rem}.radar-summary-value{font-size:.64rem}}
+
+        .radar-stage-tracker{margin:14px 0 18px;padding:14px 15px;background:#fff;border:1px solid #dcebe2;border-radius:18px;box-shadow:0 8px 24px rgba(6,78,59,.06)}
+        .radar-stage-track-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:#245b43;margin-bottom:12px}
+        .radar-stage-track-head strong{font-size:13px;font-weight:900;color:#064e3b}
+        #radarCountdownText{font-variant-numeric:tabular-nums;font-weight:900;color:#047857}
+        .radar-stage-track-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+        .radar-stage-chip{display:flex;align-items:center;justify-content:center;min-height:34px;border-radius:10px;background:#f1f5f2;color:#738279;font-size:12px;font-weight:900;border:1px solid #e3ebe5}
+        .radar-stage-chip.active{background:#e1f5e9;border-color:#10b981;color:#065f46;box-shadow:inset 0 0 0 1px #10b981}
+        .radar-stage-chip.done{background:#064e3b;border-color:#064e3b;color:#fff}
+        .radar-stage-progress{height:6px;background:#edf2ee;border-radius:99px;overflow:hidden;margin-top:12px}
+        .radar-stage-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#047857,#10b981);border-radius:99px;transition:width .35s ease}
+        .radar-stage-hint{font-size:11px;line-height:1.45;color:#728078;margin-top:9px}
+</style>
 </head>
 <body>
   <!-- Desktop Ambient Kerala Palm & House Silhouettes -->
@@ -3345,7 +3376,7 @@
           </div>
           <div class="actions-wrap">
             <button type="button" class="cta-btn is-active" id="btnFind"><span id="findText">Find a Worker →</span></button>
-            <button type="button" class="cta-btn is-outlined" id="btnJoin"><span id="joinText">Join as a Worker</span></button>
+            
           </div>
           <div class="lang-switcher-wrap">
             <div class="lang-pill-group">
@@ -3443,32 +3474,7 @@
           </div>
 
           <!-- CARD C: SEPARATE WORKER AUTH (Opened only via "Join as a Worker") -->
-          <div class="auth-gate-card" id="workerAuthCard" style="display:none;">
-            <div class="auth-card-title" id="workerAuthTitle">Join as a Worker</div>
-            <div class="auth-card-sub" id="workerAuthSub">Register for the 0% commission verified worker portal.</div>
-
-            <form id="workerAuthForm">
-              <label class="auth-field-label" for="workerAuthName"><span id="lblWorkerName">Worker Full Name</span><span class="req-star">*</span></label>
-              <input type="text" class="auth-input" id="workerAuthName" placeholder="Enter your name" />
-
-              <label class="auth-field-label" for="workerAuthPhone"><span id="lblWorkerPhone">Mobile Number (+91)</span><span class="req-star">*</span></label>
-              <input type="tel" class="auth-input" id="workerAuthPhone" placeholder="10-digit mobile number" maxlength="10" inputmode="numeric" />
-
-              <label class="auth-field-label" for="workerAuthDistrict"><span id="lblWorkerDistrict">Kerala District</span><span class="req-star">*</span></label>
-              <select class="auth-input" id="workerAuthDistrict">
-                <option value="Palakkad, Kerala" selected>Palakkad, Kerala</option>
-                <option value="Kozhikode, Kerala">Kozhikode, Kerala</option>
-                <option value="Ernakulam, Kerala">Ernakulam, Kerala</option>
-                <option value="Thrissur, Kerala">Thrissur, Kerala</option>
-                <option value="Kottayam, Kerala">Kottayam, Kerala</option>
-                <option value="Thiruvananthapuram, Kerala">Thiruvananthapuram, Kerala</option>
-                <option value="Malappuram, Kerala">Malappuram, Kerala</option>
-                <option value="Kannur, Kerala">Kannur, Kerala</option>
-              </select>
-
-              <button type="submit" class="auth-primary-submit" id="btnWorkerAuthSubmit">Continue to Worker Portal →</button>
-            </form>
-          </div>
+          
         </div>
       </section>
 
@@ -3696,15 +3702,7 @@
           </div>
 
           <!-- TAB 2: WORKER PORTAL -->
-          <div class="dash-tab-pane" id="paneWorkerPortal">
-            <div class="sub-tab-card">
-              <div class="sub-tab-title" id="portalCardTitle">Worker Portal — 0% Commission</div>
-              <div class="sub-tab-desc" id="portalCardDesc">Join Kerala's verified worker network and receive direct local job requests without middlemen.</div>
-              <input type="text" class="sub-tab-field" id="portalNameInput" placeholder="Worker Name (e.g., Sreejith V.)" />
-              <input type="text" class="sub-tab-field" id="portalSkillInput" placeholder="Primary Skill (e.g., Electrician, Plumber)" />
-              <button type="button" class="sub-tab-action-btn" id="btnSubmitWorkerPortal">Continue to Worker Portal</button>
-            </div>
-          </div>
+          
 
           <!-- TAB 3: MY REQUESTS -->
           <div class="dash-tab-pane" id="paneMyRequests">
@@ -3839,11 +3837,7 @@
             <span class="dash-nav-label" id="navLblFind">Find Worker</span>
             <span class="dash-nav-sub" id="navSubFind">Home Services</span>
           </button>
-          <button type="button" class="dash-nav-btn" data-tab="portal" id="navBtnPortal">
-            <span class="dash-nav-icon">🛠️</span>
-            <span class="dash-nav-label" id="navLblPortal">Worker Portal</span>
-            <span class="dash-nav-sub" id="navSubPortal">Login/Register</span>
-          </button>
+          
           <button type="button" class="dash-nav-btn" data-tab="requests">
             <span class="dash-nav-icon">📋</span>
             <span class="dash-nav-label" id="navLblRequests">My Requests</span>
@@ -3930,11 +3924,11 @@
             <button type="button" class="request-attach-btn" id="btnAttachRequestVideo">🎬 Add Video</button>
           </div>
           <div class="request-attach-row"><button type="button" class="request-attach-btn" id="btnRecordRequestVoice">🎙 Record Voice</button></div>
-          <input type="file" id="requestPhotoInput" accept="image/*" capture="environment" multiple hidden />
+          <input type="file" id="requestPhotoInput" accept="image/*" multiple hidden />
           <input type="file" id="requestVideoInput" accept="video/*" capture="environment" hidden />
           <div id="requestMediaPreviewList" class="request-media-preview-list"></div>
           <audio id="requestAudioPreview" class="request-audio-preview" controls></audio>
-          <div class="request-media-status" id="requestMediaStatus">Add up to 5 photos, one short video and a voice note.</div>
+          <div class="request-media-status" id="requestMediaStatus">Up to 3 photos, one 10-second video and one voice note (30 sec).</div>
         </div>
       </div>
           </div>
@@ -4025,10 +4019,10 @@
     <div class="exit-modal-card">
       <div class="exit-brand-pill">SAHAAYAMGO · RADAR</div>
       <h2 class="exit-modal-title" id="radarBackTitle">Search is still running</h2>
-      <p class="exit-modal-desc" id="radarBackDesc">Would you like to continue searching for a worker, or cancel this request?</p>
+      <p class="exit-modal-desc" id="radarBackDesc">Would you like to continue searching for a worker, or stop it?</p>
       <div class="exit-modal-actions" style="flex-wrap:wrap;">
         <button type="button" class="exit-btn exit-btn-yes" id="btnRadarContinue">CONTINUE SEARCH</button>
-        <button type="button" class="exit-btn exit-btn-no" id="btnRadarCancel">CANCEL SEARCH</button>
+        <button type="button" class="exit-btn exit-btn-no" id="btnRadarCancel">STOP SEARCH</button>
       </div>
     </div>
   </div>
@@ -4472,7 +4466,6 @@
 
         var tabPanes = {
           find: document.getElementById('paneFindWorker'),
-          portal: document.getElementById('paneWorkerPortal'),
           requests: document.getElementById('paneMyRequests'),
           profile: document.getElementById('paneProfileHelp')
         };
@@ -5500,18 +5493,12 @@
 
         function openDistrictPickerFresh() {
           document.getElementById('regAreaList').classList.remove('open');
-          selectedDistrict = '';
-          selectedArea = '';
-          regDistInput.value = '';
-          regAreaInput.value = '';
-          renderDistrictDropdown('', true);
+          renderDistrictDropdown('', false);
         }
 
         function openAreaPickerFresh() {
           document.getElementById('regDistrictList').classList.remove('open');
-          selectedArea = '';
-          regAreaInput.value = '';
-          renderAreaDropdown('', true);
+          renderAreaDropdown('', false);
         }
 
         regDistInput.addEventListener('focus', openDistrictPickerFresh);
@@ -5655,7 +5642,7 @@
         enforceNumericOnly(document.getElementById('regConfirmPin'), 6);
         enforceNumericOnly(document.getElementById('loginMobile'), 10);
         enforceNumericOnly(document.getElementById('loginPin'), 6);
-        enforceNumericOnly(document.getElementById('workerAuthPhone'), 10);
+        
 
         /* ===================================================================
            AUTH CARD SWITCHING (Strict Customer vs Worker Separation)
@@ -5663,7 +5650,7 @@
         function showAuthCard(which) {
           document.getElementById('customerRegisterCard').style.display = which === 'cust-reg' ? 'block' : 'none';
           document.getElementById('customerLoginCard').style.display = which === 'cust-login' ? 'block' : 'none';
-          document.getElementById('workerAuthCard').style.display = which === 'worker' ? 'block' : 'none';
+          
           showAuthBanner('custRegErrorBanner', '');
           showAuthBanner('custLoginErrorBanner', '');
           if (which !== 'cust-login') showAuthBanner('custLoginSuccessBanner', '');
@@ -5740,12 +5727,7 @@
           showAuthCard('cust-reg');
           switchView('auth');
         });
-        document.getElementById('btnJoin').addEventListener('click', function () {
-          setLandingCtaActive('join');
-          isCustomerRegistration = false;
-          showAuthCard('worker');
-          switchView('auth');
-        });
+        
         document.getElementById('btnAuthBackToLanding').addEventListener('click', function () {
           switchView('landing');
         });
@@ -5844,17 +5826,7 @@
         });
 
         /* Worker Auth Submit */
-        document.getElementById('workerAuthForm').addEventListener('submit', function (e) {
-          e.preventDefault();
-          var nameVal = document.getElementById('workerAuthName').value.trim();
-          var distVal = document.getElementById('workerAuthDistrict').value;
-          isCustomerRegistration = false;
-          hideWorkerPortalTab = false;
-          if (distVal) setDashboardLocationValue(distVal, distVal.split(',')[0].trim());
-          if (nameVal) document.getElementById('portalNameInput').value = nameVal;
-          applyDashboardNavVisibility();
-          openDashboardTab('portal');
-        });
+        
 
         function selectDashboardTab(tab, skipRecord) {
           var shouldHidePortal = Boolean(hideWorkerPortalTab || isCustomerRegistration);
@@ -5897,6 +5869,10 @@
           if (sheetBackdrop.classList.contains('open')) { closeSheet(); return true; }
           if (exitBackdrop.classList.contains('open')) { closeExitModal(); return true; }
           if (radarBackBackdrop && radarBackBackdrop.classList.contains('open')) { closeRadarBackModal(); return true; }
+          var bookingBackdrop = document.getElementById('sgBookingBackdrop');
+          if (bookingBackdrop && bookingBackdrop.classList.contains('open')) { bookingBackdrop.classList.remove('open'); return true; }
+          if (currentView === 'radar') { if (radarBackBackdrop) radarBackBackdrop.classList.add('open'); return true; }
+          if (currentView !== 'dashboard' && loadStoredCustomer()) { openDashboardTab('find'); navHistory = ['dashboard:find']; return true; }
           if (isCustomerRadarSearchActive()) {
             if (radarBackBackdrop) radarBackBackdrop.classList.add('open');
             return true;
@@ -5910,13 +5886,17 @@
           openExitModal();
           return true;
         }
+        // Expose the same back handler to Android WebView and browser navigation.
+        // The native APK checks these names before falling back to its own exit flow.
         window.handleSahaayamNativeBack = handleAppBack;
+        window.toggleExitModalFromNative = handleAppBack;
+        window.openExitModal = openExitModal;
         function cancelRadarSearchFromBack() {
           if (customerRequestSubmitting) {
             window.alert(currentLang === 'ml' ? 'റിക്വസ്റ്റ് അയയ്ക്കുകയാണ്. ദയവായി ഒരു നിമിഷം കാത്തിരിക്കുക.' : 'Your request is still being submitted. Please wait.');
             return;
           }
-          if (!activeCustomerBooking || !activeCustomerBooking.requestId) { closeRadarBackModal(); return; }
+          if (!activeCustomerBooking || !activeCustomerBooking.requestId) { stopRadarExpansion(); closeRadarBackModal(); openDashboardTab('find'); navHistory = ['dashboard:find']; return; }
           var adapter = window.SahaayamGoBookingAdapter;
           if (!adapter || typeof adapter.cancelRequest !== 'function') {
             window.alert(currentLang === 'ml' ? 'റദ്ദാക്കൽ സേവനം ഇപ്പോൾ ബന്ധിപ്പിച്ചിട്ടില്ല. തിരച്ചിൽ തുടരും.' : 'Cancellation is not connected yet. Your search will continue.');
@@ -5924,11 +5904,18 @@
           }
           var cancelBtn = document.getElementById('btnRadarCancel');
           if (cancelBtn) cancelBtn.disabled = true;
-          Promise.resolve(adapter.cancelRequest(activeCustomerBooking.requestId)).then(function (result) {
-            var confirmed = result === true || !!(result && (result.cancelled === true || result.canceled === true || ['cancelled','canceled','success'].includes(String(result.status || '').toLowerCase()) || result.success === true));
-            if (!confirmed) throw new Error(currentLang === 'ml' ? 'സെർവർ റദ്ദാക്കൽ സ്ഥിരീകരിച്ചിട്ടില്ല.' : 'Server did not confirm cancellation.');
+          var requestIdToCancel = activeCustomerBooking.requestId;
+          Promise.resolve(adapter.cancelRequest(requestIdToCancel)).then(function (result) {
+            // A resolved Firebase/HTTP update promise is an acknowledgement. Reject only
+            // explicit negative/error responses; many valid adapters resolve with void.
+            var explicitlyFailed = result === false || !!(result && (
+              result.success === false || result.cancelled === false || result.canceled === false ||
+              result.error || ['error','failed','rejected','not_cancelled','not-cancelled'].includes(String(result.status || '').toLowerCase())
+            ));
+            if (explicitlyFailed) throw new Error((result && result.message) || (currentLang === 'ml' ? 'സെർവർ റദ്ദാക്കൽ സ്ഥിരീകരിച്ചിട്ടില്ല.' : 'Server did not confirm cancellation.'));
             stopRadarExpansion();
-            handleCustomerBookingUpdate({ requestId: activeCustomerBooking.requestId, status: 'cancelled' });
+            handleCustomerBookingUpdate({ requestId: requestIdToCancel, status: 'cancelled' });
+              var bp = document.getElementById('sgBookingBackdrop'); if (bp) bp.classList.remove('open'); openDashboardTab('find'); navHistory = ['dashboard:find'];
             closeRadarBackModal();
           }).catch(function (err) {
             window.alert((err && err.message) || (currentLang === 'ml' ? 'റദ്ദാക്കൽ സ്ഥിരീകരിക്കാനായില്ല. തിരച്ചിൽ തുടരും.' : 'Cancellation was not confirmed. Search will continue.'));
@@ -5993,11 +5980,16 @@
         }
 
         if (window.history && window.history.pushState) {
-          window.history.pushState({ sgExitGuard: true }, '', window.location.href);
-          window.addEventListener('popstate', function () {
-            window.history.pushState({ sgExitGuard: true }, '', window.location.href);
-            handleAppBack();
-          });
+          var backArmed = false;
+          var armBack = function () { if (backArmed) return; try { window.history.pushState({ sgExitGuard: true }, ''); backArmed = true; } catch (e) {} };
+          document.addEventListener('click', armBack, true);
+          window.addEventListener('popstate', function () { backArmed = false; handleAppBack(); armBack(); });
+        }
+        /* Android app build (Capacitor) */
+        var capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+        if (capApp) {
+          capApp.addListener('backButton', function () { handleAppBack(); });
+          document.getElementById('btnExitYes').addEventListener('click', function () { capApp.exitApp(); });
         }
 
         document.getElementById('btnCloseSheet').addEventListener('click', closeSheet);
@@ -6403,8 +6395,13 @@
           openDashboardTab('find');
         });
         document.getElementById('btnRadarBackToForm').addEventListener('click', function () {
-          clearRadarTimers();
-          switchView('requestForm');
+          // While a request is being searched, never leave the screen or stop timers
+          // without asking whether the customer wants to continue or cancel.
+          if (isCustomerRadarSearchActive()) {
+            if (radarBackBackdrop) radarBackBackdrop.classList.add('open');
+            return;
+          }
+          handleAppBack();
         });
         document.getElementById('btnBigFindWorker').addEventListener('click', function () {
           var chosen = pendingSheetCat || { id: 'custom', en: 'Service', ml: 'സേവനം' };
@@ -6419,13 +6416,7 @@
           if (activeCustomerBooking) openCustomerBookingPanel(activeCustomerBooking);
           else openSheet(currentLang === 'ml' ? 'അറിയിപ്പുകൾ' : 'Notifications', currentLang === 'ml' ? 'ഇപ്പോൾ സജീവമായ ബുക്കിംഗ് അറിയിപ്പുകളൊന്നുമില്ല.' : 'You have no active booking notifications.');
         });
-        document.getElementById('btnSubmitWorkerPortal').addEventListener('click', function () {
-          var wName = document.getElementById('portalNameInput').value.trim() || 'Local Worker';
-          openSheet(
-            currentLang === 'ml' ? 'വർക്കർ പോർട്ടൽ' : 'Worker Portal Ready',
-            currentLang === 'ml' ? wName + ' — 0% കമ്മീഷൻ വെരിഫൈഡ് വർക്കർ പോർട്ടൽ സജീവമാണ്.' : wName + ' — 0% commission verified worker portal is ready.'
-          );
-        });
+        
 
         /* Smart category-specific request questions */
         var REQUEST_CATEGORY_OPTIONS = {
@@ -6553,19 +6544,34 @@
         var requestPhotoPreview = document.getElementById('requestPhotoPreview');
         var requestMediaStatus = document.getElementById('requestMediaStatus');
         document.getElementById('btnAttachRequestPhoto').addEventListener('click', function () { requestPhotoInput.click(); });
+        var keptPhotos = [];
+        var mediaList = document.getElementById('requestMediaPreviewList');
+        function syncPhotos() {
+          try { var dt = new DataTransfer(); keptPhotos.forEach(function (x) { dt.items.add(x.file); }); requestPhotoInput.files = dt.files; } catch (e) {}
+        }
         requestPhotoInput.addEventListener('change', function () {
-          var files = Array.prototype.slice.call(requestPhotoInput.files || []); if (!files.length) return;
-          if (files.length > 5) { requestMediaStatus.textContent = 'Please select up to 5 photos.'; requestPhotoInput.value=''; return; }
-          var list=document.getElementById('requestMediaPreviewList'); list.innerHTML='';
-          files.forEach(function(f){ if(!f.type || f.type.indexOf('image/')!==0) return; var img=document.createElement('img'); img.alt='Selected work photo'; img.src=URL.createObjectURL(f); list.appendChild(img); });
-          requestMediaStatus.textContent = files.length + ' photo(s) selected.';
+          var files = Array.prototype.slice.call(requestPhotoInput.files || []).filter(function (f) { return f.type.indexOf('image/') === 0; });
+          keptPhotos = keptPhotos.filter(function (x) { return x.img.parentNode === mediaList; });
+          var extra = keptPhotos.length + files.length > 3;
+          files.slice(0, 3 - keptPhotos.length).forEach(function (f) {
+            var img = document.createElement('img'); img.alt = 'Photo (tap to remove)'; img.title = 'Tap to remove'; img.src = URL.createObjectURL(f);
+            var item = { file: f, img: img }; keptPhotos.push(item); mediaList.appendChild(img);
+            img.onclick = function () { img.remove(); keptPhotos.splice(keptPhotos.indexOf(item), 1); syncPhotos(); requestMediaStatus.textContent = keptPhotos.length + '/3 photos'; };
+          });
+          syncPhotos();
+          requestMediaStatus.textContent = (extra ? 'Maximum 3 photos. ' : '') + keptPhotos.length + '/3 photos. Tap a photo to remove it.';
         });
-        document.getElementById('btnAttachRequestVideo').addEventListener('click',function(){ document.getElementById('requestVideoInput').click(); });
-        document.getElementById('requestVideoInput').addEventListener('change',function(){
-          var files=this.files; if(!files || !files.length) return; var f=files[0];
-          if(f.size>50*1024*1024){requestMediaStatus.textContent='Video must be 50 MB or smaller.';this.value='';return;}
-          var v=document.createElement('video');v.controls=true;v.src=URL.createObjectURL(f);document.getElementById('requestMediaPreviewList').appendChild(v);
-          requestMediaStatus.textContent='Video selected: '+f.name;
+        document.getElementById('btnAttachRequestVideo').addEventListener('click', function () { document.getElementById('requestVideoInput').click(); });
+        document.getElementById('requestVideoInput').addEventListener('change', function () {
+          var input = this, f = input.files && input.files[0]; if (!f) return;
+          var old = mediaList.querySelector('video'); if (old) old.remove();
+          var v = document.createElement('video'); v.controls = true; v.preload = 'metadata';
+          v.onloadedmetadata = function () {
+            if (!(v.duration <= 10.5)) { input.value = ''; v.remove(); requestMediaStatus.textContent = 'Video must be 10 seconds or shorter. Please record a shorter one.'; return; }
+            requestMediaStatus.textContent = 'Video added (' + Math.round(v.duration) + ' sec).';
+          };
+          v.onerror = function () { input.value = ''; v.remove(); requestMediaStatus.textContent = 'This video could not be read.'; };
+          v.src = URL.createObjectURL(f); mediaList.appendChild(v);
         });
         document.getElementById('requestVisitTime').addEventListener('change',function(){document.getElementById('requestDateTimeWrap').style.display=this.value==='Choose date & time'?'block':'none';});
         (function initRequestServiceLocation(){
@@ -6629,7 +6635,7 @@
               voiceBtn.textContent = '🎙 Record Again'; voiceBtn.classList.remove('recording');
               if (requestStream) requestStream.getTracks().forEach(function (t) { t.stop(); });
             };
-            requestRecorder.start(); voiceBtn.textContent = '■ Stop Recording'; voiceBtn.classList.add('recording'); requestMediaStatus.textContent = 'Recording… tap Stop Recording when finished.';
+            requestRecorder.start(); var rec = requestRecorder; setTimeout(function () { if (rec.state === 'recording') rec.stop(); }, 30000); voiceBtn.textContent = '■ Stop Recording'; voiceBtn.classList.add('recording'); requestMediaStatus.textContent = 'Recording… tap Stop Recording when finished.';
           } catch (err) { requestMediaStatus.textContent = 'Microphone permission was not granted.'; }
         });
 
@@ -6956,35 +6962,46 @@
 })();
 </script>
 
+<style id="sg-customer-landing">
+#landingView .workers-band{flex:0 1 46%!important;height:46%!important;min-height:180px!important}
+#landingView .bottom-panel{flex:1 0 auto!important;justify-content:flex-start;overflow-y:auto}
+#landingView .actions-wrap{width:100%;max-width:340px;margin:14px auto 0;height:auto!important;min-height:0!important}
+#landingView .actions-wrap .cta-btn{width:100%;min-height:54px}
+#landingView .lang-switcher-wrap{display:flex;justify-content:center;margin:16px auto 0}
+</style>
+<script>
+/* sandboxed previews block native form submit, so run the submit handlers from the button */
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('#customerRegisterForm [type="submit"],#customerLoginForm [type="submit"]');
+  if(!b)return; e.preventDefault();
+  b.form.dispatchEvent(new Event('submit',{cancelable:true}));
+});
+</script>
+<style id="sg-dd">
+#regDistrictList.open,#regAreaList.open{max-height:min(320px,45vh)!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+#regDistrictList .inline-dd-item,#regAreaList .inline-dd-item{min-height:42px;flex:0 0 auto;font-size:.82rem}
+#regDistrictList .inline-dd-item *,#regAreaList .inline-dd-item span:first-child{font-size:inherit}
+#regDistrictList .inline-dd-subtag,#regAreaList .inline-dd-subtag{font-size:.68rem!important}
+#regDistrictList .inline-dd-toolbar,#regAreaList .inline-dd-toolbar{position:sticky;top:0;z-index:2;background:#fff}
+</style>
+<script>
+/* bring the opened list into view */
+['regDistrictInput','regAreaInput'].forEach(function(id){var i=document.getElementById(id);if(i)i.addEventListener('click',function(){setTimeout(function(){i.scrollIntoView({block:'start',behavior:'smooth'})},80)})});
+</script>
+<style id="sg-req-compact">
+#requestFormView .request-form-intro,#requestFormView .request-customer-secure,#requestFormView .request-customer-avatar,#requestFormView .request-customer-heading small{display:none!important}
+#requestFormView .req-page-scroll{padding:8px!important}
+#requestFormView .req-page-card{padding:12px!important;border-radius:14px!important;box-shadow:none!important}
+#requestFormView .request-extra-wrap{gap:10px!important;padding:0!important;margin:0!important;border:0!important;background:none!important}
+#requestFormView .request-customer-block,#requestFormView .request-urgency-field{padding:0!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important}
+#requestFormView .request-form-field{margin:0 0 4px!important}
+#requestFormView input:not([type=file]):not([type=hidden]),#requestFormView select{min-height:42px!important;height:42px!important;font-size:.85rem!important;border-radius:10px!important}
+#requestFormView textarea{min-height:58px!important;font-size:.85rem!important}
+#requestFormView .request-location-card{padding:10px!important}
+#requestFormView .request-location-map{height:130px!important;min-height:130px!important}
+#requestFormView .req-page-footer{padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))!important}
+#requestMediaPreviewList img{width:72px;height:72px;object-fit:cover;border-radius:8px}
+#requestMediaPreviewList video{max-width:100%;max-height:150px}
+</style>
 </body>
 </html>
-
-<style id="sg-gold-green-finish">
-#customerRegisterForm .auth-primary-submit,#customerLoginForm .auth-primary-submit{background:linear-gradient(105deg,#064e3b 0%,#08764f 48%,#b88624 100%);border:1px solid rgba(183,137,43,.62);color:#fffdf5;box-shadow:0 9px 19px rgba(6,78,59,.20),inset 0 1px 0 rgba(255,255,255,.18);}
-#customerRegisterForm .auth-primary-submit:focus-visible,#customerLoginForm .auth-primary-submit:focus-visible{outline:3px solid rgba(184,134,36,.28);outline-offset:3px;}
-#requestFormView .request-form-intro{position:relative;overflow:hidden;padding:17px 15px 15px 18px;border-radius:17px;border:1px solid #d8e7d9;background:linear-gradient(112deg,#f1f8f2 0%,#fff 62%,#fff8e9 100%);box-shadow:0 7px 18px rgba(6,78,59,.06);}
-#requestFormView .request-form-intro::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,#064e3b 0%,#10a66c 55%,#d6a43a 100%);}
-#requestFormView .request-step-kicker{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid #dce9d8;border-radius:999px;background:#fffdf7;color:#86631c;font-size:.57rem;font-weight:900;letter-spacing:.09em;}
-#requestFormView .request-step-kicker::before{content:"";width:6px;height:6px;border-radius:50%;background:#0a8658;box-shadow:0 0 0 3px rgba(16,185,129,.12);}
-#radarSummaryBox.radar-summary-box{display:block;width:100%;max-width:430px;margin:16px auto 10px;padding:15px;border:1px solid #d9e8dc;border-radius:18px;background:linear-gradient(145deg,#fff 0%,#f7fbf8 78%,#fffaf0 100%);box-shadow:0 9px 22px rgba(6,78,59,.07);white-space:normal;font-size:inherit;line-height:1.4;color:#173d2c;}
-.radar-summary-heading{display:flex;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:9px;border-bottom:1px solid #e4eee7;color:#07583c;font-size:.68rem;font-weight:950;letter-spacing:.09em;}
-.radar-summary-heading::before{content:"✓";display:grid;place-items:center;width:25px;height:25px;border-radius:9px;background:linear-gradient(145deg,#e4f4e9,#fff5dd);border:1px solid #d8e8d7;color:#08764e;font-size:.78rem;}
-.radar-summary-item{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:8px 1px;border-bottom:1px solid #edf2ee;}
-.radar-summary-item:last-of-type{border-bottom:0;}
-.radar-summary-label{flex:0 0 34%;color:#718277;font-size:.64rem;font-weight:750;}
-.radar-summary-value{flex:1;text-align:right;color:#193e2d;font-size:.69rem;font-weight:850;overflow-wrap:anywhere;}
-.radar-summary-note{margin-top:9px;padding:8px 9px;border-radius:10px;background:#f1f7f1;color:#718075;font-size:.59rem;line-height:1.45;}
-@media(max-width:360px){.radar-summary-item{gap:7px}.radar-summary-label{flex-basis:32%;font-size:.6rem}.radar-summary-value{font-size:.64rem}}
-
-        .radar-stage-tracker{margin:14px 0 18px;padding:14px 15px;background:#fff;border:1px solid #dcebe2;border-radius:18px;box-shadow:0 8px 24px rgba(6,78,59,.06)}
-        .radar-stage-track-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;color:#245b43;margin-bottom:12px}
-        .radar-stage-track-head strong{font-size:13px;font-weight:900;color:#064e3b}
-        #radarCountdownText{font-variant-numeric:tabular-nums;font-weight:900;color:#047857}
-        .radar-stage-track-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
-        .radar-stage-chip{display:flex;align-items:center;justify-content:center;min-height:34px;border-radius:10px;background:#f1f5f2;color:#738279;font-size:12px;font-weight:900;border:1px solid #e3ebe5}
-        .radar-stage-chip.active{background:#e1f5e9;border-color:#10b981;color:#065f46;box-shadow:inset 0 0 0 1px #10b981}
-        .radar-stage-chip.done{background:#064e3b;border-color:#064e3b;color:#fff}
-        .radar-stage-progress{height:6px;background:#edf2ee;border-radius:99px;overflow:hidden;margin-top:12px}
-        .radar-stage-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#047857,#10b981);border-radius:99px;transition:width .35s ease}
-        .radar-stage-hint{font-size:11px;line-height:1.45;color:#728078;margin-top:9px}
-</style>
