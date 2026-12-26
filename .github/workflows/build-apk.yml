@@ -188,6 +188,11 @@ jobs:
             sed -i "s#</manifest>#    <uses-permission android:name=\"android.permission.$p\" />\n</manifest>#" "$MANIFEST"
           done
 
+      - name: Allow the app to open the camera
+        run: |
+          MANIFEST=android/app/src/main/AndroidManifest.xml
+          sed -i 's#</manifest>#    <queries>\n        <intent><action android:name="android.media.action.IMAGE_CAPTURE" /></intent>\n        <intent><action android:name="android.media.action.VIDEO_CAPTURE" /></intent>\n    </queries>\n</manifest>#' "$MANIFEST"
+
       - name: Build Android APK
         run: |
           cd android
